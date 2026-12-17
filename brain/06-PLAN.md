@@ -13,7 +13,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 6 | Community and life | Done, event photos and hobbies can follow |
 | 7 | Blog | Done, first post waiting for review |
 | 8 | Small motion touches | Done |
-| 9 | Speed, phones, search and accessibility | Done, leftovers wait for Dev |
+| 9 | Speed, phones, search and accessibility | Done |
 | 10 | Launch | Next |
 
 ## Step 1. Foundation
@@ -96,17 +96,7 @@ Shrink photos and remove location data from them before they go in.
 - [x] Page titles, descriptions, share picture, tab icon and sitemap
 - [x] A 404 page in the site's style
 - [ ] Try it on a real phone (Dev)
-- [ ] Delete the leftovers below, after Dev says yes
-
-| Leftover | Why it can go |
-|---|---|
-| `errors.txt`, `.git_diff.txt`, `.git_diff_src.txt`, `.git_status.txt` | Old debug output |
-| `test-supabase.js`, `test-supabase2.js` | One-time tests |
-| `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg` | Came with the Next.js starter, not used |
-| `public/projects/api.png`, `ecommerce.png`, `finance.png`, `fitness.png`, `portfolio.png`, `taskapp.png` | Pictures of sample projects, not used |
-| `design.md` | Describes the old design. Replaced by `04-DESIGN-SYSTEM.md` |
-| `src/components/ui/skeleton.tsx` | Old loading screens, not used |
-| Packages `@tailwindcss/typography`, `dompurify`, `@types/dompurify`, `react-day-picker` | Not used |
+- [x] Deleted 19 leftover files and 4 unused packages, with Dev's yes
 
 ## Step 10. Launch
 

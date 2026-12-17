@@ -9,6 +9,7 @@
 - Speed on a simulated slow phone, middle of five runs out of 100: home 83, projects 87, contact 91, about 97.
 - Accessibility: no problems found by axe on 12 pages at two sizes, or on the home page at night. Every control can be reached with the keyboard and shows where you are.
 - Not checked: a real phone, a screen reader used by a person, and the admin pages behind the login.
+- Deleted 19 leftover files and 4 unused packages. Lint now reports 74 problems, down from 99, all in code from before the redesign.
 
 ### 2026-12-18: Step 8
 
@@ -69,7 +70,7 @@
 - Saved the artwork in `public/pixel/`, and the scripts that draw it in `brain/design/art/`.
 - No site code changed.
 
-**Starting point:** types pass and the build passes. Lint reports 110 errors and 90 warnings, all from before the redesign. Do not add to them.
+**Starting point:** types pass and the build passes. Lint reported many problems in code from before the redesign. Do not add to them.
 
 ## Known issues
 
@@ -79,6 +80,5 @@
 | Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
 | The blog has no published posts | The first draft is waiting for review |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
-| Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |
 | Some older project texts make claims that are hard to prove, such as "100% Follow-up Capture" in FollowSpace | Dev to reword in admin |

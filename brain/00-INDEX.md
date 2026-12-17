@@ -6,7 +6,7 @@ last_updated: 2026-12-18
 
 This folder is the single source of truth for the redesign. If something is not here or in the code, it is not a fact.
 
-**Right now:** Step 9 is done, apart from deleting leftover files, which waits for Dev. Next is Step 10, the launch, in [06-PLAN.md](06-PLAN.md).
+**Right now:** Step 9 is done. Next is Step 10, the launch, in [06-PLAN.md](06-PLAN.md).
 
 ## Files in this folder
 
