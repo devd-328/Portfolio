@@ -6,8 +6,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 |---|---|---|
 | 0 | Branch, brain folder, saved artwork | Done |
 | 1 | Foundation: colours, fonts, header, footer | Done |
-| 2 | Walkable street on the home page | Next |
-| 3 | Rest of the home page | To do |
+| 2 | Walkable street on the home page | Done |
+| 3 | Rest of the home page | Next |
 | 4 | Projects: 20+ entries, list and detail pages | To do |
 | 5 | About, skills and contact | To do |
 | 6 | Community and life | To do |
@@ -28,10 +28,10 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 2. Walkable street
 
-- [ ] Build `Street.tsx` from the mockup: walking, stops, day and night, dogs to pet
-- [ ] Support mouse, touch, keyboard and reduced motion
-- [ ] Take fresh screenshots for the five shops
-- [ ] Replace the old hero, and delete it if nothing else uses it
+- [x] Build `Street.tsx` from the mockup: walking, stops, day and night, dogs to pet
+- [x] Support mouse, touch, keyboard and reduced motion
+- [x] Take fresh screenshots for the five shops
+- [x] Replace the old hero, and delete it
 
 **Done when:** you can walk the whole street on a computer and a phone, and all links work.
 
@@ -40,6 +40,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 - [ ] Projects, about, community, dogs and campfire sections
 - [ ] Photo and resume link come from `site_settings`
 - [ ] Remove the client, project and satisfaction counters
+- [ ] Link the stage and the park on the street to the new community and dogs sections
 
 **Done when:** the home page matches the approved mockup. A section whose photos are missing stays hidden.
 

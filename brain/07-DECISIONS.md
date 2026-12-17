@@ -16,3 +16,5 @@
 | 2026-12-18 | No dark mode switch on the public site [ASSUMED] | Day and night now belong to the street |
 | 2026-12-18 | The dark mode switch moved to the admin sidebar | It only existed in the public header, so admin would have lost it |
 | 2026-12-18 | Commit and push after every step | Dev asked for it |
+| 2026-12-18 | Night falls between CouchSync and ConnectSquare | Earlier than the mockup. The menu was hard to read on a half-dark sky |
+| 2026-12-18 | The campfire button opens the contact page, not an email app | The form works on any computer |

@@ -1,5 +1,5 @@
 import {
-  Hero,
+  Street,
   About,
   Projects,
   Skills,
@@ -8,6 +8,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
 
+type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
 type Project = Database["public"]["Tables"]["projects"]["Row"];
 type SkillCategory = Database["public"]["Tables"]["skill_categories"]["Row"];
 type Skill = Database["public"]["Tables"]["skills"]["Row"];
@@ -33,6 +34,7 @@ export default async function Home() {
     supabase.from("clients").select("*").order("display_order"),
   ]);
 
+  const typedSettings = settings as SiteSettings | null;
   const typedProject = projects as Project[] | null;
   const typedSkillCategories = skillCategories as SkillCategory[] | null;
   const typedSkills = skills as Skill[] | null;
@@ -53,8 +55,11 @@ export default async function Home() {
 
   return (
     <>
-      <Hero settings={settings as any} />
-      <About settings={settings as any} clients={typedClients || []} />
+      <Street
+        photoUrl={typedSettings?.hero_image_url || "/My-Professional-Pic.jpeg"}
+        resumeUrl={typedSettings?.resume_url || "/Dev_Das_Resume.pdf"}
+      />
+      <About settings={typedSettings} clients={typedClients || []} />
       <Projects projects={typedProject || []} />
       <Skills skillCategories={transformedSkillCategories as any} />
       <Contact />

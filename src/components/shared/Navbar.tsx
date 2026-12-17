@@ -20,7 +20,15 @@ export default function Navbar() {
     }
 
     return (
-        <header className="bg-marigold text-plum">
+        <header
+            className={cn(
+                "text-plum",
+                // On the home page the header sits on the street's sky, which turns dark at night
+                pathname === "/"
+                    ? "absolute inset-x-0 top-0 z-10 transition-colors duration-700 [body:has([data-night])_&]:text-cream"
+                    : "bg-marigold"
+            )}
+        >
             <div className="mx-auto flex max-w-[1228px] flex-wrap items-center justify-between gap-x-8 px-6 py-4">
                 <Link href="/" className="inline-flex min-h-11 items-center font-pixel text-[38px] leading-none">
                     Dev Das

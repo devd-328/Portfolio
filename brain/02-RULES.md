@@ -10,6 +10,6 @@
 8. **Follow `04-DESIGN-SYSTEM.md`.** No gradients on text, neon, glass blur, or fade-in on every section.
 9. **Accessible by default.** Real buttons and links, visible focus, readable contrast, and no forced motion.
 10. **Database changes are reviewed first.** Write a SQL file, let Dev read it, then Dev runs it.
-11. **Every step ends with a check:** `npx tsc --noEmit`, `npm run build`, no new lint errors in changed files, and a look at desktop and phone size.
+11. **Every step ends with a check:** `npx tsc --noEmit`, `npm test`, `npm run build`, no new lint errors in changed files, and a look at desktop and phone size.
 12. **Update the brain** at the end of every session.
 13. **Commit and push after every step** to `redesign/walkable-street`, once the checks pass.

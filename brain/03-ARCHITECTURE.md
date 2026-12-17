@@ -39,6 +39,14 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 - New classes: `bg-marigold`, `text-plum` and so on, `font-pixel`, `pixel-border`.
 - Navbar and Footer already hide themselves on `/admin`.
 
+## The street
+
+- `Street.tsx` holds the places, words, links and buttons.
+- `street-walk.ts` moves Dev and the dog, and turns day into night. It writes to the page directly, so React does not re-render on every frame.
+- Place positions must match the drawing in `brain/design/art/street.py`.
+- On the home page the header sits on top of the sky and turns cream at night.
+- `npm test` checks the walking logic.
+
 ## Environment variable names
 
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GMAIL_USER`, `GMAIL_PASS`. Values live only in `.env.local` and Vercel.

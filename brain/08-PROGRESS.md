@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Step 2
+
+- The walkable street replaced the old hero, which is deleted. The loading screen is now plain.
+- Added `npm test`, with 6 tests for the walking logic.
+- Checked: all 11 stops and their links, clicking the street, arrow keys, petting all five dogs, day and night, desktop and phone size. Reduced motion is covered by a test, not by eye. Not tried on a real phone yet.
+
 ### 2026-12-18: Step 1
 
 - New colours, Jersey 15 and Rubik fonts, and the pixel border.
@@ -25,5 +31,7 @@
 | The live site shows 5 clients and 100% satisfaction | Removed in Step 3 |
 | Page descriptions say "3+ years", but site settings say 1 year | Step 9. Ask Dev for the right wording |
 | The blog has no published posts | Step 7 |
+| The stage and the park have no link yet | Step 3 |
+| Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Check the live tables before writing SQL in Step 4 |
