@@ -50,14 +50,15 @@ export default async function ProjectsPage() {
 
     const typedProjects = (projects || []) as Project[];
 
-    // Extract unique categories
-    const categories = ["All", ...Array.from(
-        new Set(typedProjects.map((p) => p.category))
-    )];
-
     return (
-        <div className="min-h-screen pt-8 pb-20">
-            <ProjectListing projects={typedProjects} categories={categories} />
+        <div className="min-h-screen bg-sand">
+            <div className="mx-auto max-w-[1228px] px-6 pt-16 pb-24">
+                <h1 className="text-[clamp(54px,7vw,96px)] leading-none">All my projects</h1>
+                <p className="mt-4 max-w-[56ch] text-xl">
+                    Newest first. Open one to read about it, or go straight to the live site.
+                </p>
+                <ProjectListing projects={typedProjects} />
+            </div>
         </div>
     );
 }

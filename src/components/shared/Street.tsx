@@ -79,7 +79,7 @@ const STOPS: Stop[] = [
     {
         x: 1246,
         name: "The park",
-        text: "I don't have a dog of my own, so I say hello to the ones on the street. Did you pet all five?",
+        text: "I don't have a dog of my own, so I say hello to every one I meet. Did you pet all five?",
         link: DOG_PHOTOS.length > 0 ? { label: "See the dogs I've met", href: "#dogs" } : undefined,
     },
     {

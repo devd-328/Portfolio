@@ -14,7 +14,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 | `src/lib/` | Supabase clients, security helpers, `cn` |
 | `src/proxy.ts` | Session refresh and admin protection |
 | `src/types/supabase.ts` | Database types |
-| `src/content/` | Content kept in code: the five featured projects and the dog photos. Community and life join in Step 6 |
+| `src/content/` | Content kept in code: the five featured projects, project pictures and the dog photos. Community and life join in Step 6 |
 | `public/pixel/` | Pixel art |
 
 ## Data
@@ -28,6 +28,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 | `clients` | Client logos. Empty, and not used in the redesign |
 
 - **Projects** stay in Supabase. New ones are added through one reviewed SQL file.
+- **Project pictures:** the one uploaded in admin is used first, then `src/content/project-images.ts`.
+- **The live site and every preview share one database.** A change there shows on devdas.tech straight away.
 - **Community and life** content lives in `src/content/` as plain TypeScript. `shortcut: Dev cannot edit it from admin; move it to Supabase if Dev wants that.`
 - **Street shops** are fixed in `Street.tsx`, because each shop is drawn into the artwork.
 

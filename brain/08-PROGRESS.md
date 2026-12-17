@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-18: Step 4
+
+- New project list with filters, and new project pages.
+- Wrote the SQL file that adds 16 projects. Tested on a private local database: it adds 16, leaves the five existing ones alone, and adds nothing when run twice.
+- Added five dog photos. The dogs section and the park button on the street now show.
+- Checked with all 21 projects in a stand-in database: every page, filters, screenshot viewer, a missing project, desktop and phone size.
+
 ### 2026-12-18: Step 3
 
 - New home sections: projects, about, community and campfire. The dogs section is built but hidden until there are photos.
@@ -38,7 +45,7 @@
 | The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
 | Page descriptions say "3+ years", but site settings say 1 year | Step 9. Ask Dev for the right wording |
 | The blog has no published posts | Step 7 |
-| The park has no link yet | Appears with the first dog photo |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |
-| `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Check the live tables before writing SQL in Step 4 |
+| `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |
+| Some older project texts make claims that are hard to prove, such as "100% Follow-up Capture" in FollowSpace | Dev to reword in admin |

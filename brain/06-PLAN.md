@@ -8,8 +8,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 1 | Foundation: colours, fonts, header, footer | Done |
 | 2 | Walkable street on the home page | Done |
 | 3 | Rest of the home page | Done |
-| 4 | Projects: 20+ entries, list and detail pages | Next |
-| 5 | About, skills and contact | To do |
+| 4 | Projects: 20+ entries, list and detail pages | Done, waiting for Dev to run the SQL file |
+| 5 | About, skills and contact | Next |
 | 6 | Community and life | To do |
 | 7 | Blog | To do |
 | 8 | Small motion touches | To do |
@@ -46,10 +46,10 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 4. Projects
 
-- [ ] Write one SQL file that adds the missing projects and updates the five that exist
+- [x] Write one SQL file that adds the missing projects. The five that exist are not touched
 - [ ] Dev reviews it, then runs it in Supabase
-- [ ] New list page with filters, and new detail pages
-- [ ] Empty fields such as "result" stay hidden. Nothing is made up to fill them
+- [x] New list page with filters, and new detail pages
+- [x] Empty fields such as "result" stay hidden. Nothing is made up to fill them
 
 **Done when:** all approved projects show, each has a working link, and old project links still open.
 

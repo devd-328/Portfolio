@@ -246,8 +246,6 @@
   word-spacing: normal;
   letter-spacing: 0;
   white-space: normal;
-  text-align: justify;
-  text-justify: inter-word;
   max-width: 100%;
   width: 100%;
   display: block;
@@ -266,7 +264,7 @@
 }
 
 .rich-text-content p {
-  @apply mb-6 leading-relaxed text-muted-foreground/90;
+  @apply mb-6 leading-relaxed text-foreground;
   overflow-wrap: break-word;
   word-break: normal;
   word-spacing: normal;
