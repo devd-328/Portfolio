@@ -57,7 +57,7 @@ Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, frame
 
 ## Text from the admin editor
 
-Project and blog text goes through `cleanRichText` in `src/lib/rich-text.ts`. It removes unsafe code and inline colours, and lets long lines wrap.
+Project and blog text goes through `cleanRichText` in `src/lib/rich-text.ts`, which uses `sanitize-html`. It removes unsafe code and inline colours, and lets long lines wrap. Do not go back to `isomorphic-dompurify`: it broke every project page on Vercel.
 
 ## Contact form
 
