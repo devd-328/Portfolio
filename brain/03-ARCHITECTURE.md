@@ -50,6 +50,10 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 - `npm test` checks the walking logic.
 - `StreetScene.tsx` shows a still piece of the same drawing, on the Community and Life pages.
 
+## Text from the admin editor
+
+Project and blog text goes through `cleanRichText` in `src/lib/rich-text.ts`. It removes unsafe code and inline colours, and lets long lines wrap.
+
 ## Contact form
 
 - `Contact.tsx` posts to `/api/contact`, which emails Dev through Gmail.

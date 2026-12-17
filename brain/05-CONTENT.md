@@ -39,4 +39,4 @@ The dogs section and the park button on the street then appear by themselves.
 | The year of Imagination Destination | Any time |
 | Photos of other animals, events and hobbies. Dog photos are done | Any time |
 | Which hobbies to show | Any time |
-| Blog topics or drafts. There are no published posts yet | Step 7 |
+| Review of the first blog post, and whether the university fees project was a team project | Before launch |

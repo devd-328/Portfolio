@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Step 7
+
+- New blog list and article pages, with clear messages when there are no posts or they cannot be loaded.
+- Drafted the first post from Dev's own research paper. It is not published.
+- Checked with stand-in posts: headings, lists, quotes, unsafe code, long words, desktop and phone size.
+
 ### 2026-12-18: Step 6
 
 - New Community and Life pages, each opening with a piece of the pixel street.
@@ -57,7 +63,7 @@
 |---|---|
 | The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
 | Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
-| The blog has no published posts | Step 7 |
+| The blog has no published posts | The first draft is waiting for review |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |

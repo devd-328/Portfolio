@@ -1,8 +1,8 @@
-import DOMPurify from "isomorphic-dompurify";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { cleanRichText } from "@/lib/rich-text";
 import { createClient } from "@/lib/supabase/server";
 import { ProjectGallery } from "@/components/shared/ProjectGallery";
 import { PROJECT_IMAGES } from "@/content/project-images";
@@ -71,11 +71,6 @@ export default async function ProjectPage(props: Props) {
 
     const project = data as Project;
     const image = project.image_url || PROJECT_IMAGES[params.slug];
-    // The admin editor saves non-breaking spaces, which stop lines from wrapping, and inline colours
-    const description = DOMPurify.sanitize(project.full_description ?? "", { FORBID_ATTR: ["style"] }).replace(
-        /&nbsp;|\u00a0/g,
-        " "
-    );
     const story = [
         { title: "The problem", text: project.challenge },
         { title: "What I built", text: project.solution },
@@ -129,7 +124,7 @@ export default async function ProjectPage(props: Props) {
 
                 <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1.8fr_1fr]">
                     <div className="max-w-[68ch]">
-                        <div className="rich-text-content" dangerouslySetInnerHTML={{ __html: description }} />
+                        <div className="rich-text-content" dangerouslySetInnerHTML={{ __html: cleanRichText(project.full_description) }} />
                     </div>
                     <dl className="flex flex-col gap-6">
                         <div>

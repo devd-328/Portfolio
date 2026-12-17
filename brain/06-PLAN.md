@@ -11,8 +11,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 4 | Projects: 20+ entries, list and detail pages | Done, waiting for Dev to run the SQL file |
 | 5 | About, skills and contact | Done, waiting for a test message from Dev |
 | 6 | Community and life | Done, event photos and hobbies can follow |
-| 7 | Blog | Next |
-| 8 | Small motion touches | To do |
+| 7 | Blog | Done, first post waiting for review |
+| 8 | Small motion touches | Next |
 | 9 | Speed, phones, search and accessibility | To do |
 | 10 | Launch | To do |
 
@@ -75,8 +75,12 @@ Shrink photos and remove location data from them before they go in.
 
 ## Step 7. Blog
 
-- [ ] Restyle the list and the article page for comfortable reading
-- [ ] Publish the first post if Dev has one. Otherwise hide Blog from the menu
+- [x] Restyle the list and the article page for comfortable reading
+- [x] Draft a first post: [drafts/university-fees.md](drafts/university-fees.md)
+- [ ] Dev fills in the two [DEV] notes and approves the text
+- [ ] Publish it at launch, because its picture is not on the live site yet
+
+**Done when:** the first post is published. If it is not ready at launch, hide Blog from the menu.
 
 ## Step 8. Small motion touches
 
