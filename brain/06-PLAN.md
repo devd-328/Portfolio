@@ -8,7 +8,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 1 | Foundation: colours, fonts, header, footer | Done |
 | 2 | Walkable street on the home page | Done |
 | 3 | Rest of the home page | Done |
-| 4 | Projects: 20+ entries, list and detail pages | Done, waiting for Dev to run the SQL file |
+| 4 | Projects: 20+ entries, list and detail pages | Done |
 | 5 | About, skills and contact | Done, waiting for a test message from Dev |
 | 6 | Community and life | Done, event photos and hobbies can follow |
 | 7 | Blog | Done, first post waiting for review |
@@ -47,7 +47,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 ## Step 4. Projects
 
 - [x] Write one SQL file that adds the missing projects. The five that exist are not touched
-- [ ] Dev reviews it, then runs it in Supabase
+- [x] Dev reviews it, then runs it in Supabase (done 2026-12-18, 21 projects)
 - [x] New list page with filters, and new detail pages
 - [x] Empty fields such as "result" stay hidden. Nothing is made up to fill them
 

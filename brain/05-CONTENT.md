@@ -34,7 +34,7 @@ The dogs section and the park button on the street then appear by themselves.
 
 | What | Needed for |
 |---|---|
-| OK to show Al Lateef Shinwari, Mamasako and Strydex, and whether any was client work | Before running the projects SQL file |
+| Whether Al Lateef Shinwari, Mamasako or Strydex was client work. Dev ran the projects file, which shows all three | Before launch |
 | Dates of the FlyRank AI internship | Any time |
 | The year of Imagination Destination | Any time |
 | Photos of other animals, events and hobbies. Dog photos are done | Any time |
