@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
 import { About } from "@/components/shared";
-import PageTransition from "@/components/shared/PageTransition";
 
 type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
-type Client = Database["public"]["Tables"]["clients"]["Row"];
 
 export const metadata: Metadata = {
     title: "About Me",
@@ -42,19 +40,8 @@ export const revalidate = 60;
 export default async function AboutPage() {
     const supabase = await createClient();
 
-    const [{ data: settings }, { data: clients }] = await Promise.all([
-        supabase.from("site_settings").select("*").single(),
-        supabase.from("clients").select("*").order("display_order"),
-    ]);
+    const { data } = await supabase.from("site_settings").select("*").single();
+    const settings = data as SiteSettings | null;
 
-    return (
-        <PageTransition>
-            <main className="min-h-screen pt-8 pb-16">
-                <About
-                    settings={settings as SiteSettings | null}
-                    clients={(clients as Client[] | null) ?? []}
-                />
-            </main>
-        </PageTransition>
-    );
+    return <About photoUrl={settings?.about_image_url} />;
 }

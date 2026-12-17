@@ -1,255 +1,94 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github, Folder } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
-import { Database } from "@/types/supabase";
+import { FEATURED_PROJECTS } from "@/content/featured-projects";
 
-type Project = Database["public"]["Tables"]["projects"]["Row"];
+const { shinwari, connectsquare, couchsync, mamasako, strydex } = FEATURED_PROJECTS;
 
-function ProjectCard({
-    project,
-    index,
-}: {
-    project: Project;
-    index: number;
-}) {
+const others = [
+    {
+        ...connectsquare,
+        text: "One place for Pakistani students to find campus events and volunteering. My final year project.",
+    },
+    {
+        ...couchsync,
+        text: "Watch films in sync with friends who live far away, with video calls and live chat.",
+    },
+    {
+        ...mamasako,
+        text: "A Karachi coffee shop site. Customers order on WhatsApp and staff follow orders on a live dashboard.",
+    },
+    {
+        ...strydex,
+        text: "Website for a Pakistani robotics startup that builds walking-assist devices for rehabilitation.",
+    },
+];
+
+export default function Projects() {
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="h-full"
-        >
-            <Link href={`/projects/${project.slug || project.id}`} className="h-full block">
-                <Card className="group relative overflow-hidden border-border/50 bg-background/50 backdrop-blur-sm hover:border-brand-start/50 transition-all duration-500 cursor-pointer h-full flex flex-col">
-                    {/* Image Container */}
-                    <div className="relative aspect-video overflow-hidden">
-                        {project.image_url ? (
-                            <Image
-                                src={project.image_url}
-                                alt={project.title}
-                                fill
-                                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            />
-                        ) : (
-                            <>
-                                <div className="absolute inset-0 bg-linear-to-br from-brand-start/20 via-background to-brand-middle/20" />
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <Folder className="w-16 h-16 text-muted-foreground/30" />
-                                </div>
-                            </>
-                        )}
-
-                        {/* Overlay on Hover */}
-                        <div className="absolute inset-0 bg-linear-to-t from-background via-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-                            <div className="flex gap-3">
-                                {project.live_url && (
-                                    <motion.span
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            window.open(project.live_url!, "_blank");
-                                        }}
-                                        whileHover={{ scale: 1.1 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="p-3 rounded-full bg-linear-to-r from-brand-start to-brand-middle text-white shadow-lg cursor-pointer"
-                                    >
-                                        <ExternalLink className="w-5 h-5" />
-                                    </motion.span>
-                                )}
-                                {project.github_url && (
-                                    <motion.span
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            window.open(project.github_url!, "_blank");
-                                        }}
-                                        whileHover={{ scale: 1.1 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="p-3 rounded-full bg-muted hover:bg-muted/80 text-foreground shadow-lg cursor-pointer"
-                                    >
-                                        <Github className="w-5 h-5" />
-                                    </motion.span>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Featured Badge */}
-                        {project.featured && (
-                            <div className="absolute top-3 right-3">
-                                <Badge className="bg-linear-to-r from-brand-start to-brand-middle text-white border-0">
-                                    Featured
-                                </Badge>
-                            </div>
-                        )}
-                    </div>
-
-                    <CardContent className="p-6 flex-1 flex flex-col">
-                        {/* Category */}
-                        <Badge
-                            variant="secondary"
-                            className="mb-3 text-xs bg-brand-start/10 text-brand-start border-brand-start/20"
-                        >
-                            {project.category}
-                        </Badge>
-
-                        {/* Title */}
-                        <h3 className="text-xl font-semibold mb-2 group-hover:text-brand-start transition-colors">
-                            {project.title}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                            {project.short_description}
-                        </p>
-
-                        <div className="mt-auto">
-                            {/* Technologies */}
-                            <div className="flex flex-wrap gap-2">
-                                {project.technologies.slice(0, 4).map((tech) => (
-                                    <span
-                                        key={tech}
-                                        className="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground"
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                                {project.technologies.length > 4 && (
-                                    <span className="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground">
-                                        +{project.technologies.length - 4}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-            </Link>
-        </motion.div>
-    );
-}
-
-interface ProjectsProps {
-    projects?: Project[];
-    loading?: boolean;
-}
-
-export default function Projects({ projects: initialProjects = [], loading = false }: ProjectsProps) {
-    const [activeCategory, setActiveCategory] = useState("All");
-    const [projects, setProjects] = useState<Project[]>(initialProjects);
-    const [categories, setCategories] = useState<string[]>(["All"]);
-    const ref = useRef(null);
-
-    useEffect(() => {
-        setProjects(initialProjects);
-        // Extract unique categories
-        const uniqueCategories = Array.from(
-            new Set((initialProjects || []).map((p: Project) => p.category))
-        ) as string[];
-        setCategories(["All", ...uniqueCategories]);
-    }, [initialProjects]);
-
-    const filteredProjects =
-        activeCategory === "All"
-            ? projects
-            : projects.filter((p) => p.category === activeCategory);
-
-    return (
-        <section id="projects" className="relative py-8 md:py-12 overflow-hidden">
-            {/* Background Elements */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-1/4 right-0 w-96 h-96 bg-brand-start/10 rounded-full blur-[128px]" />
-                <div className="absolute bottom-1/4 left-0 w-72 h-72 bg-brand-middle/10 rounded-full blur-[128px]" />
-            </div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header */}
-                <motion.div
-                    ref={ref}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-8"
-                >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-linear-to-r from-brand-start/10 to-brand-middle/10 border border-brand-start/20 mb-6">
-                        <Folder className="w-4 h-4 text-brand-start" />
-                        <span className="text-sm font-medium text-brand-start">
-                            My Projects
-                        </span>
-                    </div>
-
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                        Featured{" "}
-                        <span className="bg-linear-to-r from-brand-start to-brand-middle bg-clip-text text-transparent">
-                            Works
-                        </span>
-                    </h2>
-
-                    <p className="text-muted-foreground max-w-2xl mx-auto">
-                        Explore my recent projects showcasing my skills in full-stack
-                        development, from responsive web apps to scalable backend systems.
+        <section id="projects" className="bg-sand py-24">
+            <div className="mx-auto flex max-w-[1228px] flex-col gap-14 px-6">
+                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">Things I&apos;ve built</h2>
+                    <p className="max-w-[44ch]">
+                        Five to start with. Each one is running, so you can open it and click around.
                     </p>
-                </motion.div>
+                </div>
 
-                {/* Category Filter */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="flex flex-wrap justify-center gap-3 mb-12"
-                >
-                    {categories.map((category: string) => (
-                        <Button
-                            key={category}
-                            variant={activeCategory === category ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setActiveCategory(category)}
-                            className={
-                                activeCategory === category
-                                    ? "bg-linear-to-r from-brand-start to-brand-middle text-white border-0"
-                                    : "border-brand-start/30 hover:border-brand-start/50 hover:bg-brand-start/10"
-                            }
+                <article className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1.7fr_1fr]">
+                    <Screenshot project={shinwari} sizes="(min-width: 1024px) 720px, 100vw" />
+                    <div className="flex flex-col items-start gap-4">
+                        <h3 className="text-5xl leading-[1.1]">{shinwari.name}</h3>
+                        <p>
+                            A restaurant website you can order from. The order reaches the restaurant on WhatsApp, and
+                            the customer follows it from cooking to delivery.
+                        </p>
+                        <p>TypeScript, with an admin panel for the restaurant.</p>
+                        <a
+                            href={shinwari.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pixel-button mt-1 bg-lamp"
                         >
-                            {category}
-                        </Button>
-                    ))}
-                </motion.div>
+                            Visit the site
+                        </a>
+                    </div>
+                </article>
 
-                {/* Projects Grid */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredProjects.map((project, index) => (
-                        <ProjectCard key={project.id} project={project} index={index} />
+                <div className="grid gap-x-9 gap-y-12 md:grid-cols-2">
+                    {others.map((project) => (
+                        <article key={project.name} className="flex flex-col items-start gap-4">
+                            <Screenshot project={project} sizes="(min-width: 768px) 572px, 100vw" />
+                            <h3 className="mt-1 text-4xl leading-[1.1]">{project.name}</h3>
+                            <p>{project.text}</p>
+                            <a
+                                href={project.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-11 items-center font-medium underline"
+                            >
+                                Visit {project.name}
+                            </a>
+                        </article>
                     ))}
                 </div>
 
-                {/* View All Button */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="text-center mt-6"
-                >
-                    <Link href="/projects" className="inline-block">
-                        <Button
-                            variant="outline"
-                            size="lg"
-                            className="group border-brand-start/30 hover:border-brand-start/50 hover:bg-brand-start/10"
-                        >
-                            View All Projects
-                            <ExternalLink className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Button>
-                    </Link>
-                </motion.div>
+                <Link href="/projects" className="pixel-button self-start bg-plum text-cream">
+                    See all my projects
+                </Link>
             </div>
         </section>
+    );
+}
+
+function Screenshot({ project, sizes }: { project: { name: string; image: string }; sizes: string }) {
+    return (
+        <Image
+            src={project.image}
+            alt={`${project.name} home page`}
+            width={1120}
+            height={700}
+            sizes={sizes}
+            className="pixel-border w-full"
+        />
     );
 }

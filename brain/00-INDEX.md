@@ -6,7 +6,7 @@ last_updated: 2026-12-18
 
 This folder is the single source of truth for the redesign. If something is not here or in the code, it is not a fact.
 
-**Right now:** Step 2 is done. Next is Step 3 in [06-PLAN.md](06-PLAN.md).
+**Right now:** Step 3 is done. Next is Step 4 in [06-PLAN.md](06-PLAN.md).
 
 ## Files in this folder
 
@@ -41,10 +41,10 @@ The finished images live in [public/pixel/](../public/pixel/).
 | Fonts, colours, frame | `src/app/layout.tsx`, `src/app/globals.css` | 1 |
 | Header and footer | `src/components/shared/Navbar.tsx`, `Footer.tsx`, `ThemeProvider.tsx` | 1 |
 | Street | `src/components/shared/Street.tsx`, `src/lib/street-walk.ts` and its test | 2 |
-| Home | `src/app/page.tsx`, `src/app/loading.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx` | 2, 3 |
+| Home | `src/app/page.tsx`, `src/app/loading.tsx`, `Projects.tsx`, `About.tsx`, `Community.tsx`, `Dogs.tsx`, `Campfire.tsx`, `src/content/` | 2, 3 |
 | Projects | `src/app/projects/**`, `ProjectListing.tsx`, `ProjectGallery.tsx`, `supabase/migrations/` (new file) | 4 |
-| About, skills, contact | `src/app/about/`, `skills/`, `contact/`, `Skills.tsx` | 5 |
-| Community and life | `src/app/community/`, `src/app/life/`, `src/content/` (all new) | 6 |
+| About, skills, contact | `src/app/about/`, `skills/`, `contact/`, `Skills.tsx`, `Contact.tsx` | 5 |
+| Community and life | `src/app/community/`, `src/app/life/` (both new) | 6 |
 | Blog | `src/app/blog/**` | 7 |
 | Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png` | 9 |
 

@@ -17,4 +17,6 @@
 | 2026-12-18 | The dark mode switch moved to the admin sidebar | It only existed in the public header, so admin would have lost it |
 | 2026-12-18 | Commit and push after every step | Dev asked for it |
 | 2026-12-18 | Night falls between CouchSync and ConnectSquare | Earlier than the mockup. The menu was hard to read on a half-dark sky |
+| 2026-12-18 | The five home page projects are in code, not the database | They match the five shops drawn on the street |
+| 2026-12-18 | No skills section on the home page | The about section lists them. The full list stays on `/skills` |
 | 2026-12-18 | The campfire button opens the contact page, not an email app | The form works on any computer |

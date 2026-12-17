@@ -14,16 +14,16 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 | `src/lib/` | Supabase clients, security helpers, `cn` |
 | `src/proxy.ts` | Session refresh and admin protection |
 | `src/types/supabase.ts` | Database types |
-| `src/content/` | New in Step 6: community and life content |
+| `src/content/` | Content kept in code: the five featured projects and the dog photos. Community and life join in Step 6 |
 | `public/pixel/` | Pixel art |
 
 ## Data
 
 | Table | Used for |
 |---|---|
-| `projects` | Project pages and the home page list |
+| `projects` | Project pages. The home page uses `src/content/featured-projects.ts` instead |
 | `blogs` | Blog |
-| `site_settings` | Bio, photo, resume and social links |
+| `site_settings` | Photos, resume and social links. The bio and the number counters are no longer shown |
 | `skill_categories`, `skills` | Skills |
 | `clients` | Client logos. Empty, and not used in the redesign |
 

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { DOG_PHOTOS } from "@/content/dogs";
+import { FEATURED_PROJECTS } from "@/content/featured-projects";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +21,11 @@ interface Stop {
     link?: { label: string; href: string };
 }
 
+const shop = (key: keyof typeof FEATURED_PROJECTS) => {
+    const { name, image, url } = FEATURED_PROJECTS[key];
+    return { name, image, link: { label: "Visit the site", href: url } };
+};
+
 // Each place is drawn into street-day.png, so x must match brain/design/art/street.py
 const STOPS: Stop[] = [
     {
@@ -30,42 +37,32 @@ const STOPS: Stop[] = [
         x: 241,
         name: "Tea stall",
         text: "Sit down for a minute. I build web apps with React, Next.js, Node.js and Supabase, and I like seeing them go live.",
-        link: { label: "More about me", href: "/about" },
+        link: { label: "More about me", href: "#about" },
     },
     {
         x: 345,
-        name: "Al Lateef Shinwari",
+        ...shop("shinwari"),
         text: "A restaurant website you can order from. Orders arrive on WhatsApp, and customers follow them from cooking to delivery.",
-        image: "/projects/al-lateef-shinwari.jpg",
-        link: { label: "Visit the site", href: "https://allateefshinwari.vercel.app" },
     },
     {
         x: 465,
-        name: "Mamasako",
+        ...shop("mamasako"),
         text: "A Karachi coffee shop. Customers order on WhatsApp and staff follow orders on a live dashboard.",
-        image: "/projects/mamasako.jpg",
-        link: { label: "Visit the site", href: "https://mamasakocafe.vercel.app" },
     },
     {
         x: 590,
-        name: "CouchSync",
+        ...shop("couchsync"),
         text: "A cinema for friends who live far apart. Watch films in sync, with video calls and live chat.",
-        image: "/projects/couchsync.jpg",
-        link: { label: "Visit the site", href: "https://couchsync.vercel.app" },
     },
     {
         x: 725,
-        name: "ConnectSquare",
+        ...shop("connectsquare"),
         text: "Where Pakistani students find campus events and volunteering. My final year project.",
-        image: "/projects/connectsquare.jpg",
-        link: { label: "Visit the site", href: "https://connect-square-fyp-project.vercel.app" },
     },
     {
         x: 855,
-        name: "Strydex Robotics",
+        ...shop("strydex"),
         text: "Website for a Pakistani robotics startup that builds walking-assist devices for rehabilitation.",
-        image: "/projects/strydex.jpg",
-        link: { label: "Visit the site", href: "https://strydex-rose.vercel.app" },
     },
     {
         x: 985,
@@ -77,11 +74,13 @@ const STOPS: Stop[] = [
         x: 1111,
         name: "The stage",
         text: "I volunteer at tech events in Karachi: +92 Disrupt, Slush'D Karachi and CONNEX'25.",
+        link: { label: "See my community work", href: "#community" },
     },
     {
         x: 1246,
         name: "The park",
         text: "I don't have a dog of my own, so I say hello to the ones on the street. Did you pet all five?",
+        link: DOG_PHOTOS.length > 0 ? { label: "See the dogs I've met", href: "#dogs" } : undefined,
     },
     {
         x: 1392,
@@ -306,9 +305,9 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                     {stop.link && (
                         <Link
                             href={stop.link.href}
-                            target={stop.link.href.startsWith("/") ? undefined : "_blank"}
+                            target={stop.link.href.startsWith("http") ? "_blank" : undefined}
                             rel="noopener noreferrer"
-                            className="pixel-border inline-flex min-h-12 items-center bg-truck px-5 font-medium text-white"
+                            className="pixel-button bg-truck text-white"
                         >
                             {stop.link.label}
                         </Link>

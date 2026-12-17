@@ -40,6 +40,13 @@
 
 Two more are waiting for Dev's description and permission. That makes 24.
 
+## How to add dog photos
+
+1. Put the pictures in `public/dogs/`.
+2. Add a line for each in `src/content/dogs.ts`, with a short description.
+
+The dogs section and the park button on the street then appear by themselves.
+
 ## Needed from Dev
 
 | What | Needed for |

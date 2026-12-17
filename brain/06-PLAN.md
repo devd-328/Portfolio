@@ -7,8 +7,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 0 | Branch, brain folder, saved artwork | Done |
 | 1 | Foundation: colours, fonts, header, footer | Done |
 | 2 | Walkable street on the home page | Done |
-| 3 | Rest of the home page | Next |
-| 4 | Projects: 20+ entries, list and detail pages | To do |
+| 3 | Rest of the home page | Done |
+| 4 | Projects: 20+ entries, list and detail pages | Next |
 | 5 | About, skills and contact | To do |
 | 6 | Community and life | To do |
 | 7 | Blog | To do |
@@ -37,10 +37,10 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 3. Rest of the home page
 
-- [ ] Projects, about, community, dogs and campfire sections
-- [ ] Photo and resume link come from `site_settings`
-- [ ] Remove the client, project and satisfaction counters
-- [ ] Link the stage and the park on the street to the new community and dogs sections
+- [x] Projects, about, community, dogs and campfire sections
+- [x] Photo and resume link come from `site_settings`
+- [x] Remove the client, project and satisfaction counters
+- [x] Link the stage to the community section. The park links to the dogs section once there are photos
 
 **Done when:** the home page matches the approved mockup. A section whose photos are missing stays hidden.
 

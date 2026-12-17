@@ -183,6 +183,10 @@
   box-shadow: 0 -4px 0 #3B2036, 0 4px 0 #3B2036, -4px 0 0 #3B2036, 4px 0 0 #3B2036;
 }
 
+@utility pixel-button {
+  @apply pixel-border inline-flex min-h-12 items-center px-5 font-medium;
+}
+
 @layer base {
   .site body {
     font-family: var(--font-rubik), sans-serif;

@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-18: Step 3
+
+- New home sections: projects, about, community and campfire. The dogs section is built but hidden until there are photos.
+- The client, project and satisfaction numbers are gone from the home and about pages.
+- `/about` shows the same short section for now. Its full version comes in Step 5.
+- Checked: every link, desktop and phone size, and the dogs section with stand-in pictures.
+
 ### 2026-12-18: Step 2
 
 - The walkable street replaced the old hero, which is deleted. The loading screen is now plain.
@@ -28,10 +35,10 @@
 
 | Issue | Plan |
 |---|---|
-| The live site shows 5 clients and 100% satisfaction | Removed in Step 3 |
+| The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
 | Page descriptions say "3+ years", but site settings say 1 year | Step 9. Ask Dev for the right wording |
 | The blog has no published posts | Step 7 |
-| The stage and the park have no link yet | Step 3 |
+| The park has no link yet | Appears with the first dog photo |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Check the live tables before writing SQL in Step 4 |
