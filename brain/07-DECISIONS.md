@@ -1,0 +1,16 @@
+# Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-18 | No 3D. Pixel art instead | Dev does not want the site to slow down |
+| 2026-12-18 | Cozy and warm. No neon, no glass effects, no "AI look" | Dev's taste |
+| 2026-12-18 | The guide is a street dog | Dev has no dog, but meets them on the street |
+| 2026-12-18 | Street on top, normal page below | Fun first, and recruiters can still scroll |
+| 2026-12-18 | No client or satisfaction numbers | Dev has none to show yet |
+| 2026-12-18 | Only the important projects, about 24 of 41 repositories | Forks, lab work and empty repositories are left out |
+| 2026-12-18 | Jersey 15 for headings instead of Pixelify Sans | Easier to read |
+| 2026-12-18 | Work in steps on `redesign/walkable-street` | The live site stays safe |
+| 2026-12-18 | Projects are added with one SQL file | Dev does not want to type them into admin |
+| 2026-12-18 | Community and life content in code, not the database [ASSUMED] | Less to build. Can move later |
+| 2026-12-18 | Skills without percentages [ASSUMED] | Percentages cannot be proven |
+| 2026-12-18 | No dark mode switch on the public site [ASSUMED] | Day and night now belong to the street |

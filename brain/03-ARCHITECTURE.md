@@ -1,0 +1,42 @@
+# Architecture
+
+## Tech [CONFIRMED]
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-motion, next-themes, nodemailer. Hosted on Vercel at devdas.tech.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/app/` | Pages. `layout.tsx` wraps both the public site and admin |
+| `src/components/shared/` | Public site components |
+| `src/components/admin/`, `src/components/ui/` | Admin panel and its building blocks |
+| `src/lib/` | Supabase clients, security helpers, `cn` |
+| `src/proxy.ts` | Session refresh and admin protection |
+| `src/types/supabase.ts` | Database types |
+| `src/content/` | New in Step 6: community and life content |
+| `public/pixel/` | Pixel art |
+
+## Data
+
+| Table | Used for |
+|---|---|
+| `projects` | Project pages and the home page list |
+| `blogs` | Blog |
+| `site_settings` | Bio, photo, resume and social links |
+| `skill_categories`, `skills` | Skills |
+| `clients` | Client logos. Empty, and not used in the redesign |
+
+- **Projects** stay in Supabase. New ones are added through one reviewed SQL file.
+- **Community and life** content lives in `src/content/` as plain TypeScript. `shortcut: Dev cannot edit it from admin; move it to Supabase if Dev wants that.`
+- **Street shops** are fixed in `Street.tsx`, because each shop is drawn into the artwork.
+
+## Theme
+
+- The admin panel keeps the current colour names and dark mode.
+- The public site gets new colour names. Its day and night belong to the street, so the dark mode switch leaves the public header.
+- Navbar and Footer already hide themselves on `/admin`.
+
+## Environment variable names
+
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GMAIL_USER`, `GMAIL_PASS`. Values live only in `.env.local` and Vercel.

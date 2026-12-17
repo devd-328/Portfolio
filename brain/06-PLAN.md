@@ -1,0 +1,95 @@
+# Implementation plan
+
+One step at a time. Each step ends with the checks in rule 11, a look by Dev, and a yes before the next one.
+
+| Step | What | Status |
+|---|---|---|
+| 0 | Branch, brain folder, saved artwork | Done |
+| 1 | Foundation: colours, fonts, header, footer | Next |
+| 2 | Walkable street on the home page | To do |
+| 3 | Rest of the home page | To do |
+| 4 | Projects: 20+ entries, list and detail pages | To do |
+| 5 | About, skills and contact | To do |
+| 6 | Community and life | To do |
+| 7 | Blog | To do |
+| 8 | Small motion touches | To do |
+| 9 | Speed, phones, search and accessibility | To do |
+| 10 | Launch | To do |
+
+## Step 1. Foundation
+
+- [ ] Load Jersey 15 and Rubik in `layout.tsx`
+- [ ] Add the new colours and the pixel border to `globals.css`, leaving the admin colours alone
+- [ ] Stop Tailwind from scanning `brain/`
+- [ ] Restyle the header with the new menu, and a phone menu
+- [ ] Restyle the footer
+
+**Done when:** every public page has the new header, footer, fonts and background, and the admin panel looks the same as before. Inner pages will look half-finished until their own step.
+
+## Step 2. Walkable street
+
+- [ ] Build `Street.tsx` from the mockup: walking, stops, day and night, dogs to pet
+- [ ] Support mouse, touch, keyboard and reduced motion
+- [ ] Take fresh screenshots for the five shops
+- [ ] Replace the old hero, and delete it if nothing else uses it
+
+**Done when:** you can walk the whole street on a computer and a phone, and all links work.
+
+## Step 3. Rest of the home page
+
+- [ ] Projects, about, community, dogs and campfire sections
+- [ ] Photo and resume link come from `site_settings`
+- [ ] Remove the client, project and satisfaction counters
+
+**Done when:** the home page matches the approved mockup. A section whose photos are missing stays hidden.
+
+## Step 4. Projects
+
+- [ ] Write one SQL file that adds the missing projects and updates the five that exist
+- [ ] Dev reviews it, then runs it in Supabase
+- [ ] New list page with filters, and new detail pages
+- [ ] Empty fields such as "result" stay hidden. Nothing is made up to fill them
+
+**Done when:** all approved projects show, each has a working link, and old project links still open.
+
+## Step 5. About, skills and contact
+
+- [ ] About: story, courses, achievements, resume button
+- [ ] Skills: grouped lists without percentages [ASSUMED]
+- [ ] Contact: the same form and email sending, with the campfire look
+
+**Done when:** a test message arrives in Dev's inbox.
+
+## Step 6. Community and life
+
+- [ ] `/community`: events, societies, photos
+- [ ] `/life`: the dog album, other animals, hobbies
+- [ ] Shrink photos and remove location data from them before they go in
+
+**Done when:** both pages are live in the header menu with real photos.
+
+## Step 7. Blog
+
+- [ ] Restyle the list and the article page for comfortable reading
+- [ ] Publish the first post if Dev has one. Otherwise hide Blog from the menu
+
+## Step 8. Small motion touches
+
+- [ ] Fire flicker, chai steam, tail wag
+- [ ] Petting a street dog shows Dev's real photo of one
+
+**Done when:** nothing moves with reduced motion on.
+
+## Step 9. Final checks
+
+- [ ] Speed test on a phone connection
+- [ ] Phone, tablet and desktop, plus keyboard only
+- [ ] Page titles, descriptions, share image and sitemap. Remove "3+ years" claims
+- [ ] Delete unused components and leftover debug files, after asking Dev
+
+## Step 10. Launch
+
+- [ ] Push the branch and open a pull request
+- [ ] Dev checks the Vercel preview
+- [ ] Merge only when Dev says yes
+- [ ] Check devdas.tech, and the old links, after it goes live

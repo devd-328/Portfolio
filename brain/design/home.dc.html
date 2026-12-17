@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Das, home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#8C5A4A}
+a{color:#3B2036}a:hover{color:#8A2F22}
+.dark{color:#FFF3D6}.dark:hover{color:#F9D36B}
+.px{box-shadow:0 -4px 0 #3B2036,0 4px 0 #3B2036,-4px 0 0 #3B2036,4px 0 0 #3B2036;margin:4px}
+.bg{image-rendering:pixelated;background-repeat:no-repeat}
+.sky{position:absolute;inset:0;background-repeat:repeat-x;background-position:0 100%;image-rendering:pixelated}
+.s0{background-color:#F9CF6B;background-image:url(/_blob/31018858f6b586413c2d649ffaaefd60)}
+.s1{background-color:#EF8F62;background-image:url(/_blob/419b6bb4635668f97721c2e31b88d0a7)}
+.s2{background-color:#3A2145;background-image:url(/_blob/8049984825dc31e52d1fc0d3246db3cb)}
+.day{background-image:url(/_blob/ded31698fac0d0f271ec254782435096)}.night{background-image:url(/_blob/565e843859b66c99a19f3f94b794605b)}
+.dev{background-image:url(/_blob/e0baba28f30d28a6db9df1d7c802625d)}.dog{background-image:url(/_blob/8cdc83a783bece630f8b9daa9526e811)}.stray{background-image:url(/_blob/26013494ace6969ce83ce2a1063ba94f)}
+a:focus-visible,button:focus-visible{outline:4px solid #FFF3D6;outline-offset:5px}
+</style>
+</helmet>
+<main style="font-family: Rubik, sans-serif; font-size: 18px; line-height: 1.6; color: #3B2036">
+<div onKeyDown="{{ keyDown }}" onKeyUp="{{ keyUp }}" style="font-family: Rubik, sans-serif; font-size: 18px; line-height: 1.55; color: #3B2036; background: {{ ground }}; transition: background .8s">
+<section id="street" aria-label="The street" style="position: relative; height: max(580px, calc(760px - 25vw)); overflow: clip; cursor: pointer" ref="{{ sceneRef }}" onClick="{{ walkHere }}">
+<div class="sky s0"></div><div class="sky s1" ref="{{ duskRef }}" style="opacity: 0"></div><div class="sky s2" ref="{{ nightSkyRef }}" style="opacity: 0"></div>
+<div ref="{{ worldRef }}" style="position: absolute; left: 0; bottom: -1px; width: 4500px; height: 510px; will-change: transform">
+<div class="bg day" style="position: absolute; inset: 0"></div>
+<div class="bg night" ref="{{ nightRef }}" style="position: absolute; inset: 0; opacity: 0"></div>
+<sc-for list="{{ signs }}" as="s" hint-placeholder-count="5"><span style="position: absolute; left: {{ s.left }}; top: {{ s.top }}; transform: translateX(-50%); white-space: nowrap; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 33px; line-height: 42px; color: #FFF3D6">{{ s.text }}</span></sc-for>
+<sc-for list="{{ strays }}" as="d" hint-placeholder-count="5"><button class="bg stray" type="button" aria-label="{{ d.label }}" onClick="{{ d.pet }}" onFocus="{{ d.focus }}" style="position: absolute; left: {{ d.left }}; top: 390px; width: 78px; height: 72px; padding: 0; border: 0; background-color: transparent; background-position: {{ d.pos }}; cursor: pointer"></button></sc-for>
+<sc-if value="{{ hasBubble }}" hint-placeholder-val="{{ false }}"><span class="px" role="status" style="position: absolute; left: {{ bubbleLeft }}; top: 338px; transform: translateX(-30%); white-space: nowrap; padding: 2px 12px; background: #FFF3D6; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 28px; line-height: 34px">{{ bubble }}</span></sc-if>
+<div class="bg dog" ref="{{ dogRef }}" style="position: absolute; left: 0; top: 408px; width: 102px; height: 78px"></div>
+<div class="bg dev" ref="{{ devRef }}" style="position: absolute; left: 0; top: 372px; width: 72px; height: 114px"></div>
+</div>
+<header style="position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 14px 24px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px">
+<a href="#street" style="color: {{ ink }}; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 38px; text-decoration: none">Dev Das</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="Projects.dc.html" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">Projects</a><a href="#about" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">About</a><a href="#community" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">Community</a><a href="#life" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">Life</a><a href="#" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">Blog</a><a href="#contact" style="color: {{ ink }}; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500">Contact</a></nav></header>
+<div style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 10px 24px 0; pointer-events: none; opacity: {{ introOpacity }}; transition: opacity .4s; color: {{ ink }}">
+<h1 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(42px, 6vw, 84px); line-height: .95">I'm Dev. Walk my street.</h1>
+<p style="margin: 8px 0 0; font-size: 20px">Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I built.</p></div>
+</section>
+<section aria-label="Where you are" style="max-width: 1180px; margin: 0 auto; padding: 20px 24px 44px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<button class="px" type="button" aria-label="Walk left" onPointerDown="{{ goLeft }}" onPointerUp="{{ halt }}" onPointerLeave="{{ halt }}" onPointerCancel="{{ halt }}" onClick="{{ stepLeft }}" style="min-height: 48px; padding: 0 18px; border: 0; font: 500 18px Rubik, sans-serif; color: #3B2036; cursor: pointer; touch-action: none; user-select: none; background: #FFF3D6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#3B2036" d="M6 1h2v8H6V8H5V7H4V6H3V4h1V3h1V2h1z"></path></svg></button>
+<button class="px" type="button" aria-label="Walk right" ref="{{ rightRef }}" onPointerDown="{{ goRight }}" onPointerUp="{{ halt }}" onPointerLeave="{{ halt }}" onPointerCancel="{{ halt }}" onClick="{{ stepRight }}" style="min-height: 48px; padding: 0 18px; border: 0; font: 500 18px Rubik, sans-serif; color: #3B2036; cursor: pointer; touch-action: none; user-select: none; background: #FFF3D6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#3B2036" d="M4 1H2v8h2V8h1V7h1V6h1V4H6V3H5V2H4z"></path></svg></button>
+<button class="px" type="button" onClick="{{ next }}" style="min-height: 48px; padding: 0 18px; border: 0; font: 500 18px Rubik, sans-serif; color: #3B2036; cursor: pointer; touch-action: none; user-select: none; background: #F2B23A">{{ nextLabel }}</button>
+<button class="px" type="button" onClick="{{ toggleNight }}" style="min-height: 48px; padding: 0 18px; border: 0; font: 500 18px Rubik, sans-serif; color: #3B2036; cursor: pointer; touch-action: none; user-select: none; background: #FFF3D6">{{ nightLabel }}</button>
+<span style="color: #FFF3D6; margin-left: 6px">{{ petText }}</span>
+</div>
+<div class="px" aria-live="polite" style="background: #FFF3D6; min-height: 190px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 20px; box-sizing: border-box">
+<sc-if value="{{ stop.hasImg }}" hint-placeholder-val="{{ false }}"><img class="px" src="{{ stop.img }}" alt="" style="flex: 0 1 240px; width: 240px; height: 150px; object-fit: cover; object-position: {{ stop.pos }}"></sc-if>
+<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 40px; line-height: 1">{{ stop.name }}</h2><p style="margin: 10px 0 0; max-width: 62ch">{{ stop.text }}</p></div>
+<sc-if value="{{ stop.hasLink }}" hint-placeholder-val="{{ false }}"><a class="px" href="{{ stop.url }}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #C4402F; color: #FFFFFF; font-weight: 500; text-decoration: none">{{ stop.link }}</a></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px"><p style="margin: 0; color: #FFF3D6">Tap or click the street to walk there, or use the arrow keys.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px"><a class="dark" href="#projects" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500">Skip to my projects</a><a class="dark" href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500">Download resume</a></div></div>
+</section>
+</div>
+<section id="projects" style="background: #FBE0A0; padding: 96px 0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 68px); line-height: 1.1">Things I've built</h2><p style="margin: 0; max-width: 44ch">Five to start with. Each one is running, so you can open it and click around.</p></div>
+<article style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center">
+<div style="flex: 1.7 1 480px; min-width: min(100%, 300px)"><img class="px" src="/_blob/8b2414aa86ee91192eed66e71e184c34" alt="Al Lateef Shinwari website with its menu and food photos" style="display: block; width: calc(100% - 8px); aspect-ratio: 8 / 5; object-fit: cover; object-position: top"></div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start"><h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; font-size: 48px">Al Lateef Shinwari</h3><p style="margin: 0">A restaurant website you can order from. The order reaches the restaurant on WhatsApp, and the customer follows it from cooking to delivery.</p><p style="margin: 0">TypeScript, with an admin panel for the restaurant.</p><a class="px " href="https://allateefshinwari.vercel.app" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #F2B23A; color: #3B2036; font-weight: 500; text-decoration: none">Visit the site</a></div>
+</article>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 36px">
+<article style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<img class="px" src="/_blob/0f128846fcc25ad726ac2488756bc33c" alt="ConnectSquare home page" style="display: block; width: calc(100% - 8px); aspect-ratio: 8 / 5; object-fit: cover; object-position: top">
+<h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1">ConnectSquare</h3>
+<p style="margin: 0">One place for Pakistani students to find campus events and volunteering. My final year project.</p>
+<a href="https://connect-square-fyp-project.vercel.app" style="font-weight: 500; min-height: 44px">Visit ConnectSquare</a>
+</article>
+<article style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<img class="px" src="/_blob/341077c6696a60370c94c42659da8d13" alt="CouchSync home page" style="display: block; width: calc(100% - 8px); aspect-ratio: 8 / 5; object-fit: cover; object-position: top">
+<h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1">CouchSync</h3>
+<p style="margin: 0">Watch films in sync with friends who live far away, with video calls and live chat.</p>
+<a href="https://couchsync.vercel.app" style="font-weight: 500; min-height: 44px">Visit CouchSync</a>
+</article>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 36px">
+<article style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<img class="px" src="/_blob/98d41daa99e376721aceaa9e36137bc1" alt="Mamasako cafe website" style="display: block; width: calc(100% - 8px); aspect-ratio: 8 / 5; object-fit: cover; object-position: top">
+<h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1">Mamasako</h3>
+<p style="margin: 0">A Karachi coffee shop site. Customers order on WhatsApp and staff follow orders on a live dashboard.</p>
+<a href="https://mamasakocafe.vercel.app" style="font-weight: 500; min-height: 44px">Visit Mamasako</a>
+</article>
+<article style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<img class="px" src="/_blob/b0831eeb2e723cc9160a38016b405530" alt="Strydex Robotics website" style="display: block; width: calc(100% - 8px); aspect-ratio: 8 / 5; object-fit: cover; object-position: top">
+<h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1">Strydex Robotics</h3>
+<p style="margin: 0">Website for a Pakistani robotics startup that builds walking-assist devices for rehabilitation.</p>
+<a href="https://strydex-rose.vercel.app" style="font-weight: 500; min-height: 44px">Visit Strydex Robotics</a>
+</article>
+</div>
+<div><a class="px dark" href="Projects.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3B2036; color: #FFF3D6; font-weight: 500; text-decoration: none">See all 24 projects</a></div>
+</div>
+</section>
+<section id="about" style="background: #F9CF6B; padding: 96px 0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+<img class="px" src="/_blob/f4804cf67f6aebb93e2d6bf4749529e8" alt="Dev Das" style="display: block; flex: 0 1 300px; width: 300px; max-width: calc(100% - 8px); aspect-ratio: 4 / 5; object-fit: cover">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 68px); line-height: 1.1">About me</h2>
+<p style="margin: 0; max-width: 62ch; font-size: 20px">I like taking a product from an empty repo to something people can use: the data model, sign-in, the API, the interface and the deploy. I finish my degree in 2027.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 36px; margin-top: 8px"><div style="flex: 1 1 210px"><h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; font-size: 30px">Frontend</h3><p style="margin: 6px 0 0">React, Next.js, TypeScript, Tailwind CSS</p></div><div style="flex: 1 1 210px"><h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; font-size: 30px">Backend</h3><p style="margin: 6px 0 0">Node.js, Express, Supabase, MySQL, Laravel</p></div><div style="flex: 1 1 210px"><h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; font-size: 30px">AI</h3><p style="margin: 6px 0 0">Gemini and Groq APIs, Python, LangGraph</p></div><div style="flex: 1 1 210px"><h3 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; font-size: 30px">Courses</h3><p style="margin: 6px 0 0">Google Cybersecurity, Google AI Essentials, GirlScript Summer of Code 2024</p></div></div></div>
+</div>
+</section>
+<section id="community" style="background: #F4A86A; padding: 96px 0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 68px); line-height: 1.1">Showing up for the community</h2><p style="margin: 0; max-width: 44ch">I volunteer at tech events in Karachi. Usually I'm the one sorting logistics and helping people find where to go.</p>
+<div class="px" data-picture-slot style="width: calc(100% - 8px); aspect-ratio: 4 / 3; background: #FBD9A8; display: flex; align-items: center; justify-content: center">Event photo</div></div>
+<ul style="flex: 1.4 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0"><li style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 4px solid #3B2036"><span style="flex: 0 0 76px; font-size: 20px; font-weight: 500">2025</span><div style="flex: 1 1 260px"><strong style="font-weight: 500; font-size: 20px">+92 Disrupt</strong><br>Volunteer</div></li><li style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 4px solid #3B2036"><span style="flex: 0 0 76px; font-size: 20px; font-weight: 500">2025</span><div style="flex: 1 1 260px"><strong style="font-weight: 500; font-size: 20px">Slush'D Karachi</strong><br>Volunteer with Katalyst Labs</div></li><li style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 4px solid #3B2036"><span style="flex: 0 0 76px; font-size: 20px; font-weight: 500">2025</span><div style="flex: 1 1 260px"><strong style="font-weight: 500; font-size: 20px">CONNEX'25</strong><br>Volunteer with PSTD</div></li><li style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 4px solid #3B2036"><span style="flex: 0 0 76px; font-size: 20px; font-weight: 500">[YEAR]</span><div style="flex: 1 1 260px"><strong style="font-weight: 500; font-size: 20px">Imagination Destination</strong><br>Appraiser and volunteer, Streams International Academy</div></li><li style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 4px solid #3B2036"><span style="flex: 0 0 76px; font-size: 20px; font-weight: 500">[YEAR]</span><div style="flex: 1 1 260px"><strong style="font-weight: 500; font-size: 20px">[YOUR SOCIETY]</strong><br>[YOUR ROLE]</div></li></ul>
+</div>
+</section>
+<section id="life" style="background: #3F6B3F; color: #FFF3D6; padding: 96px 0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 68px); line-height: 1.1">Dogs I've met</h2><p style="margin: 0; max-width: 46ch">I don't have a dog of my own, so I say hello to the ones on the street. This is the collection so far.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><div class="px" data-picture-slot style="flex: 1.6 1 140px; width: auto; aspect-ratio: 16 / 11; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Dog photo</div><div class="px" data-picture-slot style="flex: 1 1 140px; width: auto; aspect-ratio: 10 / 11; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Dog photo</div><div class="px" data-picture-slot style="flex: 1 1 140px; width: auto; aspect-ratio: 10 / 11; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Dog photo</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><div class="px" data-picture-slot style="flex: 1 1 140px; width: auto; aspect-ratio: 10 / 8; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Cat or other animal</div><div class="px" data-picture-slot style="flex: 1 1 140px; width: auto; aspect-ratio: 10 / 8; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Dog photo</div><div class="px" data-picture-slot style="flex: 1.6 1 140px; width: auto; aspect-ratio: 16 / 8; background: #7FA05A; color: #2B1728; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box">Hobby photo</div></div>
+</div>
+</section>
+<section id="contact" style="background: #3A2145; color: #FFF3D6; padding: 96px 0 0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px"><h2 style="margin: 0; font-family: 'Jersey 15', sans-serif; font-weight: 400; font-size: clamp(48px, 5vw, 68px); line-height: 1.1; font-size: clamp(52px, 6.4vw, 88px)">Come sit by the fire</h2><p style="margin: 0; max-width: 50ch; font-size: 20px">Hiring, or have something you want built? Tell me about it.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; align-items: center"><a class="px " href="mailto:devdas.tech10@gmail.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #F9D36B; color: #3B2036; font-weight: 500; text-decoration: none">Email me</a><a class="dark" href="https://linkedin.com/in/dev-das-webdev" style="display: inline-flex; align-items: center; min-height: 44px">LinkedIn</a><a class="dark" href="https://github.com/devd-328" style="display: inline-flex; align-items: center; min-height: 44px">GitHub</a></div></div>
+<img src="/_blob/4809e3733a5decd068eaa2bfd80933cc" alt="Pixel art of Dev drinking tea by a campfire at night while the dog sleeps" style="display: block; width: 100%; height: clamp(280px, 26.8vw, 600px); object-fit: cover; object-position: 50% 100%; margin-top: -20px">
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":6130}}'>
+const STOPS = [{"x": 110, "name": "Umerkot", "text": "The road starts here. I went to school in Umerkot, then moved to Karachi to study computer science.", "img": "", "hasImg": false, "pos": "50% 0", "link": "", "url": "", "hasLink": false}, {"x": 241, "name": "Tea stall", "text": "Sit down for a minute. I build web apps with React, Next.js, Node.js and Supabase, and I like seeing them go live.", "img": "/_blob/f4804cf67f6aebb93e2d6bf4749529e8", "hasImg": true, "pos": "50% 15%", "link": "More about me", "url": "#about", "hasLink": true}, {"x": 345, "name": "Al Lateef Shinwari", "text": "A restaurant website you can order from. Orders arrive on WhatsApp, and customers follow them from cooking to delivery.", "img": "/_blob/8b2414aa86ee91192eed66e71e184c34", "hasImg": true, "pos": "50% 0", "link": "Visit the site", "url": "https://allateefshinwari.vercel.app", "hasLink": true}, {"x": 465, "name": "Mamasako", "text": "A Karachi coffee shop. Customers order on WhatsApp and staff follow orders on a live dashboard.", "img": "/_blob/98d41daa99e376721aceaa9e36137bc1", "hasImg": true, "pos": "50% 0", "link": "Visit the site", "url": "https://mamasakocafe.vercel.app", "hasLink": true}, {"x": 590, "name": "CouchSync", "text": "A cinema for friends who live far apart. Watch films in sync, with video calls and live chat.", "img": "/_blob/341077c6696a60370c94c42659da8d13", "hasImg": true, "pos": "50% 0", "link": "Visit the site", "url": "https://couchsync.vercel.app", "hasLink": true}, {"x": 725, "name": "ConnectSquare", "text": "Where Pakistani students find campus events and volunteering. My final year project.", "img": "/_blob/0f128846fcc25ad726ac2488756bc33c", "hasImg": true, "pos": "50% 0", "link": "Visit the site", "url": "https://connect-square-fyp-project.vercel.app", "hasLink": true}, {"x": 855, "name": "Strydex Robotics", "text": "Website for a Pakistani robotics startup that builds walking-assist devices for rehabilitation.", "img": "/_blob/b0831eeb2e723cc9160a38016b405530", "hasImg": true, "pos": "50% 0", "link": "Visit the site", "url": "https://strydex-rose.vercel.app", "hasLink": true}, {"x": 985, "name": "The truck", "text": "Everything else I have built is loaded in here. 24 projects in total.", "img": "", "hasImg": false, "pos": "50% 0", "link": "See all 24 projects", "url": "Projects.dc.html", "hasLink": true}, {"x": 1111, "name": "The stage", "text": "I volunteer at tech events in Karachi: +92 Disrupt, Slush'D Karachi and CONNEX'25.", "img": "", "hasImg": false, "pos": "50% 0", "link": "See my community work", "url": "#community", "hasLink": true}, {"x": 1246, "name": "The park", "text": "I don't have a dog of my own, so I say hello to the ones on the street. Did you pet all five?", "img": "", "hasImg": false, "pos": "50% 0", "link": "See the dogs I've met", "url": "#life", "hasLink": true}, {"x": 1392, "name": "The campfire", "text": "You walked the whole street. Hiring, or have something you want built? Tell me about it.", "img": "", "hasImg": false, "pos": "50% 0", "link": "Email me", "url": "mailto:devdas.tech10@gmail.com", "hasLink": true}];
+const SIGNS = [{"text": "Al Lateef Shinwari", "left": "1035px", "top": "267px"}, {"text": "Mamasako", "left": "1395px", "top": "285px"}, {"text": "CouchSync", "left": "1770px", "top": "243px"}, {"text": "ConnectSquare", "left": "2175px", "top": "291px"}, {"text": "Strydex Robotics", "left": "2565px", "top": "273px"}];
+const STRAYS = [{"x": 204, "coat": "brown"}, {"x": 528, "coat": "black"}, {"x": 905, "coat": "cream"}, {"x": 1205, "coat": "white"}, {"x": 1290, "coat": "ginger"}];
+const ramp = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { stop: 0, petted: {}, last: -1, dark: false, intro: true, force: null };
+this.x = 170; this.dogX = 138; this.face = 1; this.dogFace = 1; this.dir = 0; this.target = null; this.step = 0; this.el = {};
+this.refs_ = {};
+for (const k of ['scene', 'dusk', 'nightSky', 'world', 'night', 'dog', 'dev', 'right']) this.refs_[k + 'Ref'] = (n) => { this.el[k] = n; };
+this.onResize = () => this.paint(); this.onBlur = () => { this.dir = 0; };
+this.tick = this.tick.bind(this);
+}
+componentDidMount() { window.addEventListener('resize', this.onResize); window.addEventListener('blur', this.onBlur); this.paint(); }
+componentDidUpdate() { this.paint(); }
+componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('blur', this.onBlur); cancelAnimationFrame(this.raf); }
+calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+nightness() { return this.state.force === null ? ramp(this.x, 640, 840) : this.state.force ? 1 : 0; }
+cam() { const w = this.el.scene ? this.el.scene.clientWidth : 1360; return Math.round(Math.max(0, Math.min(4500 - w, this.x * 3 - w / 2))); }
+paint() {
+const e = this.el; if (!e.world || !e.dev) return;
+const n = this.nightness(), dusk = this.state.force === null ? ramp(this.x, 330, 600) : 0, c = this.cam();
+e.world.style.transform = 'translateX(' + -c + 'px)';
+e.dusk.style.opacity = dusk; e.nightSky.style.opacity = n; e.night.style.opacity = n;
+for (const k of ['dusk', 'nightSky']) e[k].style.backgroundPositionX = -Math.round(c * 0.15) + 'px';
+const moving = this.raf != null, f = moving ? [1, 0, 2, 0][Math.floor(this.step / 9) % 4] : 0;
+e.dev.style.transform = 'translateX(' + Math.round(this.x * 3 - 36) + 'px) scaleX(' + this.face + ')';
+e.dev.style.backgroundPosition = -f * 72 + 'px 0';
+e.dog.style.transform = 'translateX(' + Math.round(this.dogX * 3 - 51) + 'px) scaleX(' + this.dogFace + ')';
+e.dog.style.backgroundPosition = -(moving ? [1, 0, 2, 0][Math.floor(this.step / 6) % 4] : 0) * 102 + 'px 0';
+e.dev.style.filter = e.dog.style.filter = 'brightness(' + (1 - n * 0.25) + ')';
+}
+sync() {
+let best = 0; STOPS.forEach((s, i) => { if (Math.abs(s.x - this.x) < Math.abs(STOPS[best].x - this.x)) best = i; });
+const dark = this.nightness() > 0.5, intro = this.x < 300, s = this.state;
+if (best !== s.stop || dark !== s.dark || intro !== s.intro) this.setState({ stop: best, dark, intro });
+}
+start() { if (this.raf == null) { this.then = performance.now(); this.raf = requestAnimationFrame(this.tick); } }
+tick(now) {
+const dt = Math.min(0.05, Math.max(0, now - this.then) / 1000); this.then = now; this.step += dt * 60;
+let d = this.dir;
+if (!d && this.target !== null) { const gap = this.target - this.x; if (Math.abs(gap) < 2) this.target = null; else d = Math.sign(gap); }
+if (d) { this.face = d; this.x = Math.max(40, Math.min(1392, this.x + d * 105 * dt)); }
+const want = this.x - this.face * 32, g = want - this.dogX, dogMoves = Math.abs(g) > 2;
+if (dogMoves) { this.dogFace = Math.sign(g); this.dogX += Math.sign(g) * Math.min(Math.abs(g), 125 * dt); } else this.dogFace = this.face;
+if (d || dogMoves) this.raf = requestAnimationFrame(this.tick); else this.raf = null;
+this.paint(); this.sync();
+}
+goTo(x) {
+x = Math.max(40, Math.min(1392, x));
+if (this.calm()) { this.face = x < this.x ? -1 : 1; this.x = x; this.dogX = x - this.face * 32; this.dogFace = this.face; this.paint(); this.sync(); }
+else { this.target = x; this.start(); }
+}
+walk(d) { if (this.calm()) return; if (this.dir !== d) this.pressed = performance.now(); this.target = null; this.dir = d; this.start(); }
+halt() { const d = this.dir; this.dir = 0; if (d && performance.now() - this.pressed < 200) this.goTo(this.x + d * 25); }
+pet(i, e) { e.stopPropagation(); this.setState((s) => ({ last: i, petted: { ...s.petted, [i]: true } })); }
+renderVals() {
+const s = this.state, count = Object.keys(s.petted).length, end = s.stop === STOPS.length - 1;
+const seen = (d) => { const c = this.cam(), w = this.el.scene ? this.el.scene.clientWidth : 1360; return d.x * 3 > c + 40 && d.x * 3 < c + w - 40; };
+return {
+...this.refs_, signs: SIGNS, stop: STOPS[s.stop],
+ink: s.dark ? '#FFF3D6' : '#3B2036', ground: s.dark ? '#4A2C40' : '#8C5A4A', introOpacity: s.intro ? 1 : 0,
+strays: STRAYS.map((d, i) => ({ label: 'Pet the ' + d.coat + ' dog', left: d.x * 3 - 39 + 'px', pos: -i * 78 + 'px ' + (s.petted[i] ? -72 : 0) + 'px', pet: (e) => this.pet(i, e), focus: () => { if (!seen(d)) this.goTo(d.x - 30); } })),
+hasBubble: s.last >= 0, bubble: count === 5 ? 'You met everyone!' : 'Woof!', bubbleLeft: s.last >= 0 ? STRAYS[s.last].x * 3 + 'px' : '0px',
+petText: 'Dogs petted: ' + count + ' of 5',
+nextLabel: end ? 'Walk back to the start' : 'Walk to the next stop',
+nightLabel: s.dark ? 'Make it day' : 'Make it night',
+next: () => this.goTo(end ? 170 : STOPS[s.stop + 1].x),
+toggleNight: () => this.setState({ force: !s.dark, dark: !s.dark }),
+goLeft: () => this.walk(-1), goRight: () => this.walk(1), halt: () => this.halt(),
+stepLeft: (e) => { if (e.detail === 0 || this.calm()) this.goTo(this.x - 60); }, stepRight: (e) => { if (e.detail === 0 || this.calm()) this.goTo(this.x + 60); },
+walkHere: (e) => { if (e.target.closest('a, button')) return; const r = this.el.scene.getBoundingClientRect(); const k = r.width / this.el.scene.clientWidth || 1; this.goTo(((e.clientX - r.left) / k + this.cam()) / 3); if (this.el.right) this.el.right.focus({ preventScroll: true }); },
+keyDown: (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); if (this.calm()) this.goTo(this.x + d * 30); else this.walk(d); },
+keyUp: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') this.halt(); }
+};
+}
+}
+</script>
+</body>
+</html>
