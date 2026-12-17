@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Step 6
+
+- New Community and Life pages, each opening with a piece of the pixel street.
+- The menu now has Projects, About, Community, Life, Blog and Contact.
+- Checked: phone, desktop and extra-wide screens, links, menu and sitemap.
+
 ### 2026-12-18: Step 5
 
 - New About, Skills and Contact pages, with facts from Dev's LinkedIn. Student groups added to the community section.

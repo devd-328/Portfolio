@@ -6,7 +6,7 @@ last_updated: 2026-12-18
 
 This folder is the single source of truth for the redesign. If something is not here or in the code, it is not a fact.
 
-**Right now:** Step 5 is done. Dev still has to run the projects SQL file. Next is Step 6 in [06-PLAN.md](06-PLAN.md).
+**Right now:** Step 6 is done. Dev still has to run the projects SQL file. Next is Step 7 in [06-PLAN.md](06-PLAN.md).
 
 ## Files in this folder
 
@@ -44,7 +44,7 @@ The finished images live in [public/pixel/](../public/pixel/).
 | Home | `src/app/page.tsx`, `src/app/loading.tsx`, `Projects.tsx`, `About.tsx`, `Community.tsx`, `Dogs.tsx`, `Campfire.tsx`, `src/content/` | 2, 3 |
 | Projects | `src/app/projects/**`, `ProjectListing.tsx`, `ProjectGallery.tsx`, `src/content/project-images.ts`, `supabase/migrations/20261218_add_projects.sql` | 4 |
 | About, skills, contact | `src/app/about/`, `skills/`, `contact/`, `Contact.tsx`, `src/app/api/contact/route.ts`, `src/lib/security/cors.ts` | 5 |
-| Community and life | `src/app/community/`, `src/app/life/` (both new) | 6 |
+| Community and life | `src/app/community/`, `src/app/life/`, `StreetScene.tsx` (all new) | 6 |
 | Blog | `src/app/blog/**` | 7 |
 | Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png` | 9 |
 

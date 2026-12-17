@@ -14,7 +14,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 | `src/lib/` | Supabase clients, security helpers, `cn` |
 | `src/proxy.ts` | Session refresh and admin protection |
 | `src/types/supabase.ts` | Database types |
-| `src/content/` | Content kept in code: the five featured projects, project pictures and the dog photos. Community and life join in Step 6 |
+| `src/content/` | Content kept in code: the five featured projects, project pictures, dog photos, student groups and events |
 | `public/pixel/` | Pixel art |
 
 ## Data
@@ -48,6 +48,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 - Place positions must match the drawing in `brain/design/art/street.py`.
 - On the home page the header sits on top of the sky and turns cream at night.
 - `npm test` checks the walking logic.
+- `StreetScene.tsx` shows a still piece of the same drawing, on the Community and Life pages.
 
 ## Contact form
 

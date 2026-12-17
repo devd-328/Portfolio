@@ -12,6 +12,8 @@ const footerLinks = [
     { name: "Projects", href: "/projects" },
     { name: "About", href: "/about" },
     { name: "Skills", href: "/skills" },
+    { name: "Community", href: "/community" },
+    { name: "Life", href: "/life" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
 ];

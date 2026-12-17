@@ -10,8 +10,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 3 | Rest of the home page | Done |
 | 4 | Projects: 20+ entries, list and detail pages | Done, waiting for Dev to run the SQL file |
 | 5 | About, skills and contact | Done, waiting for a test message from Dev |
-| 6 | Community and life | Next |
-| 7 | Blog | To do |
+| 6 | Community and life | Done, event photos and hobbies can follow |
+| 7 | Blog | Next |
 | 8 | Small motion touches | To do |
 | 9 | Speed, phones, search and accessibility | To do |
 | 10 | Launch | To do |
@@ -63,11 +63,15 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 6. Community and life
 
-- [ ] `/community`: events, societies, photos
-- [ ] `/life`: the dog album, other animals, hobbies
-- [ ] Shrink photos and remove location data from them before they go in
+- [x] `/community`: student groups, events and ConnectSquare
+- [x] `/life`: the dog photos
+- [x] Both in the menu, footer and sitemap
+- [ ] Event photos, when Dev sends them
+- [ ] Hobbies and other animals, when Dev sends them
 
-**Done when:** both pages are live in the header menu with real photos.
+Shrink photos and remove location data from them before they go in.
+
+**Done when:** both pages are in the menu with real content. The last two items can be added at any time.
 
 ## Step 7. Blog
 
