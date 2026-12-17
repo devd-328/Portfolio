@@ -56,7 +56,7 @@ export default async function ProjectsPage() {
     )];
 
     return (
-        <div className="min-h-screen pt-24 pb-20">
+        <div className="min-h-screen pt-8 pb-20">
             <ProjectListing projects={typedProjects} categories={categories} />
         </div>
     );

@@ -33,8 +33,10 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 
 ## Theme
 
-- The admin panel keeps the current colour names and dark mode.
-- The public site gets new colour names. Its day and night belong to the street, so the dark mode switch leaves the public header.
+- The public site always uses the `site` theme. `ThemeProvider.tsx` forces it on every page outside `/admin`.
+- `.site` in `globals.css` gives the shared colour names new values, so pages not redesigned yet already match. Old gradients become one flat colour.
+- The admin panel keeps its light and dark themes. The switch is in the admin sidebar.
+- New classes: `bg-marigold`, `text-plum` and so on, `font-pixel`, `pixel-border`.
 - Navbar and Footer already hide themselves on `/admin`.
 
 ## Environment variable names

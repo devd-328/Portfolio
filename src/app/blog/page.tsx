@@ -32,7 +32,7 @@ export default async function BlogPage() {
         console.error("Error fetching blogs:", error);
         // Fallback content if DB connection fails (or table doesn't exist yet)
         return (
-            <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <div className="min-h-screen pt-8 pb-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto text-center">
                     <h1 className="text-4xl font-bold mb-6">Blog</h1>
                     <p className="text-muted-foreground mb-8">
@@ -52,7 +52,7 @@ export default async function BlogPage() {
     }
 
     return (
-        <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen pt-8 pb-16 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-16">
                     <Badge className="mb-4 bg-brand-start/20 text-brand-start border-brand-start/30">

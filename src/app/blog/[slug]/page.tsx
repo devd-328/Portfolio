@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     const sanitizedContent = DOMPurify.sanitize(typedBlog.content ?? "");
 
     return (
-        <article className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <article className="min-h-screen pt-8 pb-16 px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
                 <Link href="/blog">
                     <Button variant="ghost" className="mb-8 pl-0 hover:text-brand-start">

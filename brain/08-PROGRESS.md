@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-18: Step 1
+
+- New colours, Jersey 15 and Rubik fonts, and the pixel border.
+- New header and footer. The footer still reads social links from `site_settings`.
+- The public site has one fixed look. Admin keeps light and dark.
+- Checked: types, build, no new lint errors, desktop and phone size, moving between admin and the public site. The admin pages behind the login were not opened.
+
 ### 2026-12-18: Step 0
 
 - Approved the home page mockup: walkable street on top, normal page below.

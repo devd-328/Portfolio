@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Jersey_15, Rubik } from "next/font/google";
 import "./globals.css";
 import { Navbar, Footer } from "@/components/shared";
 import { PageViewTracker } from "@/components/shared/PageViewTracker";
@@ -8,14 +8,28 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "sonner";
 
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["latin"],
+});
+
+const jersey = Jersey_15({
+  variable: "--font-jersey",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Admin only, so not preloaded on the public site
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -80,7 +94,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className="scroll-smooth"
+      className={`${rubik.variable} ${jersey.variable} motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
     >
       <body

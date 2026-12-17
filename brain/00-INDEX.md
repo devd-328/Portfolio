@@ -6,7 +6,7 @@ last_updated: 2026-12-18
 
 This folder is the single source of truth for the redesign. If something is not here or in the code, it is not a fact.
 
-**Right now:** Step 0 is done. Next is Step 1 in [06-PLAN.md](06-PLAN.md).
+**Right now:** Step 1 is done. Next is Step 2 in [06-PLAN.md](06-PLAN.md).
 
 ## Files in this folder
 
@@ -39,7 +39,7 @@ The finished images live in [public/pixel/](../public/pixel/).
 | Area | Files | Step |
 |---|---|---|
 | Fonts, colours, frame | `src/app/layout.tsx`, `src/app/globals.css` | 1 |
-| Header and footer | `src/components/shared/Navbar.tsx`, `Footer.tsx` | 1 |
+| Header and footer | `src/components/shared/Navbar.tsx`, `Footer.tsx`, `ThemeProvider.tsx` | 1 |
 | Street | `src/components/shared/Street.tsx` (new) | 2 |
 | Home | `src/app/page.tsx`, `Hero.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx` | 2, 3 |
 | Projects | `src/app/projects/**`, `ProjectListing.tsx`, `ProjectGallery.tsx`, `supabase/migrations/` (new file) | 4 |
@@ -48,7 +48,7 @@ The finished images live in [public/pixel/](../public/pixel/).
 | Blog | `src/app/blog/**` | 7 |
 | Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png` | 9 |
 
-Not touched: `src/app/admin/**`, `src/components/admin/**`, `src/components/ui/**`, sign-in, and the contact API.
+Not touched: `src/app/admin/**` (except the theme switch, moved into its sidebar in Step 1), `src/components/admin/**`, `src/components/ui/**`, sign-in, and the contact API.
 
 ## Session routine
 

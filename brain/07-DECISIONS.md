@@ -14,3 +14,5 @@
 | 2026-12-18 | Community and life content in code, not the database [ASSUMED] | Less to build. Can move later |
 | 2026-12-18 | Skills without percentages [ASSUMED] | Percentages cannot be proven |
 | 2026-12-18 | No dark mode switch on the public site [ASSUMED] | Day and night now belong to the street |
+| 2026-12-18 | The dark mode switch moved to the admin sidebar | It only existed in the public header, so admin would have lost it |
+| 2026-12-18 | Commit and push after every step | Dev asked for it |

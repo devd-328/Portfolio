@@ -75,7 +75,7 @@ export default async function SkillsPage() {
 
     return (
         <PageTransition>
-            <main className="min-h-screen pt-24 pb-16">
+            <main className="min-h-screen pt-8 pb-16">
                 <Skills skillCategories={transformedCategories as any} />
             </main>
         </PageTransition>

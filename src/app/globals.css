@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@source not "../../brain";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -44,6 +45,21 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Public site palette, see brain/04-DESIGN-SYSTEM.md */
+  --font-pixel: var(--font-jersey);
+  --color-plum: #3B2036;
+  --color-marigold: #F9CF6B;
+  --color-sand: #FBE0A0;
+  --color-cream: #FFF3D6;
+  --color-sunset: #F4A86A;
+  --color-meadow: #3F6B3F;
+  --color-night: #3A2145;
+  --color-road: #8C5A4A;
+  --color-road-night: #4A2C40;
+  --color-truck: #C4402F;
+  --color-lamp: #F2B23A;
+  --color-scarf: #2F6F73;
 
   /* Custom Theme Gradients */
   --color-brand-start: var(--brand-start);
@@ -137,7 +153,54 @@
   --sidebar-ring: oklch(0.585 0.198 266.38);
 }
 
+/* Public site. Remaps the shared colours, so pages not redesigned yet still match. */
+.site {
+  color-scheme: light !important; /* next-themes sets this inline */
+  --radius: 0rem;
+  --background: #F9CF6B;
+  --foreground: #3B2036;
+  --card: #FFF3D6;
+  --card-foreground: #3B2036;
+  --popover: #FFF3D6;
+  --popover-foreground: #3B2036;
+  --primary: #C4402F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FBE0A0;
+  --secondary-foreground: #3B2036;
+  --muted: #FBE0A0;
+  --muted-foreground: #5E3A4E;
+  --accent: #FBE0A0;
+  --accent-foreground: #3B2036;
+  --border: #3B2036;
+  --input: #3B2036;
+  --ring: #2F6F73;
+  --brand-start: #8A2F22;
+  --brand-middle: #8A2F22;
+  --brand-end: #8A2F22;
+}
+
+@utility pixel-border {
+  box-shadow: 0 -4px 0 #3B2036, 0 4px 0 #3B2036, -4px 0 0 #3B2036, 4px 0 0 #3B2036;
+}
+
 @layer base {
+  .site body {
+    font-family: var(--font-rubik), sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .site :is(h1, h2, h3) {
+    font-family: var(--font-jersey), sans-serif;
+    font-weight: 400;
+    font-synthesis: none; /* Jersey 15 has one weight */
+  }
+
+  .site :focus-visible {
+    outline: 4px solid var(--ring);
+    outline-offset: 4px;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

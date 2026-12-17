@@ -5,8 +5,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | Step | What | Status |
 |---|---|---|
 | 0 | Branch, brain folder, saved artwork | Done |
-| 1 | Foundation: colours, fonts, header, footer | Next |
-| 2 | Walkable street on the home page | To do |
+| 1 | Foundation: colours, fonts, header, footer | Done |
+| 2 | Walkable street on the home page | Next |
 | 3 | Rest of the home page | To do |
 | 4 | Projects: 20+ entries, list and detail pages | To do |
 | 5 | About, skills and contact | To do |
@@ -18,11 +18,11 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 1. Foundation
 
-- [ ] Load Jersey 15 and Rubik in `layout.tsx`
-- [ ] Add the new colours and the pixel border to `globals.css`, leaving the admin colours alone
-- [ ] Stop Tailwind from scanning `brain/`
-- [ ] Restyle the header with the new menu, and a phone menu
-- [ ] Restyle the footer
+- [x] Load Jersey 15 and Rubik in `layout.tsx`
+- [x] Add the new colours and the pixel border to `globals.css`, leaving the admin colours alone
+- [x] Stop Tailwind from scanning `brain/`
+- [x] Restyle the header. On phones the menu wraps under the name, as in the mockup. Community and Life join it in Step 6
+- [x] Restyle the footer
 
 **Done when:** every public page has the new header, footer, fonts and background, and the admin panel looks the same as before. Inner pages will look half-finished until their own step.
 

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
     return (
-        <article className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <article className="min-h-screen pt-8 pb-16 px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
                 {/* Back button */}
                 <Skeleton className="h-9 w-32 mb-8 rounded-md" />

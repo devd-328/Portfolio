@@ -49,7 +49,7 @@ export default async function AboutPage() {
 
     return (
         <PageTransition>
-            <main className="min-h-screen pt-24 pb-16">
+            <main className="min-h-screen pt-8 pb-16">
                 <About
                     settings={settings as SiteSettings | null}
                     clients={(clients as Client[] | null) ?? []}

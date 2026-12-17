@@ -19,6 +19,7 @@ import {
     Edit3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -154,6 +155,7 @@ export default function AdminLayout({
                                         <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
                                     </div>
                                 </div>
+                                <ThemeToggle />
                                 <Button
                                     variant="ghost"
                                     className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-500/10"

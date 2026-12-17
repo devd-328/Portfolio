@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
     return (
         <PageTransition>
-            <main className="min-h-screen pt-24 pb-16">
+            <main className="min-h-screen pt-8 pb-16">
                 <Contact />
             </main>
         </PageTransition>

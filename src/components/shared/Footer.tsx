@@ -1,30 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Github, Linkedin, Twitter, Mail, Heart, ArrowUp, Instagram } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { Database } from "@/types/supabase";
 
 type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
 
-// Initial fallback links
-const defaultSocialLinks = [
-    { name: "GitHub", href: "https://github.com/devd-328", icon: Github },
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/dev-das-webdev/", icon: Linkedin },
-    { name: "Twitter", href: "https://x.com/devdas_tech", icon: Twitter },
-    { name: "Instagram", href: "https://www.instagram.com/devdas.tech", icon: Instagram },
+const footerLinks = [
+    { name: "Projects", href: "/projects" },
+    { name: "About", href: "/about" },
+    { name: "Skills", href: "/skills" },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contact" },
 ];
 
-const footerLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/#about" },
-    { name: "Projects", href: "/#projects" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/#contact" },
-];
+const linkClass = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-cream";
 
 export default function Footer() {
     const pathname = usePathname();
@@ -47,16 +39,12 @@ export default function Footer() {
     }, []);
 
     const socialLinks = [
-        { name: "GitHub", href: (settings?.github_url?.trim() || "") || "https://github.com/devd-328", icon: Github },
-        { name: "LinkedIn", href: (settings?.linkedin_url?.trim() || "") || "https://www.linkedin.com/in/dev-das-webdev/", icon: Linkedin },
-        { name: "Twitter", href: (settings?.twitter_url?.trim() || "") || "https://x.com/devdas_tech", icon: Twitter },
-        { name: "Instagram", href: (settings?.instagram_url?.trim() || "") || "https://www.instagram.com/devdas.tech", icon: Instagram },
-        { name: "Email", href: `mailto:${(settings?.email?.trim() || "") || "devdas.tech10@gmail.com"}`, icon: Mail },
+        { name: "GitHub", href: (settings?.github_url?.trim() || "") || "https://github.com/devd-328" },
+        { name: "LinkedIn", href: (settings?.linkedin_url?.trim() || "") || "https://www.linkedin.com/in/dev-das-webdev/" },
+        { name: "Twitter", href: (settings?.twitter_url?.trim() || "") || "https://x.com/devdas_tech" },
+        { name: "Instagram", href: (settings?.instagram_url?.trim() || "") || "https://www.instagram.com/devdas.tech" },
+        { name: "Email", href: `mailto:${(settings?.email?.trim() || "") || "devdas.tech10@gmail.com"}` },
     ];
-
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
 
     // Don't show public footer on admin routes
     if (pathname?.startsWith("/admin")) {
@@ -64,113 +52,32 @@ export default function Footer() {
     }
 
     return (
-        <footer className="relative bg-muted/30 border-t border-border">
-            {/* Gradient overlay */}
-            <div className="absolute inset-0 bg-linear-to-t from-background to-transparent pointer-events-none" />
-
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                    {/* Brand Section */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="space-y-4"
-                    >
-                        <Link href="/" className="inline-block">
-                            <span className="text-2xl font-bold bg-linear-to-r from-brand-start via-brand-middle to-brand-end bg-clip-text text-transparent">
-                                Dev Das
-                            </span>
-                        </Link>
-                        <p className="text-muted-foreground text-sm max-w-xs">
-                            Building digital experiences with passion and precision. Let&apos;s create something amazing together.
-                        </p>
-                    </motion.div>
-
-                    {/* Quick Links */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="space-y-4"
-                    >
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                            Quick Links
-                        </h3>
-                        <ul className="space-y-2">
-                            {footerLinks.map((link) => (
-                                <li key={link.name}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-muted-foreground hover:text-foreground transition-colors text-sm inline-flex items-center gap-1 group"
-                                    >
-                                        <span className="w-0 group-hover:w-2 h-0.5 bg-linear-to-r from-brand-start to-brand-middle transition-all duration-300 rounded-full" />
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.div>
-
-                    {/* Social Links */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="space-y-4"
-                    >
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                            Connect
-                        </h3>
-                        <div className="flex items-center gap-3">
-                            {socialLinks
-                                .filter((social) => social.href && social.href !== "mailto:" && social.href.length > 0)
-                                .map((social) => (
-                                    <motion.a
-                                        key={social.name}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        whileHover={{ scale: 1.1, y: -2 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="p-2.5 rounded-full bg-muted hover:bg-linear-to-r hover:from-brand-start/20 hover:to-brand-middle/20 text-muted-foreground hover:text-foreground transition-all duration-300 border border-transparent hover:border-brand-start/30"
-                                        aria-label={social.name}
-                                    >
-                                        <social.icon className="w-5 h-5" />
-                                    </motion.a>
-                                ))}
-                        </div>
-                    </motion.div>
+        <footer className="bg-road-night text-cream">
+            <div className="mx-auto flex max-w-[1228px] flex-wrap justify-between gap-x-16 gap-y-8 px-6 pt-12 pb-8">
+                <div className="max-w-sm">
+                    <p className="font-pixel text-[38px] leading-none">Dev Das</p>
+                    <p className="mt-3">Full-stack developer in Karachi, open to a job or freelance work.</p>
                 </div>
-
-                {/* Bottom Section */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4"
-                >
-                    <p className="text-muted-foreground text-sm flex items-center gap-1">
-                        © {new Date().getFullYear()} Dev Das. Made with{" "}
-                        <Heart className="w-4 h-4 text-brand-start fill-brand-start animate-pulse" />{" "}
-
-                    </p>
-
-                    {/* Scroll to Top Button */}
-                    <motion.button
-                        onClick={scrollToTop}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group flex items-center gap-2 px-4 py-2 rounded-full bg-muted hover:bg-linear-to-r hover:from-brand-start hover:to-brand-end text-muted-foreground hover:text-white transition-all duration-300 text-sm font-medium"
-                    >
-                        Back to top
-                        <ArrowUp className="w-4 h-4 group-hover:animate-bounce" />
-                    </motion.button>
-                </motion.div>
+                <nav aria-label="Footer" className="flex flex-col">
+                    {footerLinks.map((link) => (
+                        <Link key={link.name} href={link.href} className={linkClass}>
+                            {link.name}
+                        </Link>
+                    ))}
+                </nav>
+                <ul className="flex flex-col">
+                    {socialLinks.map((social) => (
+                        <li key={social.name}>
+                            <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                {social.name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-8">
+                    <p>© {new Date().getFullYear()} Dev Das</p>
+                    <a href="#" className={linkClass}>Back to top</a>
+                </div>
             </div>
         </footer>
     );
