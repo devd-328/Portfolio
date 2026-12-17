@@ -1,0 +1,393 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { DOG_PHOTOS } from "@/content/dogs";
+import { FEATURED_PROJECTS } from "@/content/featured-projects";
+import { createWalk, type StreetView } from "@/lib/street-walk";
+import { cn } from "@/lib/utils";
+
+interface StreetProps {
+    photoUrl: string;
+    resumeUrl: string;
+}
+
+interface Stop {
+    x: number;
+    name: string;
+    text: string;
+    image?: string;
+    link?: { label: string; href: string };
+}
+
+const shop = (key: keyof typeof FEATURED_PROJECTS) => {
+    const { name, image, url } = FEATURED_PROJECTS[key];
+    return { name, image, link: { label: "Visit the site", href: url } };
+};
+
+// Each place is drawn into street-day.png, so x must match brain/design/art/street.py
+const STOPS: Stop[] = [
+    {
+        x: 110,
+        name: "Umerkot",
+        text: "The road starts here. I went to school in Umerkot, then moved to Karachi to study computer science.",
+    },
+    {
+        x: 241,
+        name: "Tea stall",
+        text: "Sit down for a minute. I build web apps with React, Next.js, Node.js and Supabase, and I like seeing them go live.",
+        link: { label: "More about me", href: "#about" },
+    },
+    {
+        x: 345,
+        ...shop("shinwari"),
+        text: "A restaurant website you can order from. Orders arrive on WhatsApp, and customers follow them from cooking to delivery.",
+    },
+    {
+        x: 465,
+        ...shop("mamasako"),
+        text: "A Karachi coffee shop. Customers order on WhatsApp and staff follow orders on a live dashboard.",
+    },
+    {
+        x: 590,
+        ...shop("couchsync"),
+        text: "A cinema for friends who live far apart. Watch films in sync, with video calls and live chat.",
+    },
+    {
+        x: 725,
+        ...shop("connectsquare"),
+        text: "Where Pakistani students find campus events and volunteering. My final year project.",
+    },
+    {
+        x: 855,
+        ...shop("strydex"),
+        text: "Website for a Pakistani robotics startup that builds walking-assist devices for rehabilitation.",
+    },
+    {
+        x: 985,
+        name: "The truck",
+        text: "Everything else I have built is loaded in here.",
+        link: { label: "See all my projects", href: "/projects" },
+    },
+    {
+        x: 1111,
+        name: "The stage",
+        text: "I help run Google and AWS student groups at SZABIST, and volunteer at tech events like +92 Disrupt and Slush'D Karachi.",
+        link: { label: "See my community work", href: "#community" },
+    },
+    {
+        x: 1246,
+        name: "The park",
+        text: "I don't have a dog of my own, so I say hello to every one I meet. Did you pet all five?",
+        link: DOG_PHOTOS.length > 0 ? { label: "See the dogs I've met", href: "#dogs" } : undefined,
+    },
+    {
+        x: 1392,
+        name: "The campfire",
+        text: "You walked the whole street. Hiring, or have something you want built? Tell me about it.",
+        link: { label: "Contact me", href: "/contact" },
+    },
+];
+
+const SIGNS = [
+    { name: "Al Lateef Shinwari", left: 1035, top: 267 },
+    { name: "Mamasako", left: 1395, top: 285 },
+    { name: "CouchSync", left: 1770, top: 243 },
+    { name: "ConnectSquare", left: 2175, top: 291 },
+    { name: "Strydex Robotics", left: 2565, top: 273 },
+];
+
+// Petting one shows a real dog Dev has met, in a similar colour
+const DOGS = [
+    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg" },
+    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg" },
+    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg" },
+    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg" },
+    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg" },
+];
+
+const pixelArt = (file: string) => ({ backgroundImage: `url(/pixel/${file}.png)`, imageRendering: "pixelated" as const });
+
+const fireClass =
+    "absolute top-[372px] left-[4182px] size-[96px] motion-safe:animate-[flame_0.6s_step-end_infinite]";
+
+const buttonClass =
+    "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
+
+export default function Street({ photoUrl, resumeUrl }: StreetProps) {
+    const sceneRef = useRef<HTMLElement>(null);
+    const rightRef = useRef<HTMLButtonElement>(null);
+    const walkRef = useRef<ReturnType<typeof createWalk>>(null);
+    const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true });
+    const [petted, setPetted] = useState<number[]>([]); // Dog indexes
+    const [shownDog, setShownDog] = useState<number | null>(null);
+
+    useEffect(() => {
+        const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
+        walkRef.current = walk;
+        return walk.destroy;
+    }, []);
+
+    const stop = STOPS[view.stop];
+    const image = stop.name === "Tea stall" ? photoUrl : stop.image;
+    const isLastStop = view.stop === STOPS.length - 1;
+    const bubbleDog = shownDog === null ? undefined : DOGS[shownDog];
+    const bubblePhoto = DOG_PHOTOS.find((photo) => photo.src === bubbleDog?.photo);
+
+    const pet = (dog: number) => {
+        setPetted((dogs) => (dogs.includes(dog) ? dogs : [...dogs, dog]));
+        setShownDog((shown) => (shown === dog ? null : dog));
+    };
+
+    const walkToClick = (event: MouseEvent<HTMLElement>) => {
+        if ((event.target as Element).closest("a, button")) return;
+        walkRef.current?.goToScreen(event.clientX - event.currentTarget.getBoundingClientRect().left);
+        rightRef.current?.focus({ preventScroll: true }); // So the arrow keys work next
+    };
+
+    const arrowWay = (event: KeyboardEvent) => (event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : null);
+
+    // The way each arrow button walks is in its data-way attribute
+    const wayOf = (event: { currentTarget: HTMLElement }) => (event.currentTarget.dataset.way === "-1" ? -1 : 1);
+    const halt = () => walkRef.current?.halt();
+    const holdToWalk = {
+        onPointerDown: (event: PointerEvent<HTMLButtonElement>) => walkRef.current?.walk(wayOf(event)),
+        onPointerUp: halt,
+        onPointerLeave: halt,
+        onPointerCancel: halt,
+        // detail is 0 when the click comes from Enter, Space or a screen reader
+        onClick: (event: MouseEvent<HTMLButtonElement>) => event.detail === 0 && walkRef.current?.step(wayOf(event)),
+    };
+
+    return (
+        <div
+            data-night={view.dark || undefined}
+            className={cn("transition-colors duration-700", view.dark ? "bg-road-night" : "bg-road")}
+            onKeyDown={(event) => {
+                const way = arrowWay(event);
+                if (!way) return;
+                event.preventDefault();
+                walkRef.current?.walk(way);
+            }}
+            onKeyUp={(event) => arrowWay(event) && walkRef.current?.halt()}
+        >
+            {/* The largest picture on the page, so it loads first */}
+            <link rel="preload" as="image" href="/pixel/sky-day.png" fetchPriority="high" />
+            <section
+                ref={sceneRef}
+                aria-label="The street"
+                className="relative h-[670px] cursor-pointer md:h-[580px] overflow-clip bg-marigold"
+                onClick={walkToClick}
+            >
+                <div className="absolute inset-0 bg-bottom-left bg-repeat-x" style={pixelArt("sky-day")} />
+                <div
+                    data-part="dusk"
+                    className="absolute inset-0 bg-[#EF8F62] bg-bottom-left bg-repeat-x opacity-0"
+                    style={pixelArt("sky-dusk")}
+                />
+                <div
+                    data-part="night-sky"
+                    className="absolute inset-0 bg-night bg-bottom-left bg-repeat-x opacity-0"
+                    style={pixelArt("sky-night")}
+                />
+
+                {/* The starting transforms match createWalk, so nothing jumps when it loads */}
+                <div
+                    data-part="world"
+                    className="absolute -bottom-px left-0 h-[510px] w-[4500px] will-change-transform"
+                    style={{ transform: "translateX(min(0px, calc(50vw - 510px)))" }}
+                >
+                    <div className="absolute inset-0" style={pixelArt("street-day")}>
+                        <div className={fireClass} style={pixelArt("fire-day")} />
+                    </div>
+                    <div data-part="night" className="absolute inset-0 opacity-0" style={pixelArt("street-night")}>
+                        <div className={fireClass} style={pixelArt("fire-night")} />
+                    </div>
+                    <div
+                        className="absolute top-[303px] left-[678px] h-[66px] w-[36px] motion-safe:animate-[steam_0.9s_step-end_infinite]"
+                        style={pixelArt("steam")}
+                    />
+                    {SIGNS.map((sign) => (
+                        <span
+                            key={sign.name}
+                            aria-hidden="true"
+                            className="absolute -translate-x-1/2 font-pixel text-[33px] leading-[42px] whitespace-nowrap text-cream"
+                            style={{ left: sign.left, top: sign.top }}
+                        >
+                            {sign.name}
+                        </span>
+                    ))}
+                    {DOGS.map((dog, i) => (
+                        <button
+                            key={dog.coat}
+                            type="button"
+                            aria-label={`Pet the ${dog.coat} dog`}
+                            className={cn(
+                                "absolute top-[390px] h-[72px] w-[78px] cursor-pointer focus-visible:outline-cream",
+                                petted.includes(i) && "motion-safe:animate-[wag-stray_0.4s_step-end_12]"
+                            )}
+                            style={{
+                                ...pixelArt("strays"),
+                                left: dog.x * 3 - 39,
+                                backgroundPosition: `${-i * 78}px ${petted.includes(i) ? -72 : 0}px`,
+                            }}
+                            onClick={() => pet(i)}
+                            onFocus={() => walkRef.current?.reveal(dog.x - 30)}
+                        />
+                    ))}
+                    {bubbleDog && (
+                        <div
+                            className="pixel-border absolute bottom-[134px] z-10 w-[152px] -translate-x-1/2 bg-cream p-2 text-center font-pixel text-[28px] leading-[30px] text-plum"
+                            style={{ left: bubbleDog.x * 3 }}
+                        >
+                            {bubblePhoto && (
+                                <Image
+                                    src={bubblePhoto.src}
+                                    alt={bubblePhoto.alt}
+                                    width={136}
+                                    height={150}
+                                    className="mb-1 h-[118px] w-[136px] object-cover object-[50%_25%] md:h-[150px] [image-rendering:auto]"
+                                />
+                            )}
+                            {petted.length === DOGS.length ? "You met everyone!" : "Woof!"}
+                        </div>
+                    )}
+                    <div
+                        data-part="dog"
+                        data-idle=""
+                        className="absolute top-[408px] left-0 h-[78px] w-[102px] motion-safe:data-idle:animate-[wag_0.4s_step-end_8]"
+                        style={{ ...pixelArt("dog-sheet"), transform: "translateX(363px)" }}
+                    />
+                    <div
+                        data-part="dev"
+                        className="absolute top-[372px] left-0 h-[114px] w-[72px]"
+                        style={{ ...pixelArt("dev-sheet"), transform: "translateX(474px)" }}
+                    />
+                </div>
+
+                <div
+                    className={cn(
+                        "pointer-events-none relative mx-auto max-w-[1228px] px-6 pt-42 transition-opacity duration-400 md:pt-20",
+                        view.dark ? "text-cream" : "text-plum",
+                        !view.intro && "opacity-0"
+                    )}
+                >
+                    <h1 className="text-[clamp(42px,6vw,84px)] leading-[0.95]">I&apos;m Dev. Walk my street.</h1>
+                    <p className="mt-2 text-xl">
+                        Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
+                        built.
+                    </p>
+                </div>
+            </section>
+
+            <section
+                aria-label="Where you are"
+                className="mx-auto flex max-w-[1228px] flex-col gap-6 px-6 pt-6 pb-11 text-cream"
+            >
+                <div className="flex flex-wrap items-center gap-4">
+                    <button type="button" aria-label="Walk left" data-way="-1" className={cn(buttonClass, "bg-cream")} {...holdToWalk}>
+                        <Arrow className="-scale-x-100" />
+                    </button>
+                    <button
+                        ref={rightRef}
+                        type="button"
+                        aria-label="Walk right"
+                        data-way="1"
+                        className={cn(buttonClass, "bg-cream")}
+                        {...holdToWalk}
+                    >
+                        <Arrow />
+                    </button>
+                    <button
+                        type="button"
+                        className={cn(buttonClass, "bg-lamp")}
+                        onClick={() =>
+                            isLastStop ? walkRef.current?.goToStart() : walkRef.current?.goTo(STOPS[view.stop + 1].x)
+                        }
+                    >
+                        {isLastStop ? "Walk back to the start" : "Walk to the next stop"}
+                    </button>
+                    <button
+                        type="button"
+                        className={cn(buttonClass, "bg-cream")}
+                        onClick={() => walkRef.current?.toggleNight()}
+                    >
+                        {view.dark ? "Make it day" : "Make it night"}
+                    </button>
+                    <p role="status">
+                        Dogs petted: {petted.length} of {DOGS.length}
+                    </p>
+                </div>
+
+                <div
+                    aria-live="polite"
+                    className="pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum"
+                >
+                    {image && (
+                        <Image
+                            src={image}
+                            alt=""
+                            width={240}
+                            height={150}
+                            className={cn(
+                                "pixel-border h-[150px] w-[240px] object-cover",
+                                stop.name === "Tea stall" ? "object-[50%_15%]" : "object-top"
+                            )}
+                        />
+                    )}
+                    <div className="min-w-0 flex-[1_1_260px]">
+                        <h2 className="text-[40px] leading-none">{stop.name}</h2>
+                        <p className="mt-2.5 max-w-[62ch]">{stop.text}</p>
+                    </div>
+                    {stop.link && (
+                        <Link
+                            href={stop.link.href}
+                            target={stop.link.href.startsWith("http") ? "_blank" : undefined}
+                            rel="noopener noreferrer"
+                            className="pixel-button bg-truck text-white"
+                        >
+                            {stop.link.label}
+                        </Link>
+                    )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+                    <p>Tap or click the street to walk there, or use the arrow keys.</p>
+                    <div className="flex flex-wrap gap-x-7">
+                        <a
+                            href="#projects"
+                            className="inline-flex min-h-11 items-center font-medium underline focus-visible:outline-cream"
+                        >
+                            Skip to my projects
+                        </a>
+                        <a
+                            href={resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center font-medium underline focus-visible:outline-cream"
+                        >
+                            Download resume
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+}
+
+function Arrow({ className }: { className?: string }) {
+    return (
+        <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 10 10"
+            shapeRendering="crispEdges"
+            fill="currentColor"
+            className={className}
+        >
+            <path d="M4 1H2v8h2V8h1V7h1V6h1V4H6V3H5V2H4z" />
+        </svg>
+    );
+}

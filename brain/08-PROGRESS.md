@@ -1,0 +1,91 @@
+# Progress
+
+## Change log
+
+### 2026-12-18: Security updates
+
+- Next.js 16.1.6 to 16.5.3, nodemailer 7 to 10, and fixes for the packages they use. Known problems went from 12 (1 critical, 8 high) to 1 low. The live site, on the old versions, has 14.
+- The one left is in Quill, the admin blog editor. Only signed-in admins use it. No fix exists yet.
+- Rechecked: types, tests, build, every page, the Gmail login, sending through a fake mail server, the street with mouse, keyboard and touch-style holding, and admin.
+
+### 2026-12-18: Step 9
+
+- Public pages load a third less code: 273 KB down to 181 KB. The tab icon went from 103 KB to 8 KB, and the share picture from 503 KB to 16 KB.
+- New share picture, clearer page titles and descriptions, and a 404 page in the site's style.
+- Speed on a simulated slow phone, middle of five runs out of 100: home 83, projects 87, contact 91, about 97.
+- Accessibility: no problems found by axe on 12 pages at two sizes, or on the home page at night. Every control can be reached with the keyboard and shows where you are.
+- Not checked: a real phone, a screen reader used by a person, and the admin pages behind the login.
+- Deleted 19 leftover files and 4 unused packages. Lint now reports 74 problems, down from 99, all in code from before the redesign.
+
+### 2026-12-18: Step 8
+
+- Fires flicker, chai steams, and dogs wag their tails. The new images add about 16 KB.
+- Petting a street dog shows one of Dev's real dog photos.
+- Checked: every animation, nothing moving with reduced motion on, and phone size.
+
+### 2026-12-18: Step 7
+
+- New blog list and article pages, with clear messages when there are no posts or they cannot be loaded.
+- Drafted the first post from Dev's own research paper. It is not published.
+- Checked with stand-in posts: headings, lists, quotes, unsafe code, long words, desktop and phone size.
+
+### 2026-12-18: Step 6
+
+- New Community and Life pages, each opening with a piece of the pixel street.
+- The menu now has Projects, About, Community, Life, Blog and Contact.
+- Checked: phone, desktop and extra-wide screens, links, menu and sitemap.
+
+### 2026-12-18: Step 5
+
+- New About, Skills and Contact pages, with facts from Dev's LinkedIn. Student groups added to the community section.
+- Fixed the contact form: it said "sent" even when the email failed. It also no longer writes visitors' messages to the server log, and text in a message can no longer add code to the email.
+- Page descriptions for these three pages no longer claim "3+ years" or a 24-hour reply.
+- Checked: sending and failing with a fake mail server, other sites being blocked, desktop and phone size. No real email was sent.
+
+### 2026-12-18: Step 4
+
+- New project list with filters, and new project pages.
+- Wrote the SQL file that adds 16 projects. Tested on a private local database: it adds 16, leaves the five existing ones alone, and adds nothing when run twice.
+- Added five dog photos. The dogs section and the park button on the street now show.
+- Checked with all 21 projects in a stand-in database: every page, filters, screenshot viewer, a missing project, desktop and phone size.
+
+### 2026-12-18: Step 3
+
+- New home sections: projects, about, community and campfire. The dogs section is built but hidden until there are photos.
+- The client, project and satisfaction numbers are gone from the home and about pages.
+- `/about` shows the same short section for now. Its full version comes in Step 5.
+- Checked: every link, desktop and phone size, and the dogs section with stand-in pictures.
+
+### 2026-12-18: Step 2
+
+- The walkable street replaced the old hero, which is deleted. The loading screen is now plain.
+- Added `npm test`, with 6 tests for the walking logic.
+- Checked: all 11 stops and their links, clicking the street, arrow keys, petting all five dogs, day and night, desktop and phone size. Reduced motion is covered by a test, not by eye. Not tried on a real phone yet.
+
+### 2026-12-18: Step 1
+
+- New colours, Jersey 15 and Rubik fonts, and the pixel border.
+- New header and footer. The footer still reads social links from `site_settings`.
+- The public site has one fixed look. Admin keeps light and dark.
+- Checked: types, build, no new lint errors, desktop and phone size, moving between admin and the public site. The admin pages behind the login were not opened.
+
+### 2026-12-18: Step 0
+
+- Approved the home page mockup: walkable street on top, normal page below.
+- Created the branch `redesign/walkable-street` and this folder.
+- Saved the artwork in `public/pixel/`, and the scripts that draw it in `brain/design/art/`.
+- No site code changed.
+
+**Starting point:** types pass and the build passes. Lint reported many problems in code from before the redesign. Do not add to them.
+
+## Known issues
+
+| Issue | Plan |
+|---|---|
+| The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
+| Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
+| The blog has no published posts | The first draft is waiting for review |
+| Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
+| Quill, the admin editor, has a low security warning with no fix yet | Check `npm audit` again before launch |
+| `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |
+| Some older project texts make claims that are hard to prove, such as "100% Follow-up Capture" in FollowSpace | Dev to reword in admin |

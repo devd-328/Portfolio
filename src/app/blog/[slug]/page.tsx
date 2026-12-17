@@ -2,11 +2,9 @@ import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import { cleanRichText } from "@/lib/rich-text";
+import Image from "next/image";
 import Link from "next/link";
-import DOMPurify from "isomorphic-dompurify";
 import type { Metadata } from "next";
 
 interface PageProps {
@@ -31,8 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
 
     return {
-        title: `${typedBlog.title} | Dev Das Blog`,
-        description: typedBlog.excerpt ?? `Read "${typedBlog.title}" on Dev Das's blog — insights on web development, React, and modern software engineering.`,
+        title: typedBlog.title,
+        description: typedBlog.excerpt,
         alternates: {
             canonical: `https://devdas.tech/blog/${slug}`,
         },
@@ -74,69 +72,51 @@ export default async function BlogPostPage({ params }: PageProps) {
     }
 
     // Estimate read time: ~200 words per minute
-    const wordCount = (typedBlog.content ?? "").replace(/<[^>]*>/g, "").split(/\s+/).filter(Boolean).length;
+    const wordCount = (typedBlog.content ?? "").replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
     const readTime = Math.max(1, Math.ceil(wordCount / 200));
 
-    const sanitizedContent = DOMPurify.sanitize(typedBlog.content ?? "");
-
     return (
-        <article className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto">
-                <Link href="/blog">
-                    <Button variant="ghost" className="mb-8 pl-0 hover:text-brand-start">
-                        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Blog
-                    </Button>
-                </Link>
-
-                <header className="mb-12">
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        {typedBlog.tags?.map((tag: string) => (
-                            <Badge key={tag} variant="secondary" className="bg-brand-start/10 text-brand-start border-brand-start/20">
-                                {tag}
-                            </Badge>
-                        ))}
-                    </div>
-                    <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
-                        {typedBlog.title}
-                    </h1>
-                    <div className="flex flex-wrap items-center gap-6 text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <User className="w-4 h-4" />
-                            <span>Dev Das</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4" />
-                            <span>{format(new Date(typedBlog.created_at), 'MMMM d, yyyy')}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Clock className="w-4 h-4" />
-                            <span>{readTime} min read</span>
-                        </div>
-                    </div>
+        <article className="min-h-screen bg-sand">
+            <div className="mx-auto max-w-[calc(68ch+48px)] px-6 pt-8 pb-24">
+                <header>
+                    <Link href="/blog" className="inline-flex min-h-11 items-center font-medium underline">
+                        All posts
+                    </Link>
+                    <h1 className="mt-4 text-[clamp(48px,6vw,76px)] leading-none break-words">{typedBlog.title}</h1>
+                    <p className="mt-5 text-muted-foreground">
+                        <time dateTime={typedBlog.created_at}>{format(new Date(typedBlog.created_at), "d MMMM yyyy")}</time>
+                        , {readTime} minute read
+                    </p>
+                    {typedBlog.excerpt && <p className="mt-5 text-xl font-medium">{typedBlog.excerpt}</p>}
                 </header>
 
                 {typedBlog.cover_image && (
-                    <div className="relative aspect-video rounded-2xl overflow-hidden mb-12 border border-border/50">
-                        <img
-                            src={typedBlog.cover_image}
-                            alt={typedBlog.title}
-                            className="object-cover w-full h-full"
-                        />
-                    </div>
-                )}
-
-                {typedBlog.excerpt && (
-                    <p className="text-lg text-muted-foreground mb-8 p-4 border-l-4 border-brand-start italic rounded-r-lg bg-brand-start/5">
-                        {typedBlog.excerpt}
-                    </p>
+                    <Image
+                        src={typedBlog.cover_image}
+                        alt=""
+                        width={1280}
+                        height={720}
+                        sizes="(min-width: 800px) 720px, 100vw"
+                        priority
+                        className="pixel-border mt-10 h-auto w-full"
+                    />
                 )}
 
                 <div
-                    className="rich-text-content prose prose-invert max-w-none"
-                    dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+                    className="rich-text-content mt-10"
+                    dangerouslySetInnerHTML={{ __html: cleanRichText(typedBlog.content) }}
                 />
+
+                <footer className="mt-14 border-t-4 border-plum pt-7">
+                    <p>
+                        Written by Dev Das. Found a mistake, or want to talk about it?{" "}
+                        <Link href="/contact" className="font-medium underline">
+                            Write to me
+                        </Link>
+                        .
+                    </p>
+                </footer>
             </div>
         </article>
     );
 }
-

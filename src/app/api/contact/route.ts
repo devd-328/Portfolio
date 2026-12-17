@@ -9,6 +9,15 @@ interface ContactFormData {
     message: string;
 }
 
+const escapeHtml = (text: string) =>
+    text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+const notSent = () =>
+    NextResponse.json(
+        { error: "Your message was not sent. Please email me at devdas.tech10@gmail.com instead." },
+        { status: 502 }
+    );
+
 // Create reusable transporter
 function createTransporter() {
     // Check if Gmail credentials are configured
@@ -44,7 +53,7 @@ export async function POST(request: NextRequest) {
         // Validate required fields
         const { name, email, subject, message } = body;
 
-        if (!name || !email || !subject || !message) {
+        if (![name, email, subject, message].every((value) => typeof value === "string" && value.trim())) {
             return NextResponse.json(
                 { error: "All fields are required" },
                 { status: 400 }
@@ -75,27 +84,20 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Log the submission
-        console.log("=== New Contact Form Submission ===");
-        console.log("Name:", name);
-        console.log("Email:", email);
-        console.log("Subject:", subject);
-        console.log("Message:", message);
-        console.log("Timestamp:", new Date().toISOString());
-        console.log("===================================");
-
-        // Try to send email if SMTP is configured
         const transporter = createTransporter();
+        if (!transporter) {
+            console.error("Contact form: GMAIL_USER and GMAIL_PASS are not set");
+            return notSent();
+        }
 
-        if (transporter) {
-            try {
-                // Send email to yourself
-                await transporter.sendMail({
-                    from: `"Portfolio Contact Form" <${process.env.GMAIL_USER}>`,
-                    to: process.env.CONTACT_EMAIL || process.env.GMAIL_USER,
-                    replyTo: email,
-                    subject: `[Portfolio Contact] ${subject}`,
-                    text: `
+        try {
+            // Send email to yourself
+            await transporter.sendMail({
+                from: `"Portfolio Contact Form" <${process.env.GMAIL_USER}>`,
+                to: process.env.CONTACT_EMAIL || process.env.GMAIL_USER,
+                replyTo: email,
+                subject: `[Portfolio Contact] ${subject}`,
+                text: `
 Name: ${name}
 Email: ${email}
 Subject: ${subject}
@@ -106,7 +108,7 @@ ${message}
 ---
 Sent from your portfolio contact form
           `,
-                    html: `
+                html: `
 <!DOCTYPE html>
 <html>
 <head>
@@ -130,15 +132,15 @@ Sent from your portfolio contact form
     <div class="content">
       <div class="field">
         <div class="label">From</div>
-        <div class="value">${name} (${email})</div>
+        <div class="value">${escapeHtml(name)} (${escapeHtml(email)})</div>
       </div>
       <div class="field">
         <div class="label">Subject</div>
-        <div class="value">${subject}</div>
+        <div class="value">${escapeHtml(subject)}</div>
       </div>
       <div class="field">
         <div class="label">Message</div>
-        <div class="message-box">${message.replace(/\n/g, "<br>")}</div>
+        <div class="message-box">${escapeHtml(message).replace(/\n/g, "<br>")}</div>
       </div>
     </div>
     <div class="footer">
@@ -147,18 +149,11 @@ Sent from your portfolio contact form
   </div>
 </body>
 </html>
-          `,
-                });
-
-                console.log("Email sent successfully!");
-            } catch (emailError) {
-                console.error("Failed to send email:", emailError);
-                // Don't fail the request if email fails, just log it
-            }
-        } else {
-            console.log(
-                "Gmail not configured. Set GMAIL_USER and GMAIL_PASS environment variables to enable email sending."
-            );
+      `,
+            });
+        } catch (emailError) {
+            console.error("Contact form: failed to send email:", emailError);
+            return notSent();
         }
 
         // Return success response

@@ -1,272 +1,42 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { Download, MapPin, Calendar, Briefcase } from "lucide-react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
-import { Database } from "@/types/supabase";
+import Link from "next/link";
 
-type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
-type Client = Database["public"]["Tables"]["clients"]["Row"];
+const skills = [
+    { title: "Frontend", list: "React, Next.js, TypeScript, Tailwind CSS" },
+    { title: "Backend", list: "Node.js, Express, Supabase, MySQL, Laravel" },
+    { title: "AI", list: "Claude, Gemini and Groq APIs, Python, LangGraph" },
+    { title: "Courses", list: "Google Cybersecurity, Google AI Essentials, GirlScript Summer of Code 2024" },
+];
 
-interface AboutProps {
-    settings?: SiteSettings | null;
-    clients?: Client[];
-    loading?: boolean;
-}
-
-function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
-    const [count, setCount] = useState(0);
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true });
-
-    useEffect(() => {
-        if (isInView) {
-            const duration = 2000;
-            const steps = 60;
-            const increment = value / steps;
-            let current = 0;
-
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= value) {
-                    setCount(value);
-                    clearInterval(timer);
-                } else {
-                    setCount(Math.floor(current));
-                }
-            }, duration / steps);
-
-            return () => clearInterval(timer);
-        }
-    }, [isInView, value]);
-
+export default function About({ photoUrl }: { photoUrl?: string }) {
     return (
-        <span ref={ref}>
-            {count}
-            {suffix}
-        </span>
-    );
-}
-
-export default function About({ settings, clients = [], loading = false }: AboutProps) {
-
-    const aboutTitle = settings?.about_title || "Passionate Developer & Creative Problem Solver";
-    const aboutBio = settings?.about_bio || "Hello! I'm a Full Stack Developer with over 3 years of experience building web applications that are not only functional but also beautiful and user-friendly.";
-    const aboutImage = settings?.about_image_url || "/My-Professional-Pic.jpeg";
-    const resumeUrl = settings?.resume_url || "/Dev_Das_Resume.pdf";
-
-    const stats = [
-        { value: settings?.years_exp ?? 3, suffix: "+", label: "Years Experience" },
-        { value: settings?.projects_count ?? 50, suffix: "+", label: "Projects Completed" },
-        { value: settings?.clients_count ?? 30, suffix: "+", label: "Happy Clients" },
-        { value: settings?.satisfaction_rate ?? 99, suffix: "%", label: "Client Satisfaction" },
-    ];
-
-    if (loading) {
-        return (
-            <section className="relative py-12 md:py-16 overflow-hidden bg-background">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-                        <div className="relative animate-pulse order-2 lg:order-1">
-                            <div className="aspect-4/5 rounded-2xl bg-muted" />
-                        </div>
-                        <div className="space-y-6 animate-pulse order-1 lg:order-2">
-                            <div className="h-8 w-32 bg-muted rounded-full" />
-                            <div className="h-12 w-3/4 bg-muted rounded-xl" />
-                            <div className="space-y-3">
-                                <div className="h-4 w-full bg-muted rounded-md" />
-                                <div className="h-4 w-full bg-muted rounded-md" />
-                                <div className="h-4 w-2/3 bg-muted rounded-md" />
+        <section id="about" className="bg-marigold py-24">
+            <div className="mx-auto flex max-w-[1228px] flex-wrap items-start gap-x-16 gap-y-12 px-6">
+                <Image
+                    src={photoUrl || "/My-Professional-Pic.jpeg"}
+                    alt="Dev Das"
+                    width={300}
+                    height={375}
+                    className="pixel-border aspect-4/5 w-[300px] max-w-full object-cover"
+                />
+                <div className="flex flex-[1_1_480px] flex-col gap-6">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">About me</h2>
+                    <p className="max-w-[62ch] text-xl">
+                        I like taking a product from an empty repo to something people can use: the data model, sign-in,
+                        the API, the interface and the deploy. I finish my degree in 2027.
+                    </p>
+                    <dl className="mt-2 grid gap-x-9 gap-y-6 sm:grid-cols-2">
+                        {skills.map((skill) => (
+                            <div key={skill.title}>
+                                <dt className="font-pixel text-3xl leading-tight">{skill.title}</dt>
+                                <dd className="mt-1">{skill.list}</dd>
                             </div>
-                            <div className="h-12 w-44 bg-muted rounded-xl" />
-                        </div>
-                    </div>
+                        ))}
+                    </dl>
+                    <Link href="/about" className="pixel-button mt-2 self-start bg-cream">
+                        Read my story
+                    </Link>
                 </div>
-            </section>
-        );
-    }
-
-    return (
-        <section
-            id="about"
-            className="relative py-12 md:py-16 overflow-hidden"
-        >
-            {/* Background Elements */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-1/2 left-0 w-72 h-72 bg-brand-start/10 rounded-full blur-[128px]" />
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-middle/10 rounded-full blur-[128px]" />
-            </div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-                    {/* Left - Image */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="relative order-2 lg:order-1"
-                    >
-                        <div className="relative">
-                            {/* Decorative Frame */}
-                            <div className="absolute -inset-4 bg-linear-to-r from-brand-start/20 to-brand-middle/20 rounded-2xl blur-xl" />
-                            <div className="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brand-start rounded-tl-2xl" />
-                            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-brand-middle rounded-br-2xl" />
-
-                            {/* Image Container */}
-                            <div className="relative aspect-4/5 rounded-2xl overflow-hidden border border-border">
-                                <Image
-                                    src={aboutImage}
-                                    alt="About Profile Picture"
-                                    fill
-                                    className="object-cover object-top"
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                />
-                            </div>
-
-                            {/* Floating Info Cards */}
-                            <motion.div
-                                animate={{ y: [-5, 5, -5] }}
-                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                style={{ willChange: "transform" }}
-                                className="absolute -right-4 top-[45%] lg:top-1/4 p-4 rounded-xl bg-background/80 backdrop-blur-sm border border-border shadow-lg"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <div className="p-2 rounded-lg bg-brand-start/20">
-                                        <Briefcase className="w-5 h-5 text-brand-start" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-medium">Full Stack Developer</p>
-                                        <p className="text-xs text-muted-foreground">{settings?.years_exp ?? 3}+ Years</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                animate={{ y: [5, -5, 5] }}
-                                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                                style={{ willChange: "transform" }}
-                                className="absolute -left-4 bottom-[10%] lg:bottom-1/4 p-4 rounded-xl bg-background/80 backdrop-blur-sm border border-border shadow-lg"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <div className="p-2 rounded-lg bg-brand-middle/20">
-                                        <MapPin className="w-5 h-5 text-brand-middle" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-medium">Pakistan</p>
-                                        <p className="text-xs text-muted-foreground">Remote Available</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </motion.div>
-
-                    {/* Right - Content */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                        className="order-1 lg:order-2"
-                    >
-                        {/* Section Badge */}
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-linear-to-r from-brand-start/10 to-brand-middle/10 border border-brand-start/20 mb-6">
-                            <Calendar className="w-4 h-4 text-brand-start" />
-                            <span className="text-sm font-medium text-brand-start">About Me</span>
-                        </div>
-
-                        {/* Title */}
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-                            {aboutTitle}
-                        </h2>
-
-                        {/* Description */}
-                        <div className="space-y-4 text-muted-foreground">
-                            {aboutBio.split('\n').map((para, i) => (
-                                <p key={i}>{para}</p>
-                            ))}
-                        </div>
-
-                        {/* CTA Button */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: 0.4 }}
-                            className="mt-8"
-                        >
-                            <Button
-                                asChild
-                                size="lg"
-                                className="group bg-linear-to-r from-brand-start to-brand-middle hover:opacity-90 text-white shadow-lg shadow-brand-start/25"
-                            >
-                                <a href={resumeUrl} download>
-                                    <Download className="w-4 h-4 mr-2 group-hover:animate-bounce" />
-                                    Download CV
-                                </a>
-                            </Button>
-                        </motion.div>
-
-                        {/* Stats */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: 0.5 }}
-                            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6"
-                        >
-                            {stats.map((stat, index) => (
-                                <div key={index} className="text-center">
-                                    <div className="text-2xl sm:text-3xl font-bold bg-linear-to-r from-brand-start to-brand-middle bg-clip-text text-transparent">
-                                        <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                                    </div>
-                                    <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-                                </div>
-                            ))}
-                        </motion.div>
-                    </motion.div>
-                </div>
-
-                {/* Clients Section [NEW] */}
-                {clients.length > 0 && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        className="mt-24"
-                    >
-                        <div className="text-center mb-10">
-                            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-4">Trusted By</h3>
-                            <div className="h-1 w-12 bg-linear-to-r from-brand-start to-brand-middle mx-auto rounded-full" />
-                        </div>
-                        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-                            {clients.map((client) => (
-                                <a
-                                    key={client.id}
-                                    href={client.website_url || "#"}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="relative w-24 h-12 md:w-32 md:h-16 group"
-                                >
-                                    {client.logo_url ? (
-                                        <Image
-                                            src={client.logo_url}
-                                            alt={client.name}
-                                            fill
-                                            className="object-contain"
-                                        />
-                                    ) : (
-                                        <span className="flex items-center justify-center font-bold text-lg">{client.name}</span>
-                                    )}
-                                </a>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
             </div>
         </section>
     );

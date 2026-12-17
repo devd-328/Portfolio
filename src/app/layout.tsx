@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Jersey_15, Rubik } from "next/font/google";
 import "./globals.css";
 import { Navbar, Footer } from "@/components/shared";
 import { PageViewTracker } from "@/components/shared/PageViewTracker";
@@ -8,14 +8,28 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "sonner";
 
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["latin"],
+});
+
+const jersey = Jersey_15({
+  variable: "--font-jersey",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Admin only, so not preloaded on the public site
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -25,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Dev Das",
   },
   description:
-    "Personal portfolio of Dev Das, a Full Stack Developer building beautiful, performant, and user-centric digital experiences.",
+    "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
   keywords: [
     "Dev Das",
     "portfolio",
@@ -44,21 +58,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://devdas.tech",
     title: "Dev Das | Full Stack Developer",
-    description: "Personal portfolio of Dev Das, a Full Stack Developer.",
+    description:
+      "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
     siteName: "Dev Das Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Dev Das Portfolio Preview",
+        alt: "Dev Das, full-stack developer. Pixel art of Dev and a dog walking down a street of shops",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Dev Das | Full Stack Developer",
-    description: "Personal portfolio of Dev Das, a Full Stack Developer.",
+    description:
+      "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
     images: ["/og-image.png"],
     creator: "@devdas_tech",
   },
@@ -80,7 +96,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className="scroll-smooth"
+      className={`${rubik.variable} ${jersey.variable} motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
     >
       <body
@@ -96,7 +112,7 @@ export default function RootLayout({
               url: "https://devdas.tech",
               jobTitle: "Full Stack Developer",
               description:
-                "Professional Full Stack Developer specializing in React, Next.js, and modern web technologies.",
+                "Full-stack developer and computer science student in Karachi, working with React, Next.js, TypeScript and Supabase.",
               sameAs: [
                 "https://github.com/devd-328",
                 "https://linkedin.com/in/dev-das-webdev/",

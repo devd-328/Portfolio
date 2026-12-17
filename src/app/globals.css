@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@source not "../../brain";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -44,6 +45,21 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Public site palette, see brain/04-DESIGN-SYSTEM.md */
+  --font-pixel: var(--font-jersey);
+  --color-plum: #3B2036;
+  --color-marigold: #F9CF6B;
+  --color-sand: #FBE0A0;
+  --color-cream: #FFF3D6;
+  --color-sunset: #F4A86A;
+  --color-meadow: #3F6B3F;
+  --color-night: #3A2145;
+  --color-road: #8C5A4A;
+  --color-road-night: #4A2C40;
+  --color-truck: #C4402F;
+  --color-lamp: #F2B23A;
+  --color-scarf: #2F6F73;
 
   /* Custom Theme Gradients */
   --color-brand-start: var(--brand-start);
@@ -137,7 +153,58 @@
   --sidebar-ring: oklch(0.585 0.198 266.38);
 }
 
+/* Public site. Remaps the shared colours, so pages not redesigned yet still match. */
+.site {
+  color-scheme: light !important; /* next-themes sets this inline */
+  --radius: 0rem;
+  --background: #F9CF6B;
+  --foreground: #3B2036;
+  --card: #FFF3D6;
+  --card-foreground: #3B2036;
+  --popover: #FFF3D6;
+  --popover-foreground: #3B2036;
+  --primary: #C4402F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FBE0A0;
+  --secondary-foreground: #3B2036;
+  --muted: #FBE0A0;
+  --muted-foreground: #5E3A4E;
+  --accent: #FBE0A0;
+  --accent-foreground: #3B2036;
+  --border: #3B2036;
+  --input: #3B2036;
+  --ring: #2F6F73;
+  --brand-start: #8A2F22;
+  --brand-middle: #8A2F22;
+  --brand-end: #8A2F22;
+}
+
+@utility pixel-border {
+  box-shadow: 0 -4px 0 #3B2036, 0 4px 0 #3B2036, -4px 0 0 #3B2036, 4px 0 0 #3B2036;
+}
+
+@utility pixel-button {
+  @apply pixel-border inline-flex min-h-12 items-center px-5 font-medium;
+}
+
 @layer base {
+  .site body {
+    font-family: var(--font-rubik), sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .site :is(h1, h2, h3) {
+    font-family: var(--font-jersey), sans-serif;
+    font-weight: 400;
+    font-synthesis: none; /* Jersey 15 has one weight */
+  }
+
+  .site :focus-visible {
+    outline: 4px solid var(--ring);
+    outline-offset: 4px;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -145,6 +212,41 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Pixel art loops, used with step-end so frames switch without blending.
+   Always behind motion-safe, so they stay still with reduced motion. */
+@keyframes flame {
+  0% { background-position-x: 0; }
+  34% { background-position-x: -96px; }
+  67% { background-position-x: -192px; }
+}
+
+@keyframes steam {
+  0% { background-position-x: 0; }
+  34% { background-position-x: -36px; }
+  67% { background-position-x: -72px; }
+}
+
+@keyframes wag {
+  0% { background-position-x: 0; }
+  50% { background-position-x: -306px; }
+}
+
+@keyframes wag-stray {
+  0% { background-position-y: -72px; }
+  50% { background-position-y: -144px; }
+}
+
+@keyframes campfire-2 {
+  0% { opacity: 0; }
+  34% { opacity: 1; }
+  67% { opacity: 0; }
+}
+
+@keyframes campfire-3 {
+  0% { opacity: 0; }
+  67% { opacity: 1; }
 }
 
 /* ============================================================
@@ -179,27 +281,25 @@
   word-spacing: normal;
   letter-spacing: 0;
   white-space: normal;
-  text-align: justify;
-  text-justify: inter-word;
   max-width: 100%;
   width: 100%;
   display: block;
 }
 
 .rich-text-content h1 {
-  @apply text-3xl font-bold mb-4 mt-6;
+  @apply mt-12 mb-4 text-5xl leading-[1.1];
 }
 
 .rich-text-content h2 {
-  @apply text-2xl font-bold mb-3 mt-5;
+  @apply mt-12 mb-3 text-4xl leading-[1.1];
 }
 
 .rich-text-content h3 {
-  @apply text-xl font-bold mb-4 mt-8 text-foreground;
+  @apply mt-9 mb-3 text-3xl leading-[1.1] text-foreground;
 }
 
 .rich-text-content p {
-  @apply mb-6 leading-relaxed text-muted-foreground/90;
+  @apply mb-6 leading-relaxed text-foreground;
   overflow-wrap: break-word;
   word-break: normal;
   word-spacing: normal;
@@ -234,5 +334,5 @@
 }
 
 .rich-text-content blockquote {
-  @apply border-l-4 border-brand-start pl-4 italic my-4;
+  @apply my-8 text-2xl font-medium;
 }

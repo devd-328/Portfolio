@@ -14,6 +14,11 @@ export function validateCors(request: Request) {
         return true;
     }
 
+    // The site's own pages, so the form also works on preview links
+    if (URL.canParse(origin) && new URL(origin).host === request.headers.get("host")) {
+        return true;
+    }
+
     return ALLOWED_ORIGINS.includes(origin);
 }
 

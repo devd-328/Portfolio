@@ -1,83 +1,79 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
-import { Skills } from "@/components/shared";
-import PageTransition from "@/components/shared/PageTransition";
 
 type SkillCategory = Database["public"]["Tables"]["skill_categories"]["Row"];
 type Skill = Database["public"]["Tables"]["skills"]["Row"];
 
+const description =
+    "The tools Dev Das works with: React, Next.js, TypeScript, Node.js, Supabase, AI services and more. Full-stack developer in Karachi, Pakistan.";
+
 export const metadata: Metadata = {
-    title: "Skills & Expertise",
-    description:
-        "Explore the technical skills of Dev Das — covering React, Next.js, TypeScript, Node.js, Python, Supabase, PostgreSQL, AWS, Docker, and more. Full Stack Developer based in Karachi, Pakistan.",
+    title: "Skills",
+    description,
     alternates: {
         canonical: "https://devdas.tech/skills",
     },
-    keywords: [
-        "Dev Das skills",
-        "React developer",
-        "Next.js developer",
-        "TypeScript",
-        "Node.js",
-        "Supabase",
-        "PostgreSQL",
-        "AWS",
-        "Full Stack Developer Pakistan",
-    ],
     openGraph: {
-        title: "Skills & Expertise | Dev Das",
-        description:
-            "Technical skills spanning frontend, backend, databases, and DevOps. React, Next.js, TypeScript, Node.js, Supabase, and more.",
+        title: "Skills | Dev Das",
+        description,
         url: "https://devdas.tech/skills",
-        images: [
-            {
-                url: "/og-image.png",
-                width: 1200,
-                height: 630,
-                alt: "Dev Das — Skills & Expertise",
-            },
-        ],
+        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Skills & Expertise | Dev Das",
-        description:
-            "React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, AWS and more.",
+        title: "Skills | Dev Das",
+        description,
         images: ["/og-image.png"],
     },
 };
 
 export const revalidate = 3600;
 
+// shortcut: not editable in admin, move it to the skills tables if it starts changing often
+const AI_SKILLS = { title: "AI", list: ["Claude API", "Gemini API", "Groq API", "LangGraph", "Ollama"] };
+
 export default async function SkillsPage() {
     const supabase = await createClient();
 
-    const [{ data: skillCategories }, { data: skills }] = await Promise.all([
+    const [{ data: categories }, { data: skills }] = await Promise.all([
         supabase.from("skill_categories").select("*").order("display_order"),
         supabase.from("skills").select("*").order("display_order"),
     ]);
 
-    const typedSkillCategories = (skillCategories as SkillCategory[] | null) ?? [];
-    const typedSkills = (skills as Skill[] | null) ?? [];
-
-    const transformedCategories = typedSkillCategories.map((category) => ({
+    const groups = ((categories as SkillCategory[] | null) ?? []).map((category) => ({
         title: category.title,
-        icon: category.icon,
-        color: category.color,
-        skills: typedSkills
+        list: ((skills as Skill[] | null) ?? [])
             .filter((skill) => skill.category_id === category.id)
-            .map((skill) => ({
-                name: skill.name,
-                level: skill.level,
-            })),
+            .map((skill) => skill.name),
     }));
 
     return (
-        <PageTransition>
-            <main className="min-h-screen pt-24 pb-16">
-                <Skills skillCategories={transformedCategories as any} />
-            </main>
-        </PageTransition>
+        <div className="min-h-screen bg-marigold">
+            <div className="mx-auto max-w-[1228px] px-6 pt-16 pb-24">
+                <h1 className="text-[clamp(54px,7vw,96px)] leading-none">What I work with</h1>
+                <p className="mt-4 max-w-[56ch] text-xl">
+                    A list only says so much. To see these in use, look at{" "}
+                    <Link href="/projects" className="font-medium underline">
+                        my projects
+                    </Link>
+                    .
+                </p>
+                <dl className="mt-11 border-b-4 border-plum">
+                    {[...groups, AI_SKILLS]
+                        .filter((group) => group.list.length > 0)
+                        .map((group) => (
+                            <div
+                                key={group.title}
+                                className="grid gap-x-8 gap-y-1 border-t-4 border-plum py-5 md:grid-cols-[1fr_2fr]"
+                            >
+                                <dt className="font-pixel text-[34px] leading-[1.1]">{group.title}</dt>
+                                <dd className="text-xl">{group.list.join(", ")}</dd>
+                            </div>
+                        ))}
+                </dl>
+            </div>
+        </div>
     );
 }

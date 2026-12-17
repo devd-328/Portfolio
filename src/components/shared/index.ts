@@ -1,12 +1,12 @@
 export { default as Navbar } from "./Navbar";
 export { default as Footer } from "./Footer";
-export { default as Hero } from "./Hero";
+export { default as Street } from "./Street";
 export { default as About } from "./About";
 export { default as Projects } from "./Projects";
-export { default as Skills } from "./Skills";
+export { default as Community } from "./Community";
+export { default as Dogs } from "./Dogs";
+export { default as Campfire } from "./Campfire";
 export { default as Contact } from "./Contact";
-export { default as PageTransition } from "./PageTransition";
 export { ThemeProvider } from "./ThemeProvider";
-export { ThemeToggle } from "./ThemeToggle";
 export { PageViewTracker } from "./PageViewTracker";
 export { ProjectGallery } from "./ProjectGallery";
