@@ -14,7 +14,7 @@ const links = [
     { label: "GitHub", text: "devd-328", href: "https://github.com/devd-328" },
 ];
 
-const fieldClass = "h-12 rounded-none border-4 border-plum bg-white text-lg text-plum shadow-none md:text-lg";
+const fieldClass = "h-12 rounded-none border-4 border-plum bg-white text-lg text-plum shadow-none focus-visible:ring-0 focus-visible:outline-4 focus-visible:outline-solid focus-visible:outline-scarf md:text-lg";
 
 export default function Contact() {
     const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");

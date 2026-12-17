@@ -43,7 +43,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     }
 
     return {
-        title: `${project.title} | Portfolio`,
+        title: project.title,
         description: project.short_description,
         alternates: {
             canonical: `https://devdas.tech/projects/${params.slug}`,
@@ -52,6 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             title: project.title,
             description: project.short_description,
             type: "article",
+            images: [project.image_url || PROJECT_IMAGES[params.slug] || "/og-image.png"],
         },
     };
 }

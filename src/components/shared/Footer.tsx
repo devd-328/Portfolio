@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { supabaseRest } from "@/lib/supabase/rest";
 import { useEffect, useState } from "react";
 import { Database } from "@/types/supabase";
 
-type SiteSettings = Database["public"]["Tables"]["site_settings"]["Row"];
+type SocialSettings = Pick<
+    Database["public"]["Tables"]["site_settings"]["Row"],
+    "github_url" | "linkedin_url" | "twitter_url" | "instagram_url" | "email"
+>;
 
 const footerLinks = [
     { name: "Projects", href: "/projects" },
@@ -22,22 +25,13 @@ const linkClass = "inline-flex min-h-11 items-center underline-offset-4 hover:un
 
 export default function Footer() {
     const pathname = usePathname();
-    const [settings, setSettings] = useState<SiteSettings | null>(null);
-    const supabase = createClient();
+    const [settings, setSettings] = useState<SocialSettings | null>(null);
 
     useEffect(() => {
-        const fetchSettings = async () => {
-            try {
-                const { data, error } = await (supabase
-                    .from("site_settings") as any)
-                    .select("*")
-                    .single();
-                if (!error) setSettings(data);
-            } catch (err) {
-                console.error("Footer: Error fetching settings:", err);
-            }
-        };
-        fetchSettings();
+        supabaseRest("site_settings?select=github_url,linkedin_url,twitter_url,instagram_url,email&limit=1")
+            .then((response) => (response.ok ? response.json() : []))
+            .then((rows: SocialSettings[]) => setSettings(rows[0] ?? null))
+            .catch((error) => console.error("Footer: Error fetching settings:", error));
     }, []);
 
     const socialLinks = [

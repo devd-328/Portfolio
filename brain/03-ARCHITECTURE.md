@@ -33,6 +33,11 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 - **Community and life** content lives in `src/content/` as plain TypeScript. `shortcut: Dev cannot edit it from admin; move it to Supabase if Dev wants that.`
 - **Street shops** are fixed in `Street.tsx`, because each shop is drawn into the artwork.
 
+## Keeping public pages light
+
+- Public pages must not import `src/lib/supabase/client.ts` or framer-motion. They cost visitors about 90 KB. Use `supabaseRest` in `src/lib/supabase/rest.ts` for small requests in the browser.
+- Import admin-only parts directly, not through `src/components/shared/index.ts`.
+
 ## Theme
 
 - The public site always uses the `site` theme. `ThemeProvider.tsx` forces it on every page outside `/admin`.

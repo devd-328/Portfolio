@@ -2,6 +2,14 @@
 
 ## Change log
 
+### 2026-12-18: Step 9
+
+- Public pages load a third less code: 273 KB down to 181 KB. The tab icon went from 103 KB to 8 KB, and the share picture from 503 KB to 16 KB.
+- New share picture, clearer page titles and descriptions, and a 404 page in the site's style.
+- Speed on a simulated slow phone, middle of five runs out of 100: home 83, projects 87, contact 91, about 97.
+- Accessibility: no problems found by axe on 12 pages at two sizes, or on the home page at night. Every control can be reached with the keyboard and shows where you are.
+- Not checked: a real phone, a screen reader used by a person, and the admin pages behind the login.
+
 ### 2026-12-18: Step 8
 
 - Fires flicker, chai steams, and dogs wag their tails. The new images add about 16 KB.

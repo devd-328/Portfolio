@@ -5,31 +5,25 @@ import { Database } from "@/types/supabase";
 
 type Project = Database["public"]["Tables"]["projects"]["Row"];
 
+const description =
+    "Web apps, AI tools and data projects by Dev Das, from restaurant sites with live orders to a study of 283 university fees. With code and live sites.";
+
 export const metadata: Metadata = {
-    title: "Projects | Dev Das",
-    description: "A curated showcase of Dev Das's web development projects — from full-stack SaaS platforms to event discovery apps and admin dashboards. Built with React, Next.js, TypeScript, and Supabase.",
+    title: "Projects",
+    description,
     alternates: {
         canonical: "https://devdas.tech/projects",
     },
-    keywords: [
-        "Dev Das projects",
-        "full stack projects",
-        "Next.js portfolio",
-        "React projects",
-        "web development portfolio",
-        "Supabase apps",
-    ],
     openGraph: {
-        title: "Projects | Dev Das — Full Stack Developer",
-        description: "Explore web development projects built with React, Next.js, TypeScript, Supabase, and more.",
+        title: "Projects | Dev Das",
+        description,
         url: "https://devdas.tech/projects",
-        type: "website",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das Projects" }],
+        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Projects | Dev Das — Full Stack Developer",
-        description: "Explore web development projects built with React, Next.js, TypeScript, and Supabase.",
+        title: "Projects | Dev Das",
+        description,
         images: ["/og-image.png"],
     },
 };

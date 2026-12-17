@@ -8,6 +8,5 @@ export { default as Dogs } from "./Dogs";
 export { default as Campfire } from "./Campfire";
 export { default as Contact } from "./Contact";
 export { ThemeProvider } from "./ThemeProvider";
-export { ThemeToggle } from "./ThemeToggle";
 export { PageViewTracker } from "./PageViewTracker";
 export { ProjectGallery } from "./ProjectGallery";

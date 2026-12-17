@@ -169,6 +169,8 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
             }}
             onKeyUp={(event) => arrowWay(event) && walkRef.current?.halt()}
         >
+            {/* The largest picture on the page, so it loads first */}
+            <link rel="preload" as="image" href="/pixel/sky-day.png" fetchPriority="high" />
             <section
                 ref={sceneRef}
                 aria-label="The street"

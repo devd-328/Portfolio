@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     alternates: {
         canonical: "https://devdas.tech/blog",
     },
+    openGraph: {
+        title: "Blog | Dev Das",
+        description,
+        url: "https://devdas.tech/blog",
+        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
+    },
 };
 
 export default async function BlogPage() {

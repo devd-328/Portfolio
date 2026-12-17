@@ -6,7 +6,7 @@ last_updated: 2026-12-18
 
 This folder is the single source of truth for the redesign. If something is not here or in the code, it is not a fact.
 
-**Right now:** Step 8 is done. Dev still has to run the projects SQL file and review the first post. Next is Step 9 in [06-PLAN.md](06-PLAN.md).
+**Right now:** Step 9 is done, apart from deleting leftover files, which waits for Dev. Next is Step 10, the launch, in [06-PLAN.md](06-PLAN.md).
 
 ## Files in this folder
 
@@ -23,6 +23,7 @@ This folder is the single source of truth for the redesign. If something is not 
 | [08-PROGRESS.md](08-PROGRESS.md) | Change log and known issues |
 | [drafts/](drafts/) | Blog posts waiting for review |
 | [design/home.dc.html](design/home.dc.html) | Source of the approved home page mockup, including the street's walking logic |
+| [design/share-image.html](design/share-image.html) | Source of the picture shown when the site is shared |
 | [design/art/](design/art/) | Python scripts that draw all the pixel art |
 
 The finished images live in [public/pixel/](../public/pixel/).
@@ -47,7 +48,7 @@ The finished images live in [public/pixel/](../public/pixel/).
 | About, skills, contact | `src/app/about/`, `skills/`, `contact/`, `Contact.tsx`, `src/app/api/contact/route.ts`, `src/lib/security/cors.ts` | 5 |
 | Community and life | `src/app/community/`, `src/app/life/`, `StreetScene.tsx` (all new) | 6 |
 | Blog | `src/app/blog/**`, `src/lib/rich-text.ts` | 7 |
-| Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png` | 9 |
+| Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png`, `src/app/icon.jpg`, `src/app/not-found.tsx` | 9 |
 
 Not touched: `src/app/admin/**` (except the theme switch, moved into its sidebar in Step 1), `src/components/admin/**`, `src/components/ui/**`, and sign-in.
 

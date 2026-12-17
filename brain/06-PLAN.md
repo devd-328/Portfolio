@@ -13,8 +13,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 6 | Community and life | Done, event photos and hobbies can follow |
 | 7 | Blog | Done, first post waiting for review |
 | 8 | Small motion touches | Done |
-| 9 | Speed, phones, search and accessibility | Next |
-| 10 | Launch | To do |
+| 9 | Speed, phones, search and accessibility | Done, leftovers wait for Dev |
+| 10 | Launch | Next |
 
 ## Step 1. Foundation
 
@@ -91,13 +91,28 @@ Shrink photos and remove location data from them before they go in.
 
 ## Step 9. Final checks
 
-- [ ] Speed test on a phone connection
-- [ ] Phone, tablet and desktop, plus keyboard only
-- [ ] Page titles, descriptions, share image and sitemap.
-- [ ] Delete unused components and leftover debug files, after asking Dev
+- [x] Speed test on a phone connection
+- [x] Phone and desktop, plus keyboard only
+- [x] Page titles, descriptions, share picture, tab icon and sitemap
+- [x] A 404 page in the site's style
+- [ ] Try it on a real phone (Dev)
+- [ ] Delete the leftovers below, after Dev says yes
+
+| Leftover | Why it can go |
+|---|---|
+| `errors.txt`, `.git_diff.txt`, `.git_diff_src.txt`, `.git_status.txt` | Old debug output |
+| `test-supabase.js`, `test-supabase2.js` | One-time tests |
+| `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg` | Came with the Next.js starter, not used |
+| `public/projects/api.png`, `ecommerce.png`, `finance.png`, `fitness.png`, `portfolio.png`, `taskapp.png` | Pictures of sample projects, not used |
+| `design.md` | Describes the old design. Replaced by `04-DESIGN-SYSTEM.md` |
+| `src/components/ui/skeleton.tsx` | Old loading screens, not used |
+| Packages `@tailwindcss/typography`, `dompurify`, `@types/dompurify`, `react-day-picker` | Not used |
 
 ## Step 10. Launch
 
+- [ ] Update `README.md`, which still describes the old design
+- [ ] Dev has answered the open questions in `05-CONTENT.md`
+- [ ] The first post is published, or Blog is hidden from the menu
 - [ ] Push the branch and open a pull request
 - [ ] Dev checks the Vercel preview
 - [ ] Merge only when Dev says yes

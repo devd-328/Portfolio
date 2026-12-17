@@ -2,29 +2,19 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { supabaseRest } from "@/lib/supabase/rest";
 
 export function PageViewTracker() {
     const pathname = usePathname();
-    const supabase = createClient();
 
     useEffect(() => {
-        // Function to track page view
-        const trackView = async () => {
-            try {
-                // Ignore admin routes if you don't want to track yourself
-                if (pathname.startsWith("/admin")) return;
+        // Ignore admin routes, so editing the site does not count as visits
+        if (pathname.startsWith("/admin")) return;
 
-                await (supabase.from("page_views") as any).insert([
-                    { page_path: pathname }
-                ]);
-            } catch (error) {
-                console.error("Failed to track page view:", error);
-            }
-        };
-
-        trackView();
-    }, [pathname, supabase]);
+        supabaseRest("page_views", { method: "POST", body: JSON.stringify({ page_path: pathname }) }).catch((error) =>
+            console.error("Failed to track page view:", error)
+        );
+    }, [pathname]);
 
     return null; // This component doesn't render anything
 }
