@@ -120,3 +120,9 @@ def ground(base,g,top,road,edge,dots):
         if random.random()<.6: d.line((x,g-6-random.randint(0,1),x,g-5),fill=h(top))
     for _ in range(W//2):
         x=random.randint(0,W); y=random.randint(g+3,H); d.line((x,y,x+random.randint(0,4),y),fill=h(dots))
+def changes(before,after):
+    """Only the pixels of after that differ from before, on a clear background. Used for animation frames."""
+    from PIL import ImageChops
+    d=ImageChops.difference(before.convert('RGBA'),after.convert('RGBA')); m=Image.new('L',before.size,0)
+    for c in d.split(): m=ImageChops.lighter(m,c)
+    o=Image.new('RGBA',before.size,(0,0,0,0)); o.paste(after,(0,0),m.point(lambda v:255 if v else 0)); return o

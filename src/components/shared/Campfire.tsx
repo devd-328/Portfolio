@@ -47,7 +47,10 @@ export function CampfireScene() {
         <div
             role="img"
             aria-label="Pixel art of Dev drinking tea by a campfire at night while the dog sleeps"
-            className="-mt-5 h-[clamp(280px,26.8vw,600px)] bg-[url(/pixel/campfire.png)] bg-cover bg-bottom [image-rendering:pixelated]"
-        />
+            className="relative -mt-5 h-[clamp(280px,26.8vw,600px)] bg-[url(/pixel/campfire.png)] bg-cover bg-bottom [image-rendering:pixelated]"
+        >
+            <div className="absolute inset-0 bg-[url(/pixel/campfire-2.png)] bg-cover bg-bottom opacity-0 motion-safe:animate-[campfire-2_0.6s_step-end_infinite]" />
+            <div className="absolute inset-0 bg-[url(/pixel/campfire-3.png)] bg-cover bg-bottom opacity-0 motion-safe:animate-[campfire-3_0.6s_step-end_infinite]" />
+        </div>
     );
 }

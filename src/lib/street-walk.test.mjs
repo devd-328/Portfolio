@@ -11,7 +11,7 @@ function setup({ calm = false } = {}) {
     globalThis.window = { matchMedia: () => ({ matches: calm }), addEventListener() {}, removeEventListener() {} };
     globalThis.performance = { now: () => clock };
     globalThis.requestAnimationFrame = (callback) => ((queued = callback), 1);
-    const scene = { clientWidth: 1000, querySelector: (name) => (parts[name] ??= { style: {} }) };
+    const scene = { clientWidth: 1000, querySelector: (name) => (parts[name] ??= { style: {}, toggleAttribute(key, on) { this[key] = on; } }) };
     const views = [];
     const walk = createWalk(scene, STOPS, (view) => views.push(view));
     const devX = () => (Number(parts['[data-part="dev"]'].style.transform.match(/-?\d+/)[0]) + 36) / 3;
@@ -23,7 +23,8 @@ function setup({ calm = false } = {}) {
             callback?.(clock);
         }
     };
-    return { walk, views, devX, run, isIdle: () => queued === null };
+    const dogIsIdle = () => parts['[data-part="dog"]']["data-idle"];
+    return { walk, views, devX, run, dogIsIdle, isIdle: () => queued === null };
 }
 
 test("finds the nearest stop", () => {
@@ -34,8 +35,12 @@ test("finds the nearest stop", () => {
 
 test("walks to a stop, then rests", () => {
     const s = setup();
+    assert.ok(s.dogIsIdle());
     s.walk.goTo(241);
+    s.run(0.5);
+    assert.ok(!s.dogIsIdle());
     s.run(3);
+    assert.ok(s.dogIsIdle());
     assert.ok(Math.abs(s.devX() - 241) < 3);
     assert.equal(s.views.at(-1).stop, 1);
     assert.ok(s.isIdle());

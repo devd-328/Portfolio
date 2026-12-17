@@ -98,15 +98,19 @@ const SIGNS = [
     { name: "Strydex Robotics", left: 2565, top: 273 },
 ];
 
+// Petting one shows a real dog Dev has met, in a similar colour
 const DOGS = [
-    { x: 204, coat: "brown" },
-    { x: 528, coat: "black" },
-    { x: 905, coat: "cream" },
-    { x: 1205, coat: "white" },
-    { x: 1290, coat: "ginger" },
+    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg" },
+    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg" },
+    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg" },
+    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg" },
+    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg" },
 ];
 
 const pixelArt = (file: string) => ({ backgroundImage: `url(/pixel/${file}.png)`, imageRendering: "pixelated" as const });
+
+const fireClass =
+    "absolute top-[372px] left-[4182px] size-[96px] motion-safe:animate-[flame_0.6s_step-end_infinite]";
 
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
@@ -116,7 +120,8 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const rightRef = useRef<HTMLButtonElement>(null);
     const walkRef = useRef<ReturnType<typeof createWalk>>(null);
     const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true });
-    const [petted, setPetted] = useState<number[]>([]); // Dog indexes, the latest one last
+    const [petted, setPetted] = useState<number[]>([]); // Dog indexes
+    const [shownDog, setShownDog] = useState<number | null>(null);
 
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
@@ -127,7 +132,13 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const stop = STOPS[view.stop];
     const image = stop.name === "Tea stall" ? photoUrl : stop.image;
     const isLastStop = view.stop === STOPS.length - 1;
-    const latestDog = DOGS[petted[petted.length - 1]];
+    const bubbleDog = shownDog === null ? undefined : DOGS[shownDog];
+    const bubblePhoto = DOG_PHOTOS.find((photo) => photo.src === bubbleDog?.photo);
+
+    const pet = (dog: number) => {
+        setPetted((dogs) => (dogs.includes(dog) ? dogs : [...dogs, dog]));
+        setShownDog((shown) => (shown === dog ? null : dog));
+    };
 
     const walkToClick = (event: MouseEvent<HTMLElement>) => {
         if ((event.target as Element).closest("a, button")) return;
@@ -182,8 +193,16 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                     className="absolute -bottom-px left-0 h-[510px] w-[4500px] will-change-transform"
                     style={{ transform: "translateX(min(0px, calc(50vw - 510px)))" }}
                 >
-                    <div className="absolute inset-0" style={pixelArt("street-day")} />
-                    <div data-part="night" className="absolute inset-0 opacity-0" style={pixelArt("street-night")} />
+                    <div className="absolute inset-0" style={pixelArt("street-day")}>
+                        <div className={fireClass} style={pixelArt("fire-day")} />
+                    </div>
+                    <div data-part="night" className="absolute inset-0 opacity-0" style={pixelArt("street-night")}>
+                        <div className={fireClass} style={pixelArt("fire-night")} />
+                    </div>
+                    <div
+                        className="absolute top-[303px] left-[678px] h-[66px] w-[36px] motion-safe:animate-[steam_0.9s_step-end_infinite]"
+                        style={pixelArt("steam")}
+                    />
                     {SIGNS.map((sign) => (
                         <span
                             key={sign.name}
@@ -199,27 +218,40 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             key={dog.coat}
                             type="button"
                             aria-label={`Pet the ${dog.coat} dog`}
-                            className="absolute top-[390px] h-[72px] w-[78px] cursor-pointer focus-visible:outline-cream"
+                            className={cn(
+                                "absolute top-[390px] h-[72px] w-[78px] cursor-pointer focus-visible:outline-cream",
+                                petted.includes(i) && "motion-safe:animate-[wag-stray_0.4s_step-end_12]"
+                            )}
                             style={{
                                 ...pixelArt("strays"),
                                 left: dog.x * 3 - 39,
                                 backgroundPosition: `${-i * 78}px ${petted.includes(i) ? -72 : 0}px`,
                             }}
-                            onClick={() => setPetted((dogs) => [...dogs.filter((d) => d !== i), i])}
+                            onClick={() => pet(i)}
                             onFocus={() => walkRef.current?.reveal(dog.x - 30)}
                         />
                     ))}
-                    {latestDog && (
-                        <span
-                            className="pixel-border absolute top-[338px] -translate-x-[30%] bg-cream px-3 py-0.5 font-pixel text-[28px] leading-[34px] whitespace-nowrap text-plum"
-                            style={{ left: latestDog.x * 3 }}
+                    {bubbleDog && (
+                        <div
+                            className="pixel-border absolute bottom-[134px] z-10 w-[152px] -translate-x-1/2 bg-cream p-2 text-center font-pixel text-[28px] leading-[30px] text-plum"
+                            style={{ left: bubbleDog.x * 3 }}
                         >
+                            {bubblePhoto && (
+                                <Image
+                                    src={bubblePhoto.src}
+                                    alt={bubblePhoto.alt}
+                                    width={136}
+                                    height={150}
+                                    className="mb-1 h-[118px] w-[136px] object-cover object-[50%_25%] md:h-[150px] [image-rendering:auto]"
+                                />
+                            )}
                             {petted.length === DOGS.length ? "You met everyone!" : "Woof!"}
-                        </span>
+                        </div>
                     )}
                     <div
                         data-part="dog"
-                        className="absolute top-[408px] left-0 h-[78px] w-[102px]"
+                        data-idle=""
+                        className="absolute top-[408px] left-0 h-[78px] w-[102px] motion-safe:data-idle:animate-[wag_0.4s_step-end_8]"
                         style={{ ...pixelArt("dog-sheet"), transform: "translateX(363px)" }}
                     />
                     <div

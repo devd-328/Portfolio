@@ -44,8 +44,11 @@ Pixelify Sans was tried and dropped: "2025" read as "2029" and "fire" as "Are".
 | `street-day.png`, `street-night.png` | The whole street, 4500 x 510 |
 | `sky-day.png`, `sky-dusk.png`, `sky-night.png` | Repeating skies, 900 x 510 |
 | `dev-sheet.png` | Dev, 3 frames of 72 x 114 |
-| `dog-sheet.png` | Guide dog, 3 frames of 102 x 78 |
-| `strays.png` | 5 street dogs, 78 x 72 each. Row 1 is calm, row 2 is happy |
+| `dog-sheet.png` | Guide dog, 4 frames of 102 x 78: three for walking, one for wagging |
+| `strays.png` | 5 street dogs, 78 x 72 each. Row 1 is calm, rows 2 and 3 are happy and make the tail wag |
+| `fire-day.png`, `fire-night.png` | Flame frames for the street, 3 of 96 x 96 |
+| `steam.png` | Steam for the tea stall, 3 frames of 36 x 66 |
+| `campfire-2.png`, `campfire-3.png` | Flame frames laid over `campfire.png` |
 | `campfire.png` | Night scene for the contact section |
 | `journey.png` | Umerkot to Karachi panorama for the About page |
 
@@ -60,7 +63,8 @@ python brain/design/art/journey.py
 ## Motion
 
 - The visitor causes the motion: walking, petting, changing day to night.
-- Small loops come in Step 8: fire flicker, chai steam, a dog's tail.
+- Small loops: the fires flicker, the chai steams, and tails wag for a few seconds. The loops are CSS, in `globals.css`.
+- Petting a street dog shows a real dog photo in a similar colour. Petting it again hides the photo.
 - With reduced motion on, walking jumps straight to the stop and loops do not run.
 
 ## Voice

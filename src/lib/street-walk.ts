@@ -58,6 +58,7 @@ export function createWalk(scene: HTMLElement, stops: number[], onChange: (view:
         dev.style.backgroundPositionX = `${-sprite(9) * 72}px`;
         dog.style.transform = `translateX(${Math.round(dogX * SCALE - 51)}px) scaleX(${dogFacing})`;
         dog.style.backgroundPositionX = `${-sprite(6) * 102}px`;
+        dog.toggleAttribute("data-idle", frame === null); // Wags its tail when it stops
         dev.style.filter = dog.style.filter = `brightness(${1 - dark * 0.25})`;
 
         const next = { stop: nearestStop(stops, x), dark: dark > 0.5, intro: x < 300 };

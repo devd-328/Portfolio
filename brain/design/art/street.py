@@ -89,13 +89,32 @@ for _ in range(34):
 for x in (290,407,528,657,790,912,1055,1165,1300):
     l=L(w.size); l.r(x,G-44,x+1,G,'3B2036'); l.r(x-3,G-48,x+4,G-44,'F2B23A'); l.r(x-4,G-50,x+5,G-49,'3B2036'); l.out(w); lit(x-3,G-48,x+4,G-44,'FFF3C9'); glow(x,G-44,26)
 # fire by the sea
-def fire(b,cx,g):
+FLAMES=[((-6,15,-2,10,1,23,5,11,8,14),(-2,10,1,15,5,7)),((-7,11,-3,13,-1,21,4,14,8,9),(-3,8,0,13,4,9)),((-5,17,-1,11,3,20,5,13,8,17),(-1,9,2,14,5,6))]
+def fire(b,cx,g,f=0):
+    o,i=FLAMES[f]; pts=lambda v:[(cx+v[k],g-v[k+1]) for k in range(0,len(v),2)]
     l=L(b.size); l.r(cx-12,g,cx+12,g+2,'7A4630'); l.r(cx-8,g-3,cx+8,g-1,'9A5A33')
-    l.p([(cx-9,g-2),(cx-6,g-15),(cx-2,g-10),(cx+1,g-23),(cx+5,g-11),(cx+8,g-14),(cx+10,g-2)],'F08A4B'); l.p([(cx-5,g-2),(cx-2,g-10),(cx+1,g-15),(cx+5,g-7),(cx+6,g-2)],'F9D36B'); l.r(cx-1,g-7,cx+2,g-2,'FFF3C9'); l.out(b)
-fire(w,1410,G+5); glow(1410,G-6,58,'F08A4B',1.1); fire(li,1410,G+5)
-save(w,'street-day.png')
-a=w.getchannel('A'); n=ImageChops.multiply(w.convert('RGB'),Image.new('RGB',w.size,h('7A5A96')[:3])).convert('RGBA'); n.putalpha(a); 
-t=gl.copy(); t.alpha_composite(n); hard=n.copy(); hard.alpha_composite(gl); base=gl.copy(); n=Image.composite(hard,base,a.point(lambda v:255 if v else 0)); n.alpha_composite(li); save(n,'street-night.png')
+    l.p([(cx-9,g-2),*pts(o),(cx+10,g-2)],'F08A4B'); l.p([(cx-5,g-2),*pts(i),(cx+6,g-2)],'F9D36B'); l.r(cx-1,g-7,cx+2,g-2,'FFF3C9'); l.out(b)
+glow(1410,G-6,58,'F08A4B',1.1); w0,li0=w.copy(),li.copy()
+def with_fire(f):
+    w,li=w0.copy(),li0.copy(); fire(w,1410,G+5,f); fire(li,1410,G+5,f); return w,nightfall(w,li)
+def nightfall(w,li):
+    a=w.getchannel('A'); n=ImageChops.multiply(w.convert('RGB'),Image.new('RGB',w.size,h('7A5A96')[:3])).convert('RGBA'); n.putalpha(a)
+    hard=n.copy(); hard.alpha_composite(gl); base=gl.copy(); n=Image.composite(hard,base,a.point(lambda v:255 if v else 0)); n.alpha_composite(li); return n
+frames=[with_fire(f) for f in range(3)]; w,n=frames[0]
+save(w,'street-day.png'); save(n,'street-night.png')
+# flame frames: the first is empty, because the street already shows it
+for k,name in enumerate(('fire-day.png','fire-night.png')):
+    sh=Image.new('RGBA',(32*3,32),(0,0,0,0))
+    for f in(1,2): sh.paste(changes(frames[0][k],frames[f][k]).crop((1394,124,1426,156)),(32*f,0))
+    save(sh,name)
+# steam above the tea stall's kettle
+sh=Image.new('RGBA',(12*3,22),(0,0,0,0)); q=sh.load()
+for f in range(3):
+    for y in range(3,22):
+        if (y+f*2)%6<4:
+            x=12*f+5+[0,1,1,0,-1,-1][(y+f*2)//2%6]
+            for c in(0,1): q[x+c,y]=h('FFF3D6')[:3]+(230 if y>14 else 170 if y>8 else 90,)
+save(sh,'steam.png')
 # skies (tile 300 wide)
 def mksky(n,stops,stars=0):
     im=Image.new('RGBA',(300,H)); sky(im,stops,0,128); q=im.load(); dd=ImageDraw.Draw(im)
@@ -121,29 +140,31 @@ for i,lg in enumerate(((2,0),(-4,5),(5,-3))): devf(sh,24*i+7,37,lg)
 save(sh,'dev-sheet.png')
 def dogw(b,x,g,f,C=('D9924E','A9622F','FFE9BF'),scarf='2F6F73'):
     l=L(b.size); r=lambda a,bb,c,dd,k:l.r(x+a,g-18+bb,x+c,g-18+dd,k); T,B,Wt=C
-    o=[(0,0,0,0),(-2,3,2,-2),(2,-2,-2,2)][f]
+    o=[(0,0,0,0),(-2,3,2,-2),(2,-2,-2,2),(0,0,0,0)][f]
     r(7+o[0],13,8+o[0],16,B); r(16+o[1],13,17+o[1],16,B); r(4,7,18,12,T); r(6,12,15,12,Wt); r(5,6,15,6,T)
     r(4+o[2],12,5+o[2],17,T); r(5+o[2],17,6+o[2],17,Wt); r(13+o[3],12,14+o[3],17,T); r(14+o[3],17,15+o[3],17,Wt)
     r(16,4,20,10,T); r(17,9,19,11,Wt); r(18,0,24,6,T); r(24,3,27,6,Wt); r(22,6,26,6,Wt); r(18,-3,19,0,B); r(22,-2,23,0,B)
-    u=-1 if f==1 else 0
+    u={1:-1,3:-2}.get(f,0)
     r(2,6,4,8,T); r(0+u,2,2+u,6,T); r(2+u,1,4+u,2,T); r(8,6,12,8,B); r(16,6,20,7,scarf); r(15,8,16,10,scarf)
     l.out(b); q=b.load()
     for a,bb in((22,2),(22,3),(27,3),(26,3)): q[x+a,g-18+bb]=K
-sh=Image.new('RGBA',(34*3,26),(0,0,0,0))
-for i in range(3): dogw(sh,34*i+3,25,i)
+# three walking frames, then one with the tail swung for wagging
+sh=Image.new('RGBA',(34*4,26),(0,0,0,0))
+for i in range(4): dogw(sh,34*i+3,25,i)
 save(sh,'dog-sheet.png')
 def sit(b,x,g,C,happy):
     l=L(b.size); r=lambda a,bb,c,dd,k:l.r(x+a,g-22+bb,x+c,g-22+dd,k); T,B,Wt=C
     r(3,14,13,21,T); r(5,10,14,16,T); r(12,12,15,21,T); r(13,13,15,17,Wt); r(13,21,17,21,Wt); r(5,21,10,21,Wt)
-    if happy: r(0,12,2,16,T); r(-1,9,0,12,T)
+    if happy==1: r(0,12,2,16,T); r(-1,9,0,12,T)
+    elif happy: r(0,14,2,16,T); r(-2,12,0,14,T)
     else: r(-1,19,3,21,T)
     r(10,3,17,10,T); r(17,6,20,9,Wt); r(10,0,11,4,B); r(15,0,16,3,B); r(5,14,8,17,B)
     if happy: r(18,10,19,12,'E8697A')
     l.out(b); q=b.load(); q[x+20,g-16]=K; q[x+19,g-16]=K; q[x+15,g-17]=K
     if not happy: q[x+15,g-16]=K
 CO=[('A9622F','7A4630','FFE9BF'),('3F3A4A','2B1728','FFF3D6'),('F2D9A6','C99F62','FFF3D6'),('FFF3D6','9A8F9A','FFFFFF'),('E9A23B','FFF3D6','FFF3D6')]
-sh=Image.new('RGBA',(26*5,24*2),(0,0,0,0))
+sh=Image.new('RGBA',(26*5,24*3),(0,0,0,0))
 for i,c in enumerate(CO):
-    for k in(0,1):
+    for k in(0,1,2):
         t=Image.new('RGBA',(26,24),(0,0,0,0)); sit(t,3,23,c,k); sh.alpha_composite(t,(26*i,24*k))
 save(sh,'strays.png')

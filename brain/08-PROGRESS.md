@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Step 8
+
+- Fires flicker, chai steams, and dogs wag their tails. The new images add about 16 KB.
+- Petting a street dog shows one of Dev's real dog photos.
+- Checked: every animation, nothing moving with reduced motion on, and phone size.
+
 ### 2026-12-18: Step 7
 
 - New blog list and article pages, with clear messages when there are no posts or they cannot be loaded.

@@ -214,6 +214,41 @@
   }
 }
 
+/* Pixel art loops, used with step-end so frames switch without blending.
+   Always behind motion-safe, so they stay still with reduced motion. */
+@keyframes flame {
+  0% { background-position-x: 0; }
+  34% { background-position-x: -96px; }
+  67% { background-position-x: -192px; }
+}
+
+@keyframes steam {
+  0% { background-position-x: 0; }
+  34% { background-position-x: -36px; }
+  67% { background-position-x: -72px; }
+}
+
+@keyframes wag {
+  0% { background-position-x: 0; }
+  50% { background-position-x: -306px; }
+}
+
+@keyframes wag-stray {
+  0% { background-position-y: -72px; }
+  50% { background-position-y: -144px; }
+}
+
+@keyframes campfire-2 {
+  0% { opacity: 0; }
+  34% { opacity: 1; }
+  67% { opacity: 0; }
+}
+
+@keyframes campfire-3 {
+  0% { opacity: 0; }
+  67% { opacity: 1; }
+}
+
 /* ============================================================
    Skeleton shimmer animation
    ============================================================ */

@@ -12,8 +12,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 5 | About, skills and contact | Done, waiting for a test message from Dev |
 | 6 | Community and life | Done, event photos and hobbies can follow |
 | 7 | Blog | Done, first post waiting for review |
-| 8 | Small motion touches | Next |
-| 9 | Speed, phones, search and accessibility | To do |
+| 8 | Small motion touches | Done |
+| 9 | Speed, phones, search and accessibility | Next |
 | 10 | Launch | To do |
 
 ## Step 1. Foundation
@@ -84,8 +84,8 @@ Shrink photos and remove location data from them before they go in.
 
 ## Step 8. Small motion touches
 
-- [ ] Fire flicker, chai steam, tail wag
-- [ ] Petting a street dog shows Dev's real photo of one
+- [x] Fire flicker, chai steam, tail wag
+- [x] Petting a street dog shows Dev's real photo of one
 
 **Done when:** nothing moves with reduced motion on.
 
