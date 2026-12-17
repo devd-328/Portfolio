@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const skills = [
     { title: "Frontend", list: "React, Next.js, TypeScript, Tailwind CSS" },
     { title: "Backend", list: "Node.js, Express, Supabase, MySQL, Laravel" },
-    { title: "AI", list: "Gemini and Groq APIs, Python, LangGraph" },
+    { title: "AI", list: "Claude, Gemini and Groq APIs, Python, LangGraph" },
     { title: "Courses", list: "Google Cybersecurity, Google AI Essentials, GirlScript Summer of Code 2024" },
 ];
 
@@ -32,6 +33,9 @@ export default function About({ photoUrl }: { photoUrl?: string }) {
                             </div>
                         ))}
                     </dl>
+                    <Link href="/about" className="pixel-button mt-2 self-start bg-cream">
+                        Read my story
+                    </Link>
                 </div>
             </div>
         </section>

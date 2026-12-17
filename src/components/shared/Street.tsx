@@ -73,7 +73,7 @@ const STOPS: Stop[] = [
     {
         x: 1111,
         name: "The stage",
-        text: "I volunteer at tech events in Karachi: +92 Disrupt, Slush'D Karachi and CONNEX'25.",
+        text: "I help run Google and AWS student groups at SZABIST, and volunteer at tech events like +92 Disrupt and Slush'D Karachi.",
         link: { label: "See my community work", href: "#community" },
     },
     {

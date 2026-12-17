@@ -49,6 +49,12 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-
 - On the home page the header sits on top of the sky and turns cream at night.
 - `npm test` checks the walking logic.
 
+## Contact form
+
+- `Contact.tsx` posts to `/api/contact`, which emails Dev through Gmail.
+- If the email cannot be sent, the visitor is told so and keeps their message. It never claims a message was sent when it was not.
+- The API accepts requests from the site itself, so the form also works on preview links.
+
 ## Environment variable names
 
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GMAIL_USER`, `GMAIL_PASS`. Values live only in `.env.local` and Vercel.

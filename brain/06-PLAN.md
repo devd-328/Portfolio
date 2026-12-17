@@ -9,8 +9,8 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 2 | Walkable street on the home page | Done |
 | 3 | Rest of the home page | Done |
 | 4 | Projects: 20+ entries, list and detail pages | Done, waiting for Dev to run the SQL file |
-| 5 | About, skills and contact | Next |
-| 6 | Community and life | To do |
+| 5 | About, skills and contact | Done, waiting for a test message from Dev |
+| 6 | Community and life | Next |
 | 7 | Blog | To do |
 | 8 | Small motion touches | To do |
 | 9 | Speed, phones, search and accessibility | To do |
@@ -55,11 +55,11 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 ## Step 5. About, skills and contact
 
-- [ ] About: story, courses, achievements, resume button
-- [ ] Skills: grouped lists without percentages [ASSUMED]
-- [ ] Contact: the same form and email sending, with the campfire look
+- [x] About: story, courses, achievements, resume button
+- [x] Skills: grouped lists without percentages [ASSUMED]
+- [x] Contact: the same form with the campfire look, and an honest error when an email fails
 
-**Done when:** a test message arrives in Dev's inbox.
+**Done when:** a test message arrives in Dev's inbox. Still to do by Dev, from the preview.
 
 ## Step 6. Community and life
 
@@ -85,7 +85,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 
 - [ ] Speed test on a phone connection
 - [ ] Phone, tablet and desktop, plus keyboard only
-- [ ] Page titles, descriptions, share image and sitemap. Remove "3+ years" claims
+- [ ] Page titles, descriptions, share image and sitemap.
 - [ ] Delete unused components and leftover debug files, after asking Dev
 
 ## Step 10. Launch

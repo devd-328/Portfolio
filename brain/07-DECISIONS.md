@@ -14,6 +14,8 @@
 | 2026-12-18 | Projects are added with one SQL file | Dev does not want to type them into admin |
 | 2026-12-18 | Community and life content in code, not the database [ASSUMED] | Less to build. Can move later |
 | 2026-12-18 | Skills without percentages [ASSUMED] | Percentages cannot be proven |
+| 2026-12-18 | The AI skills are in code, the other skills in the database | The database had no AI group |
+| 2026-12-18 | The contact form reports failed emails | It used to say "sent" even when the email failed |
 | 2026-12-18 | No dark mode switch on the public site [ASSUMED] | Day and night now belong to the street |
 | 2026-12-18 | The dark mode switch moved to the admin sidebar | It only existed in the public header, so admin would have lost it |
 | 2026-12-18 | Commit and push after every step | Dev asked for it |

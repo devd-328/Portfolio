@@ -47,12 +47,14 @@ Pixelify Sans was tried and dropped: "2025" read as "2029" and "fire" as "Are".
 | `dog-sheet.png` | Guide dog, 3 frames of 102 x 78 |
 | `strays.png` | 5 street dogs, 78 x 72 each. Row 1 is calm, row 2 is happy |
 | `campfire.png` | Night scene for the contact section |
+| `journey.png` | Umerkot to Karachi panorama for the About page |
 
-One art pixel is 3 screen pixels, or 4 in `campfire.png`. To rebuild (needs Python and Pillow):
+One art pixel is 3 screen pixels, or 4 in `campfire.png` and `journey.png`. To rebuild (needs Python and Pillow):
 
 ```
 python brain/design/art/street.py
 python brain/design/art/night.py
+python brain/design/art/journey.py
 ```
 
 ## Motion

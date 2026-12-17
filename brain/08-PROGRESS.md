@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-18: Step 5
+
+- New About, Skills and Contact pages, with facts from Dev's LinkedIn. Student groups added to the community section.
+- Fixed the contact form: it said "sent" even when the email failed. It also no longer writes visitors' messages to the server log, and text in a message can no longer add code to the email.
+- Page descriptions for these three pages no longer claim "3+ years" or a 24-hour reply.
+- Checked: sending and failing with a fake mail server, other sites being blocked, desktop and phone size. No real email was sent.
+
 ### 2026-12-18: Step 4
 
 - New project list with filters, and new project pages.
@@ -43,7 +50,7 @@
 | Issue | Plan |
 |---|---|
 | The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
-| Page descriptions say "3+ years", but site settings say 1 year | Step 9. Ask Dev for the right wording |
+| Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
 | The blog has no published posts | Step 7 |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Debug files are in the repository: `errors.txt`, `.git_*.txt`, `test-supabase*.js` | Step 9, after asking Dev |

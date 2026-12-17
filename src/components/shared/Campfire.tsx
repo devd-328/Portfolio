@@ -37,11 +37,17 @@ export default function Campfire({ email, linkedinUrl, githubUrl }: CampfireProp
                     </div>
                 </div>
             </div>
-            <div
-                role="img"
-                aria-label="Pixel art of Dev drinking tea by a campfire at night while the dog sleeps"
-                className="-mt-5 h-[clamp(280px,26.8vw,600px)] bg-[url(/pixel/campfire.png)] bg-cover bg-bottom [image-rendering:pixelated]"
-            />
+            <CampfireScene />
         </section>
+    );
+}
+
+export function CampfireScene() {
+    return (
+        <div
+            role="img"
+            aria-label="Pixel art of Dev drinking tea by a campfire at night while the dog sleeps"
+            className="-mt-5 h-[clamp(280px,26.8vw,600px)] bg-[url(/pixel/campfire.png)] bg-cover bg-bottom [image-rendering:pixelated]"
+        />
     );
 }

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/shared";
-import PageTransition from "@/components/shared/PageTransition";
 
 export const metadata: Metadata = {
     title: "Contact",
     description:
-        "Get in touch with Dev Das — Full Stack Developer based in Karachi, Pakistan. Available for freelance projects, full-time roles, and collaborations. Response time within 24 hours.",
+        "Get in touch with Dev Das — Full Stack Developer based in Karachi, Pakistan. Available for freelance projects, full-time roles, and collaborations.",
     alternates: {
         canonical: "https://devdas.tech/contact",
     },
@@ -27,17 +26,11 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Contact Dev Das | Full Stack Developer",
         description:
-            "Available for projects and collaborations. Response within 24 hours.",
+            "Available for projects and collaborations.",
         images: ["/og-image.png"],
     },
 };
 
 export default function ContactPage() {
-    return (
-        <PageTransition>
-            <main className="min-h-screen pt-8 pb-16">
-                <Contact />
-            </main>
-        </PageTransition>
-    );
+    return <Contact />;
 }

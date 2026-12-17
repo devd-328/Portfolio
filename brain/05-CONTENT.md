@@ -1,12 +1,15 @@
 # Content
 
-## Facts about Dev [CONFIRMED, from the resume]
+## Facts about Dev [CONFIRMED, from the resume and LinkedIn]
 
 - Computer science student at SZABIST University, Karachi, 2023 to 2027. School in Umerkot until 2023.
 - Looking for a developer job and open to freelance work.
 - Does not have a dog. Meets dogs on the street and has photos.
 - Courses: Google Cybersecurity Professional Certificate, Google AI Essentials, GirlScript Summer of Code 2024 Extended.
-- Experience: Trainee Sales Executive, HumanTek, May to July 2025.
+- Certificates also include Google Prompting Essentials and Postman API Fundamentals Student Expert.
+- Founder of ConnectSquare. Frontend AI engineering intern at FlyRank AI, dates [TBD].
+- Core team at Google Developer Groups on Campus and AWS Student Builder Group, SZABIST, since November 2026. Web developer at TEDxSMIU, May to November 2026.
+- Trainee Sales Executive, HumanTek, May to July 2025.
 - Volunteering: +92 Disrupt 2025, Slush'D Karachi 2025 (Katalyst Labs), CONNEX'25 (PSTD), Imagination Destination (Streams International Academy).
 
 ## Projects
@@ -32,8 +35,8 @@ The dogs section and the park button on the street then appear by themselves.
 | What | Needed for |
 |---|---|
 | OK to show Al Lateef Shinwari, Mamasako and Strydex, and whether any was client work | Before running the projects SQL file |
-| LinkedIn sign-in in the Browser pane, or the profile PDF | Step 5 |
-| Society names, roles and years, and the year of Imagination Destination | Step 6 |
+| Dates of the FlyRank AI internship | Any time |
+| The year of Imagination Destination | Step 6 |
 | Photos of other animals, events and hobbies. Dog photos are done | Step 6 |
 | Which hobbies to show | Step 6 |
 | Blog topics or drafts. There are no published posts yet | Step 7 |
