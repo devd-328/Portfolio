@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Security updates
+
+- Next.js 16.1.6 to 16.5.3, nodemailer 7 to 10, and fixes for the packages they use. Known problems went from 12 (1 critical, 8 high) to 1 low. The live site, on the old versions, has 14.
+- The one left is in Quill, the admin blog editor. Only signed-in admins use it. No fix exists yet.
+- Rechecked: types, tests, build, every page, the Gmail login, sending through a fake mail server, the street with mouse, keyboard and touch-style holding, and admin.
+
 ### 2026-12-18: Step 9
 
 - Public pages load a third less code: 273 KB down to 181 KB. The tab icon went from 103 KB to 8 KB, and the share picture from 503 KB to 16 KB.
@@ -80,5 +86,6 @@
 | Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
 | The blog has no published posts | The first draft is waiting for review |
 | Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
+| Quill, the admin editor, has a low security warning with no fix yet | Check `npm audit` again before launch |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |
 | Some older project texts make claims that are hard to prove, such as "100% Follow-up Capture" in FollowSpace | Dev to reword in admin |

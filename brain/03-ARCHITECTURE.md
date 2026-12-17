@@ -2,7 +2,7 @@
 
 ## Tech [CONFIRMED]
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-motion, next-themes, nodemailer. Hosted on Vercel at devdas.tech.
+Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-motion (admin only), next-themes, nodemailer 10. Hosted on Vercel at devdas.tech.
 
 ## Where things are
 

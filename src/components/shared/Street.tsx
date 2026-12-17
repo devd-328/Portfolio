@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { DOG_PHOTOS } from "@/content/dogs";
 import { FEATURED_PROJECTS } from "@/content/featured-projects";
 import { createWalk, type StreetView } from "@/lib/street-walk";
@@ -148,14 +148,17 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
 
     const arrowWay = (event: KeyboardEvent) => (event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : null);
 
-    const holdToWalk = (way: 1 | -1) => ({
-        onPointerDown: () => walkRef.current?.walk(way),
-        onPointerUp: () => walkRef.current?.halt(),
-        onPointerLeave: () => walkRef.current?.halt(),
-        onPointerCancel: () => walkRef.current?.halt(),
+    // The way each arrow button walks is in its data-way attribute
+    const wayOf = (event: { currentTarget: HTMLElement }) => (event.currentTarget.dataset.way === "-1" ? -1 : 1);
+    const halt = () => walkRef.current?.halt();
+    const holdToWalk = {
+        onPointerDown: (event: PointerEvent<HTMLButtonElement>) => walkRef.current?.walk(wayOf(event)),
+        onPointerUp: halt,
+        onPointerLeave: halt,
+        onPointerCancel: halt,
         // detail is 0 when the click comes from Enter, Space or a screen reader
-        onClick: (event: MouseEvent) => event.detail === 0 && walkRef.current?.step(way),
-    });
+        onClick: (event: MouseEvent<HTMLButtonElement>) => event.detail === 0 && walkRef.current?.step(wayOf(event)),
+    };
 
     return (
         <div
@@ -283,15 +286,16 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                 className="mx-auto flex max-w-[1228px] flex-col gap-6 px-6 pt-6 pb-11 text-cream"
             >
                 <div className="flex flex-wrap items-center gap-4">
-                    <button type="button" aria-label="Walk left" className={cn(buttonClass, "bg-cream")} {...holdToWalk(-1)}>
+                    <button type="button" aria-label="Walk left" data-way="-1" className={cn(buttonClass, "bg-cream")} {...holdToWalk}>
                         <Arrow className="-scale-x-100" />
                     </button>
                     <button
                         ref={rightRef}
                         type="button"
                         aria-label="Walk right"
+                        data-way="1"
                         className={cn(buttonClass, "bg-cream")}
-                        {...holdToWalk(1)}
+                        {...holdToWalk}
                     >
                         <Arrow />
                     </button>
