@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Street weather
+
+- The street shows the visitor's weather: rain, snow, storm, fog or clouds. The location comes from Vercel's IP headers and the weather from Open-Meteo (free, no key). It falls back to Karachi locally.
+- A sign by the controls shows the visitor's date, temperature and city.
+- Checked every weather type by forcing it locally, on desktop and phone sizes, day and night. Lightning and falling drops stop with reduced motion. Not checked on Vercel yet, where the real location is used.
+
 ### 2026-12-18: Live
 
 - Pull request #3 merged. All 21 project pages, the blog and every other page load on devdas.tech.
