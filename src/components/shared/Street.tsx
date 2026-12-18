@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 import { DOG_PHOTOS } from "@/content/dogs";
 import { FEATURED_PROJECTS } from "@/content/featured-projects";
 import { createWalk, type StreetView } from "@/lib/street-walk";
+import type { Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
 
 interface StreetProps {
@@ -112,6 +113,22 @@ const pixelArt = (file: string) => ({ backgroundImage: `url(/pixel/${file}.png)`
 const fireClass =
     "absolute top-[372px] left-[4182px] size-[96px] motion-safe:animate-[flame_0.6s_step-end_infinite]";
 
+const WEATHER_WORDS: Record<Weather["kind"], string> = {
+    clear: "clear sky",
+    cloudy: "cloudy",
+    fog: "foggy",
+    rain: "rain",
+    snow: "snow",
+    storm: "storm",
+};
+
+const GLOOM: Partial<Record<Weather["kind"], string>> = {
+    cloudy: "bg-plum opacity-20",
+    rain: "bg-plum opacity-30",
+    storm: "bg-plum opacity-40",
+    fog: "bg-cream opacity-45",
+};
+
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
 
@@ -122,11 +139,23 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true });
     const [petted, setPetted] = useState<number[]>([]); // Dog indexes
     const [shownDog, setShownDog] = useState<number | null>(null);
+    const [weather, setWeather] = useState<Weather | null>(null);
+    const [today, setToday] = useState("");
 
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
         walkRef.current = walk;
         return walk.destroy;
+    }, []);
+
+    // Set after loading, so the date is the visitor's own and not the server's
+    useEffect(() => {
+        const day = new Date().toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+        fetch("/api/weather")
+            .then((response) => response.json())
+            .then(setWeather)
+            .catch(() => {}) // No weather, a clear street
+            .finally(() => setToday(day));
     }, []);
 
     const stop = STOPS[view.stop];
@@ -266,6 +295,22 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                     />
                 </div>
 
+                {weather && (
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 [image-rendering:pixelated]">
+                        {GLOOM[weather.kind] && <div className={cn("absolute inset-0", GLOOM[weather.kind])} />}
+                        {(weather.kind === "rain" || weather.kind === "storm") && (
+                            <div className="weather-rain absolute inset-0 motion-safe:animate-[rain_0.4s_steps(8)_infinite]" />
+                        )}
+                        {weather.kind === "snow" && (
+                            <div className="weather-snow absolute inset-0 motion-safe:animate-[snow_6s_steps(60)_infinite]" />
+                        )}
+                        {/* Stays dark with reduced motion, so nothing flashes */}
+                        {weather.kind === "storm" && (
+                            <div className="absolute inset-0 bg-cream opacity-0 motion-safe:animate-[lightning_9s_step-end_infinite]" />
+                        )}
+                    </div>
+                )}
+
                 <div
                     className={cn(
                         "pointer-events-none relative mx-auto max-w-[1228px] px-6 pt-24 transition-opacity duration-400 md:pt-20",
@@ -318,6 +363,13 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                     <p role="status">
                         Dogs petted: {petted.length} of {DOGS.length}
                     </p>
+                    {today && (
+                        <p className="pixel-border bg-cream px-3 py-1.5 text-plum md:ml-auto">
+                            {today}
+                            {weather &&
+                                ` · ${weather.temp}°C, ${WEATHER_WORDS[weather.kind]}${weather.city ? ` in ${weather.city}` : ""}`}
+                        </p>
+                    )}
                 </div>
 
                 <div
