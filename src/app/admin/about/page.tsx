@@ -97,7 +97,7 @@ export default function AboutPage() {
         <div className="space-y-8 max-w-5xl">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold">Content Management</h1>
+                    <h1 className="text-5xl leading-none">Content Management</h1>
                     <p className="text-muted-foreground">
                         Customize your portfolio's hero, about, and global details
                     </p>

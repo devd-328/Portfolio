@@ -128,7 +128,7 @@ export default function ResumeUpload({
                             size="sm"
                             variant="ghost"
                             onClick={removeFile}
-                            className="text-xs text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                            className="text-xs text-truck hover:text-truck hover:bg-truck/10"
                         >
                             Remove
                         </Button>

@@ -118,13 +118,13 @@ export default function ProjectForm({ initialData }: ProjectFormProps) {
     return (
         <form onSubmit={handleSave} className="space-y-8 pb-20">
             <div className="flex items-center justify-between">
-                <h1 className="text-3xl font-bold">{initialData ? "Edit Project" : "New Project"}</h1>
+                <h1 className="text-5xl leading-none">{initialData ? "Edit Project" : "New Project"}</h1>
                 <div className="flex gap-3">
                     <Button variant="outline" type="button" onClick={() => router.back()}>
                         <X className="w-4 h-4 mr-2" /> Cancel
                     </Button>
                     <Button
-                        className="bg-linear-to-r from-brand-start to-brand-middle hover:from-brand-start/90 hover:to-brand-middle/90 text-white border-0 shadow-lg shadow-brand-start/20"
+                        className=""
                         disabled={loading}
                         type="submit"
                     >

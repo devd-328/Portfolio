@@ -110,13 +110,13 @@ export default function BlogForm({ initialData }: BlogFormProps) {
     return (
         <form onSubmit={handleSave} className="space-y-8 pb-20">
             <div className="flex items-center justify-between">
-                <h1 className="text-3xl font-bold">{initialData ? "Edit Article" : "New Article"}</h1>
+                <h1 className="text-5xl leading-none">{initialData ? "Edit Article" : "New Article"}</h1>
                 <div className="flex gap-3">
                     <Button variant="outline" type="button" onClick={() => router.back()}>
                         <X className="w-4 h-4 mr-2" /> Cancel
                     </Button>
                     <Button
-                        className="bg-linear-to-r from-brand-start to-brand-middle hover:from-brand-start/90 hover:to-brand-middle/90 text-white border-0 shadow-lg shadow-brand-start/20"
+                        className=""
                         disabled={loading}
                         type="submit"
                     >
@@ -189,7 +189,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="prose prose-invert prose-indigo max-w-none min-h-[500px] border border-border/50 p-6 rounded-lg bg-muted/20 overflow-auto">
+                                <div className="prose max-w-none min-h-[500px] border border-border/50 p-6 rounded-lg bg-muted/20 overflow-auto">
                                     <h1>{formData.title || "Untitled Article"}</h1>
                                     <p className="lead italic text-muted-foreground">{formData.excerpt}</p>
                                     <div className="whitespace-pre-wrap">{formData.content || "No content yet."}</div>
@@ -264,7 +264,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                                         <button
                                             type="button"
                                             onClick={() => removeTag(tag)}
-                                            className="ml-2 hover:text-red-500 rounded-full p-0.5"
+                                            className="ml-2 hover:text-truck rounded-full p-0.5"
                                         >
                                             <X className="w-3 h-3" />
                                         </button>

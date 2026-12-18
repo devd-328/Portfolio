@@ -76,7 +76,7 @@ export default async function AdminDashboardPage() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold">Dashboard</h1>
+                <h1 className="text-5xl leading-none">Dashboard</h1>
                 <p className="text-muted-foreground">Welcome back to your portfolio management center.</p>
             </div>
 

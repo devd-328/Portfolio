@@ -130,7 +130,7 @@ export function EnrollMFA({ onEnrolled, onCancelled }: EnrollMFAProps) {
     if (loading) {
         return (
             <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-scarf" />
             </div>
         );
     }
@@ -141,10 +141,10 @@ export function EnrollMFA({ onEnrolled, onCancelled }: EnrollMFAProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
         >
-            <Card className="border-border/50 bg-background/50 backdrop-blur-xl">
+            <Card className="border-border/50 bg-background/50">
                 <CardHeader className="text-center">
-                    <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center">
-                        <Shield className="w-6 h-6 text-purple-500" />
+                    <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-sand flex items-center justify-center">
+                        <Shield className="w-6 h-6 text-scarf" />
                     </div>
                     <CardTitle>Setup Two-Factor Authentication</CardTitle>
                     <CardDescription>
@@ -154,7 +154,7 @@ export function EnrollMFA({ onEnrolled, onCancelled }: EnrollMFAProps) {
 
                 <CardContent className="space-y-6">
                     {error && (
-                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-500 text-sm">
+                        <div className="p-3 rounded-lg bg-truck/10 border border-plum flex items-center gap-3 text-truck text-sm">
                             <AlertCircle className="w-4 h-4 shrink-0" />
                             {error}
                         </div>
@@ -227,7 +227,7 @@ export function EnrollMFA({ onEnrolled, onCancelled }: EnrollMFAProps) {
                         Cancel
                     </Button>
                     <Button
-                        className="flex-1 bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                        className="flex-1"
                         onClick={handleVerify}
                         disabled={verifying || verifyCode.length !== 6}
                     >
