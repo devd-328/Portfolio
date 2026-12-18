@@ -322,6 +322,18 @@ body:has(.admin) h3 {
   to { background-position: 240px -210px; }
 }
 
+/* Hidden secrets on the street */
+.street-cat {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='33' shape-rendering='crispEdges'%3E%3Cg fill='%232A1A28'%3E%3Crect x='9' y='12' width='30' height='12'/%3E%3Crect x='33' y='6' width='12' height='12'/%3E%3Crect x='33' y='3' width='3' height='3'/%3E%3Crect x='42' y='3' width='3' height='3'/%3E%3Crect x='3' y='3' width='3' height='12'/%3E%3Crect x='6' y='12' width='3' height='3'/%3E%3Crect x='12' y='24' width='3' height='6'/%3E%3Crect x='21' y='24' width='3' height='6'/%3E%3Crect x='30' y='24' width='3' height='6'/%3E%3Crect x='36' y='24' width='3' height='6'/%3E%3C/g%3E%3Crect x='39' y='9' width='3' height='3' fill='%23F9CF6B'/%3E%3C/svg%3E");
+}
+.party-hat {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' shape-rendering='crispEdges'%3E%3Crect x='9' width='6' height='3' fill='%23FFF3D6'/%3E%3Crect x='9' y='3' width='6' height='6' fill='%23E8705A'/%3E%3Crect x='6' y='9' width='12' height='6' fill='%23E8705A'/%3E%3Crect x='3' y='15' width='18' height='6' fill='%23F9CF6B'/%3E%3Crect y='21' width='24' height='6' fill='%23E8705A'/%3E%3Crect y='27' width='24' height='3' fill='%233B2036'/%3E%3C/svg%3E");
+}
+@keyframes cat-run {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(calc(100vw + 60px)); }
+}
+
 @keyframes rain {
   to { background-position: -24px 96px; }
 }

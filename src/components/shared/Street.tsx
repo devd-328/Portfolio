@@ -136,6 +136,8 @@ const SEASON_SKY: Partial<Record<Season, string>> = {
     autumn: "season-leaves motion-safe:animate-[leaves_8s_steps(80)_infinite]",
 };
 
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
 
@@ -148,11 +150,27 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const [shownDog, setShownDog] = useState<number | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
     const [today, setToday] = useState<Date | null>(null);
+    const [cat, setCat] = useState(false); // Secret: the Konami code sends a cat across
+    const [devSays, setDevSays] = useState<number | null>(null); // Secret: poke Dev five times. Where he stood.
+    const pokes = useRef(0);
 
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
         walkRef.current = walk;
         return walk.destroy;
+    }, []);
+
+    useEffect(() => {
+        let typed: string[] = [];
+        const listen = (event: globalThis.KeyboardEvent) => {
+            typed = [...typed, event.key.length === 1 ? event.key.toLowerCase() : event.key].slice(-KONAMI.length);
+            if (typed.join() !== KONAMI.join()) return;
+            typed = [];
+            setCat(true);
+            setTimeout(() => setCat(false), 4000);
+        };
+        window.addEventListener("keydown", listen);
+        return () => window.removeEventListener("keydown", listen);
     }, []);
 
     // Set after loading, so the date is the visitor's own and not the server's
@@ -179,6 +197,13 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
 
     const walkToClick = (event: MouseEvent<HTMLElement>) => {
         if ((event.target as Element).closest("a, button")) return;
+        const dev = (event.target as Element).closest<HTMLElement>('[data-part="dev"]');
+        if (dev && ++pokes.current === 5) {
+            pokes.current = 0;
+            setDevSays(new DOMMatrix(getComputedStyle(dev).transform).m41 + 36);
+            setTimeout(() => setDevSays(null), 3500);
+            return;
+        }
         walkRef.current?.goToScreen(event.clientX - event.currentTarget.getBoundingClientRect().left);
         rightRef.current?.focus({ preventScroll: true }); // So the arrow keys work next
     };
@@ -296,6 +321,24 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             {petted.length === DOGS.length ? "You met everyone!" : "Woof!"}
                         </div>
                     )}
+                    {petted.length === DOGS.length &&
+                        DOGS.map((dog, i) => (
+                            <div
+                                key={dog.coat}
+                                aria-hidden="true"
+                                className="party-hat absolute top-[372px] h-[30px] w-[24px]"
+                                style={{ left: dog.x * 3 + 3, filter: `hue-rotate(${i * 70}deg)` }}
+                            />
+                        ))}
+                    {devSays !== null && (
+                        <div
+                            role="status"
+                            className="pixel-border absolute bottom-[150px] z-10 w-[200px] -translate-x-1/2 bg-cream p-2 text-center font-pixel text-[26px] leading-[28px] text-plum"
+                            style={{ left: devSays }}
+                        >
+                            Ouch! Hire me instead of poking me.
+                        </div>
+                    )}
                     <div
                         data-part="dog"
                         data-idle=""
@@ -327,6 +370,14 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             <div className="absolute inset-0 bg-cream opacity-0 motion-safe:animate-[lightning_9s_step-end_infinite]" />
                         )}
                     </div>
+                )}
+
+                {cat && (
+                    <div
+                        role="img"
+                        aria-label="A black cat runs across the street"
+                        className="street-cat pointer-events-none absolute bottom-[30px] left-1/2 h-[33px] w-[48px] motion-safe:left-0 motion-safe:animate-[cat-run_3s_steps(45)_forwards]"
+                    />
                 )}
 
                 <div
