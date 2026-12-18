@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { DOG_PHOTOS } from "@/content/dogs";
 import { FEATURED_PROJECTS } from "@/content/featured-projects";
+import type { Repo } from "@/lib/github";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 interface StreetProps {
     photoUrl: string;
     resumeUrl: string;
+    building: Repo | null;
 }
 
 interface Stop {
@@ -141,7 +143,7 @@ const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "Ar
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
 
-export default function Street({ photoUrl, resumeUrl }: StreetProps) {
+export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const sceneRef = useRef<HTMLElement>(null);
     const rightRef = useRef<HTMLButtonElement>(null);
     const walkRef = useRef<ReturnType<typeof createWalk>>(null);
@@ -275,6 +277,18 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             <div className="season-lights absolute inset-0" />
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
+                    )}
+                    {building && (
+                        <a
+                            href={building.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pixel-border absolute top-[230px] left-[2955px] -translate-x-1/2 bg-plum px-3 py-1.5 text-center font-pixel text-[24px] leading-[26px] text-cream focus-visible:outline-cream"
+                            onFocus={() => walkRef.current?.reveal(985)}
+                        >
+                            <span className="block text-marigold">Now building</span>
+                            {building.name}
+                        </a>
                     )}
                     {SIGNS.map((sign) => (
                         <span

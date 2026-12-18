@@ -1,4 +1,5 @@
 import { Street, Projects, About, Community, Dogs, Campfire } from "@/components/shared";
+import { latestRepo } from "@/lib/github";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
 
@@ -10,12 +11,14 @@ export default async function Home() {
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("*").single();
   const settings = data as SiteSettings | null;
+  const building = await latestRepo();
 
   return (
     <>
       <Street
         photoUrl={settings?.hero_image_url || "/dev-das.jpeg"}
         resumeUrl={settings?.resume_url || "/Dev_Das_Resume.pdf"}
+        building={building}
       />
       <Projects />
       <About photoUrl={settings?.about_image_url} />
