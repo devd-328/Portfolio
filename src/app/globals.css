@@ -347,6 +347,10 @@ body:has(.admin) h3 {
   100% { opacity: 0; transform: translate(0, 6px); }
 }
 
+@keyframes unroll {
+  from { transform: scaleY(0); }
+}
+
 @keyframes rain {
   to { background-position: -24px 96px; }
 }

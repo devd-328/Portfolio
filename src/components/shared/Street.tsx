@@ -9,6 +9,7 @@ import type { Repo } from "@/lib/github";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
+import { ResumeScroll } from "./ResumeScroll";
 
 interface StreetProps {
     photoUrl: string;
@@ -279,6 +280,15 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
                     )}
+                    <ResumeScroll resumeUrl={resumeUrl}>
+                        <button
+                            type="button"
+                            className="pixel-border absolute top-[200px] left-[723px] -translate-x-1/2 cursor-pointer bg-cream px-3 py-1.5 font-pixel text-[26px] leading-[28px] text-plum focus-visible:outline-cream"
+                            onFocus={() => walkRef.current?.reveal(241)}
+                        >
+                            My resume
+                        </button>
+                    </ResumeScroll>
                     {building && (
                         <a
                             href={building.url}
