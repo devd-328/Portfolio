@@ -161,6 +161,8 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
         walkRef.current = walk;
+        const hour = new Date().getHours(); // The visitor's own clock
+        if (hour >= 19 || hour < 6) walk.toggleNight();
         return walk.destroy;
     }, []);
 
