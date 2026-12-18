@@ -14,7 +14,7 @@ One step at a time. Each step ends with the checks in rule 11, a look by Dev, an
 | 7 | Blog | Done, first post waiting for review |
 | 8 | Small motion touches | Done |
 | 9 | Speed, phones, search and accessibility | Done |
-| 10 | Launch | Next |
+| 10 | Launch | Live, a few items left |
 
 ## Step 1. Foundation
 
@@ -100,10 +100,11 @@ Shrink photos and remove location data from them before they go in.
 
 ## Step 10. Launch
 
+- [x] Dev merged the redesign (pull request #2). devdas.tech runs it
+- [x] Fixed project pages failing on Vercel (pull request #3), checked live: all 21 load
+- [x] Dev turned off public sign-ups in Supabase
 - [ ] Update `README.md`, which still describes the old design
-- [ ] Dev has answered the open questions in `05-CONTENT.md`
+- [ ] Dev sends a test message from the live Contact page
 - [ ] The first post is published, or Blog is hidden from the menu
-- [ ] Push the branch and open a pull request
-- [ ] Dev checks the Vercel preview
-- [ ] Merge only when Dev says yes
-- [ ] Check devdas.tech, and the old links, after it goes live
+- [ ] Dev answers the open questions in `05-CONTENT.md`
+- [ ] Limit database writes to the admin account, not any signed-in user
