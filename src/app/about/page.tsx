@@ -52,8 +52,31 @@ const learning = [
     },
     { name: "The Scholar Public Higher Secondary School, Umerkot", role: "Pre-engineering", when: "2021 to 2023" },
     { name: "GirlScript Summer of Code 2024 Extended", role: "Open source contributor" },
-    { name: "Google", role: "Cybersecurity Professional Certificate, AI Essentials and Prompting Essentials" },
-    { name: "Postman", role: "API Fundamentals Student Expert" },
+    { name: "Google Cybersecurity Professional Certificate", role: "Google" },
+    {
+        name: "Google AI Essentials",
+        role: "Google, on Coursera",
+        when: "September 2025",
+        href: "https://www.coursera.org/account/accomplishments/specialization/9T4Q1DMTZXNQ",
+    },
+    {
+        name: "Google Prompting Essentials",
+        role: "Google, on Coursera",
+        when: "October 2025",
+        href: "https://www.coursera.org/account/accomplishments/specialization/ZEJ2IEOY93H7",
+    },
+    {
+        name: "Use AI as a Creative or Expert Partner",
+        role: "Google, on Coursera",
+        when: "October 2025",
+        href: "https://www.coursera.org/account/accomplishments/verify/7V92L1FES5O8",
+    },
+    {
+        name: "Postman API Fundamentals Student Expert",
+        role: "Postman",
+        when: "October 2024",
+        href: "https://api.badgr.io/public/assertions/PhWsTmEnSFOiPl2Llv1Ghg",
+    },
 ];
 
 export default async function AboutPage() {
@@ -130,14 +153,22 @@ export default async function AboutPage() {
     );
 }
 
-function Timeline({ title, items }: { title: string; items: { name: string; role: string; when?: string }[] }) {
+function Timeline({ title, items }: { title: string; items: { name: string; role: string; when?: string; href?: string }[] }) {
     return (
         <section>
             <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">{title}</h2>
             <ul className="mt-7 border-b-4 border-plum">
                 {items.map((item) => (
                     <li key={item.name} className="border-t-4 border-plum py-4">
-                        <p className="text-xl font-medium">{item.name}</p>
+                        <p className="text-xl font-medium">
+                            {item.href ? (
+                                <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline">
+                                    {item.name}
+                                </a>
+                            ) : (
+                                item.name
+                            )}
+                        </p>
                         <p>{item.role}</p>
                         {item.when && <p className="text-muted-foreground">{item.when}</p>}
                     </li>
