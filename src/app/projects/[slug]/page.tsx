@@ -52,7 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             title: project.title,
             description: project.short_description,
             type: "article",
-            images: [project.image_url || PROJECT_IMAGES[params.slug] || "/og-image.png"],
+            images: [project.image_url || PROJECT_IMAGES[params.slug] || "/og-street.png"],
         },
     };
 }

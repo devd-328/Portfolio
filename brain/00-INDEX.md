@@ -48,7 +48,7 @@ The finished images live in [public/pixel/](../public/pixel/).
 | About, skills, contact | `src/app/about/`, `skills/`, `contact/`, `Contact.tsx`, `src/app/api/contact/route.ts`, `src/lib/security/cors.ts` | 5 |
 | Community and life | `src/app/community/`, `src/app/life/`, `StreetScene.tsx` (all new) | 6 |
 | Blog | `src/app/blog/**`, `src/lib/rich-text.ts` | 7 |
-| Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-image.png`, `src/app/icon.jpg`, `src/app/not-found.tsx` | 9 |
+| Search and sharing | `src/app/sitemap.ts`, page `metadata`, `public/og-street.png`, `src/app/icon.jpg`, `src/app/not-found.tsx` | 9 |
 
 Not touched: `src/app/admin/**` (except the theme switch, moved into its sidebar in Step 1), `src/components/admin/**`, `src/components/ui/**`, and sign-in.
 

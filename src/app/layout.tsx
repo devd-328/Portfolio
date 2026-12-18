@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     siteName: "Dev Das Portfolio",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-street.png",
         width: 1200,
         height: 630,
         alt: "Dev Das, full-stack developer. Pixel art of Dev and a dog walking down a street of shops",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: "Dev Das | Full Stack Developer",
     description:
       "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
-    images: ["/og-image.png"],
+    images: ["/og-street.png"],
     creator: "@devdas_tech",
   },
   robots: {

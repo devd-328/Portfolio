@@ -19,13 +19,13 @@ export const metadata: Metadata = {
         title: "About Dev Das | Full Stack Developer",
         description,
         url: "https://devdas.tech/about",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
+        images: [{ url: "/og-street.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "About Dev Das | Full Stack Developer",
         description,
-        images: ["/og-image.png"],
+        images: ["/og-street.png"],
     },
 };
 
@@ -89,7 +89,7 @@ export default async function AboutPage() {
         <div className="bg-marigold">
             <div className="mx-auto flex max-w-[1228px] flex-wrap items-start gap-x-16 gap-y-12 px-6 pt-16">
                 <Image
-                    src={settings?.about_image_url || "/My-Professional-Pic.jpeg"}
+                    src={settings?.about_image_url || "/dev-das.jpeg"}
                     alt="Dev Das"
                     width={300}
                     height={375}

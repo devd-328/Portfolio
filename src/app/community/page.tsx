@@ -17,13 +17,13 @@ export const metadata: Metadata = {
         title: "Community | Dev Das",
         description,
         url: "https://devdas.tech/community",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
+        images: [{ url: "/og-street.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Community | Dev Das",
         description,
-        images: ["/og-image.png"],
+        images: ["/og-street.png"],
     },
 };
 

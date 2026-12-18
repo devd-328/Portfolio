@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         title: "Blog | Dev Das",
         description,
         url: "https://devdas.tech/blog",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
+        images: [{ url: "/og-street.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
 };
 
