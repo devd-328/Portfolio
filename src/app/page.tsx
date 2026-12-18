@@ -1,4 +1,5 @@
-import { Street, Projects, About, Community, Dogs, Campfire } from "@/components/shared";
+import { Street, Projects, About, Community, Dogs, Guestbook, Campfire } from "@/components/shared";
+import { approvedNotes } from "@/lib/guestbook";
 import { latestRepo } from "@/lib/github";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
@@ -11,7 +12,7 @@ export default async function Home() {
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("*").single();
   const settings = data as SiteSettings | null;
-  const building = await latestRepo();
+  const [building, notes] = await Promise.all([latestRepo(), approvedNotes()]);
 
   return (
     <>
@@ -24,6 +25,7 @@ export default async function Home() {
       <About photoUrl={settings?.about_image_url} />
       <Community />
       <Dogs />
+      <Guestbook notes={notes} />
       <Campfire email={settings?.email} linkedinUrl={settings?.linkedin_url} githubUrl={settings?.github_url} />
     </>
   );

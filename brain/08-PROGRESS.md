@@ -2,6 +2,17 @@
 
 ## Change log
 
+### 2026-12-18: Street extras
+
+- Hidden secrets: the Konami code sends a cat across the street, poking Dev five times makes him talk, and petting all five dogs gives them party hats.
+- A "Now building" sign above the truck shows the public GitHub repo pushed most recently. Hide a repo by adding it to `SKIP` in `src/lib/github.ts`.
+- Each project shop has a "How I built it" button to its page on this site.
+- The contact form has a red post box. A letter flies into it when a message is sent.
+- A "My resume" sign above the tea stall opens the resume as an unrolling scroll, with a download button.
+- Each street dog has a job title in its bubble.
+- A guestbook wall on the home page. Notes stay hidden until approved in admin, under Guestbook. The SQL is in `supabase/migrations/20261218_add_guestbook.sql`.
+- Checked each one locally at desktop and phone sizes. Not checked: a real guestbook note end to end, so as not to leave a test note in the live queue.
+
 ### 2026-12-18: Street seasons
 
 - The street decorates itself for the visitor's season: winter lights strung across the street, spring petals, summer butterflies, autumn leaves. The seasons flip for visitors in the southern hemisphere.

@@ -6,6 +6,7 @@ export { default as Projects } from "./Projects";
 export { default as Community } from "./Community";
 export { default as Dogs } from "./Dogs";
 export { default as Campfire } from "./Campfire";
+export { default as Guestbook } from "./Guestbook";
 export { default as Contact } from "./Contact";
 export { ThemeProvider } from "./ThemeProvider";
 export { PageViewTracker } from "./PageViewTracker";
