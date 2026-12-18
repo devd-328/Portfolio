@@ -5,6 +5,10 @@ import { Check, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+    AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+    AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { createClient } from "@/lib/supabase/client";
 import type { GuestNote } from "@/lib/guestbook";
 
@@ -85,14 +89,26 @@ export default function GuestbookPage() {
                                         Approve
                                     </Button>
                                 )}
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => confirm("Delete this note for good?") && change(note, { method: "DELETE" }, "Deleted")}
-                                >
-                                    <Trash2 className="mr-2 h-4 w-4" />
-                                    Delete
-                                </Button>
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button size="sm" variant="outline">
+                                            <Trash2 className="mr-2 h-4 w-4" />
+                                            Delete
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Delete this note?</AlertDialogTitle>
+                                            <AlertDialogDescription>It will be gone for good.</AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel>Keep it</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => change(note, { method: "DELETE" }, "Deleted")}>
+                                                Delete
+                                            </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
                             </div>
                         </CardContent>
                     </Card>
