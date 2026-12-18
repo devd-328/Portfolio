@@ -244,6 +244,15 @@
   67% { opacity: 0; }
 }
 
+/* Menu planks swing down from the post and wobble to rest */
+@keyframes plank-swing {
+  0% { transform: rotate(-75deg); opacity: 0; }
+  20% { opacity: 1; }
+  55% { transform: rotate(10deg); }
+  80% { transform: rotate(-4deg); }
+  100% { transform: rotate(0); }
+}
+
 @keyframes campfire-3 {
   0% { opacity: 0; }
   67% { opacity: 1; }
