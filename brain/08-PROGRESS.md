@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-18: Launch, and a fix
+
+- Dev merged the redesign into `main` (pull request #2), together with Vercel's analytics pull request (#1). devdas.tech now runs the redesign.
+- On Vercel, every project page and blog post showed an error 500. Other pages were fine. Vercel's logs were not available, but only the pages that load `isomorphic-dompurify` failed, even for a post that does not exist.
+- Replaced it with `sanitize-html`, which does not need jsdom. Added 3 tests. In a Vercel-style build, all 21 project pages and the blog load.
+
 ### 2026-12-18: Security updates
 
 - Next.js 16.1.6 to 16.5.3, nodemailer 7 to 10, and fixes for the packages they use. Known problems went from 12 (1 critical, 8 high) to 1 low. The live site, on the old versions, has 14.
