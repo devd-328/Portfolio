@@ -292,6 +292,36 @@ body:has(.admin) h3 {
 .weather-snow {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges' fill='%23FFF3D6'%3E%3Crect x='12' y='9' width='6' height='6'/%3E%3Crect x='66' y='33' width='6' height='6'/%3E%3Crect x='99' y='81' width='6' height='6'/%3E%3Crect x='36' y='66' width='3' height='3'/%3E%3Crect x='87' y='6' width='3' height='3'/%3E%3Crect x='15' y='102' width='3' height='3'/%3E%3C/svg%3E");
 }
+/* Seasons, from the visitor's date. Winter lights hang in the street; the rest drift across the sky. */
+.season-lights {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='30' shape-rendering='crispEdges'%3E%3Cg fill='%233B2036'%3E%3Crect y='3' width='15' height='3'/%3E%3Crect x='15' y='6' width='15' height='3'/%3E%3Crect x='30' y='9' width='36' height='3'/%3E%3Crect x='66' y='6' width='15' height='3'/%3E%3Crect x='81' y='3' width='15' height='3'/%3E%3C/g%3E%3Crect x='9' y='6' width='6' height='9' fill='%23F9CF6B'/%3E%3Crect x='45' y='12' width='6' height='9' fill='%23E8705A'/%3E%3Crect x='78' y='9' width='6' height='9' fill='%23FFF3D6'/%3E%3C/svg%3E");
+}
+.season-lights-blink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='30' shape-rendering='crispEdges'%3E%3Crect x='9' y='6' width='6' height='9' fill='%23E8705A'/%3E%3Crect x='45' y='12' width='6' height='9' fill='%23FFF3D6'/%3E%3Crect x='78' y='9' width='6' height='9' fill='%23F9CF6B'/%3E%3C/svg%3E");
+}
+.season-petals {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' shape-rendering='crispEdges'%3E%3Cg fill='%23F2A7B8'%3E%3Crect x='15' y='12' width='6' height='3'/%3E%3Crect x='96' y='54' width='6' height='3'/%3E%3Crect x='48' y='111' width='6' height='3'/%3E%3C/g%3E%3Cg fill='%23FBD3DC'%3E%3Crect x='72' y='24' width='3' height='3'/%3E%3Crect x='126' y='99' width='3' height='3'/%3E%3Crect x='24' y='72' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.season-leaves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' shape-rendering='crispEdges'%3E%3Cg fill='%23C8642E'%3E%3Crect x='18' y='15' width='6' height='6'/%3E%3Crect x='24' y='21' width='3' height='3'/%3E%3Crect x='123' y='114' width='6' height='6'/%3E%3Crect x='129' y='120' width='3' height='3'/%3E%3C/g%3E%3Cg fill='%23E09A3E'%3E%3Crect x='99' y='42' width='6' height='3'/%3E%3Crect x='102' y='45' width='3' height='3'/%3E%3Crect x='42' y='132' width='6' height='3'/%3E%3C/g%3E%3Crect x='156' y='78' width='6' height='6' fill='%239A5B2E'/%3E%3C/svg%3E");
+}
+.season-butterflies {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='210' shape-rendering='crispEdges'%3E%3Cg transform='translate(30 36)'%3E%3Crect width='9' height='9' fill='%23E8705A'/%3E%3Crect x='12' width='9' height='9' fill='%23E8705A'/%3E%3Crect x='3' y='9' width='6' height='6' fill='%233B2036'/%3E%3Crect x='12' y='9' width='6' height='6' fill='%233B2036'/%3E%3Crect x='9' width='3' height='15' fill='%233B2036'/%3E%3C/g%3E%3Cg transform='translate(165 129)'%3E%3Crect width='9' height='9' fill='%233B2036'/%3E%3Crect x='12' width='9' height='9' fill='%233B2036'/%3E%3Crect x='3' y='9' width='6' height='6' fill='%23E8705A'/%3E%3Crect x='12' y='9' width='6' height='6' fill='%23E8705A'/%3E%3Crect x='9' width='3' height='15' fill='%233B2036'/%3E%3C/g%3E%3Cg transform='translate(96 168)'%3E%3Crect width='9' height='9' fill='%23FFF3D6'/%3E%3Crect x='12' width='9' height='9' fill='%23FFF3D6'/%3E%3Crect x='3' y='9' width='6' height='6' fill='%23E8705A'/%3E%3Crect x='12' y='9' width='6' height='6' fill='%23E8705A'/%3E%3Crect x='9' width='3' height='15' fill='%233B2036'/%3E%3C/g%3E%3C/svg%3E");
+}
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes petals {
+  to { background-position: 60px 150px; }
+}
+@keyframes leaves {
+  to { background-position: -45px 180px; }
+}
+@keyframes butterflies {
+  to { background-position: 240px -210px; }
+}
+
 @keyframes rain {
   to { background-position: -24px 96px; }
 }
