@@ -105,11 +105,11 @@ const SIGNS = [
 
 // Petting one shows a real dog Dev has met, in a similar colour
 const DOGS = [
-    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg" },
-    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg" },
-    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg" },
-    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg" },
-    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg" },
+    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg", job: "Head of Security" },
+    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg", job: "Night Shift Lead" },
+    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg", job: "Chief Nap Officer" },
+    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg", job: "Belly Rub Tester" },
+    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg", job: "Head of Vibes" },
 ];
 
 const pixelArt = (file: string) => ({ backgroundImage: `url(/pixel/${file}.png)`, imageRendering: "pixelated" as const });
@@ -343,7 +343,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                                     className="mb-1 h-[118px] w-[136px] object-cover object-[50%_25%] md:h-[150px] [image-rendering:auto]"
                                 />
                             )}
-                            {petted.length === DOGS.length ? "You met everyone!" : "Woof!"}
+                            {petted.length === DOGS.length ? "You met everyone!" : bubbleDog.job}
                         </div>
                     )}
                     {petted.length === DOGS.length &&
