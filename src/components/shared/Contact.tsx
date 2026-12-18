@@ -104,13 +104,22 @@ export default function Contact() {
                             className={`${fieldClass} h-auto min-h-40`}
                         />
                     </Field>
-                    <button
-                        type="submit"
-                        disabled={status === "sending"}
-                        className="pixel-button cursor-pointer bg-truck text-white disabled:cursor-wait"
-                    >
-                        {status === "sending" ? "Sending your message" : "Send message"}
-                    </button>
+                    <div className="flex w-full items-end justify-between gap-4">
+                        <button
+                            type="submit"
+                            disabled={status === "sending"}
+                            className="pixel-button cursor-pointer bg-truck text-white disabled:cursor-wait"
+                        >
+                            {status === "sending" ? "Sending your message" : "Send message"}
+                        </button>
+                        {/* A red post box. A letter flies into it once the message is sent. */}
+                        <div aria-hidden="true" className="relative h-[66px] w-[48px] shrink-0">
+                            <div className="post-box absolute inset-0" />
+                            {status === "sent" && (
+                                <div className="post-letter absolute top-[15px] left-[12px] h-[15px] w-[24px] opacity-0 motion-safe:animate-[letter-fly_1.2s_steps(12)]" />
+                            )}
+                        </div>
+                    </div>
                     <div role="status" className="font-medium">
                         {status === "sent" && "Your message is on its way to my inbox. Thank you."}
                         {status === "failed" && <p className="text-[#8A2F22]">{errorMessage}</p>}
