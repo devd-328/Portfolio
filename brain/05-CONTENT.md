@@ -4,7 +4,7 @@
 
 - Computer science student at SZABIST University, Karachi, 2023 to 2027. School in Umerkot until 2023.
 - Looking for a developer job and open to freelance work.
-- Does not have a dog. Meets dogs on the street and has photos.
+- Does not have a dog. Meets dogs on the street and has photos. Loves KFC ("an emotion"). Hobbies: photography, cooking, music.
 - Courses: Google Cybersecurity Professional Certificate, Google AI Essentials, GirlScript Summer of Code 2024 Extended.
 - Certificates also include Google Prompting Essentials and Postman API Fundamentals Student Expert.
 - Founder of ConnectSquare. Frontend AI engineering intern at FlyRank AI, dates [TBD].
@@ -36,6 +36,5 @@ The dogs section and the park button on the street then appear by themselves.
 |---|---|
 | Whether Al Lateef Shinwari, Mamasako or Strydex was client work. Dev ran the projects file, which shows all three | Before launch |
 | Dates of the FlyRank AI internship | Any time |
-| Photos of other animals, events and hobbies. Dog photos are done | Any time |
-| Which hobbies to show | Any time |
+| Photos of events and hobbies. Dogs, other animals and KFC are done | Any time |
 | Review of the first blog post, and whether the university fees project was a team project | Before launch |
