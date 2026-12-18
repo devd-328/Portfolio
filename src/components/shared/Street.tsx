@@ -22,11 +22,12 @@ interface Stop {
     text: string;
     image?: string;
     link?: { label: string; href: string };
+    story?: string; // The project's own page on this site
 }
 
 const shop = (key: keyof typeof FEATURED_PROJECTS) => {
-    const { name, image, url } = FEATURED_PROJECTS[key];
-    return { name, image, link: { label: "Visit the site", href: url } };
+    const { name, image, url, slug } = FEATURED_PROJECTS[key];
+    return { name, image, link: { label: "Visit the site", href: url }, story: `/projects/${slug}` };
 };
 
 // Each place is drawn into street-day.png, so x must match brain/design/art/street.py
@@ -483,6 +484,11 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                             className="pixel-button bg-truck text-white"
                         >
                             {stop.link.label}
+                        </Link>
+                    )}
+                    {stop.story && (
+                        <Link href={stop.story} className="pixel-button bg-cream text-plum">
+                            How I built it
                         </Link>
                     )}
                 </div>
