@@ -108,45 +108,37 @@ ${message}
 ---
 Sent from your portfolio contact form
           `,
+                // Inline styles and tables: Gmail and Outlook drop <style> blocks and most layout CSS.
                 html: `
 <!DOCTYPE html>
 <html>
-<head>
-  <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: white; padding: 20px; border-radius: 8px 8px 0 0; }
-    .content { background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; }
-    .field { margin-bottom: 15px; }
-    .label { font-weight: bold; color: #6b7280; font-size: 12px; text-transform: uppercase; }
-    .value { margin-top: 5px; }
-    .message-box { background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; }
-    .footer { margin-top: 20px; font-size: 12px; color: #9ca3af; text-align: center; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h2 style="margin: 0;">New Contact Form Submission</h2>
-    </div>
-    <div class="content">
-      <div class="field">
-        <div class="label">From</div>
-        <div class="value">${escapeHtml(name)} (${escapeHtml(email)})</div>
-      </div>
-      <div class="field">
-        <div class="label">Subject</div>
-        <div class="value">${escapeHtml(subject)}</div>
-      </div>
-      <div class="field">
-        <div class="label">Message</div>
-        <div class="message-box">${escapeHtml(message).replace(/\n/g, "<br>")}</div>
-      </div>
-    </div>
-    <div class="footer">
-      Sent from your portfolio contact form at ${new Date().toLocaleString()}
-    </div>
-  </div>
+<body style="margin:0;padding:0;background:#F9CF6B;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9CF6B;">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFF3D6;border:4px solid #3B2036;font-family:Verdana,Arial,sans-serif;color:#3B2036;">
+        <tr><td style="background:#3B2036;padding:20px 24px;">
+          <div style="font-family:'Courier New',monospace;font-size:13px;font-weight:bold;letter-spacing:2px;color:#F9CF6B;">DEVDAS.TECH</div>
+          <div style="font-family:'Courier New',monospace;font-size:26px;font-weight:bold;color:#FFF3D6;margin-top:6px;">New message!</div>
+        </td></tr>
+        <tr><td style="padding:24px;">
+          <div style="font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#C4402F;">From</div>
+          <div style="font-size:16px;margin:4px 0 18px;">${escapeHtml(name)} &middot; <a href="mailto:${escapeHtml(email)}" style="color:#3B2036;">${escapeHtml(email)}</a></div>
+          <div style="font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#C4402F;">Subject</div>
+          <div style="font-size:16px;margin:4px 0 18px;">${escapeHtml(subject)}</div>
+          <div style="font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#C4402F;">Message</div>
+          <div style="font-size:16px;line-height:1.6;background:#FBE0A0;border:3px solid #3B2036;padding:16px;margin-top:6px;">${escapeHtml(message).replace(/\n/g, "<br>")}</div>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;"><tr>
+            <td style="background:#C4402F;border:3px solid #3B2036;">
+              <a href="mailto:${escapeHtml(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}" style="display:inline-block;padding:10px 20px;font-family:'Courier New',monospace;font-size:15px;font-weight:bold;color:#FFF3D6;text-decoration:none;">Reply to ${escapeHtml(name)} &rarr;</a>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="border-top:3px solid #3B2036;padding:12px 24px;font-size:12px;color:#3B2036;">
+          Sent from the contact form on devdas.tech, ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" })} (Karachi)
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
 </body>
 </html>
       `,
