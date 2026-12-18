@@ -19,13 +19,13 @@ export const metadata: Metadata = {
         title: "Skills | Dev Das",
         description,
         url: "https://devdas.tech/skills",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dev Das" }],
+        images: [{ url: "/og-street.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Skills | Dev Das",
         description,
-        images: ["/og-image.png"],
+        images: ["/og-street.png"],
     },
 };
 

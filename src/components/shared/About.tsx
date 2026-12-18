@@ -13,7 +13,7 @@ export default function About({ photoUrl }: { photoUrl?: string }) {
         <section id="about" className="bg-marigold py-24">
             <div className="mx-auto flex max-w-[1228px] flex-wrap items-start gap-x-16 gap-y-12 px-6">
                 <Image
-                    src={photoUrl || "/My-Professional-Pic.jpeg"}
+                    src={photoUrl || "/dev-das.jpeg"}
                     alt="Dev Das"
                     width={300}
                     height={375}

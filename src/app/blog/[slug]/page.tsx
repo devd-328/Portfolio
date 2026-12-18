@@ -43,13 +43,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             authors: ["Dev Das"],
             images: typedBlog.cover_image
                 ? [{ url: typedBlog.cover_image, width: 1200, height: 630, alt: typedBlog.title }]
-                : [{ url: "/og-image.png", width: 1200, height: 630, alt: typedBlog.title }],
+                : [{ url: "/og-street.png", width: 1200, height: 630, alt: typedBlog.title }],
         },
         twitter: {
             card: "summary_large_image",
             title: typedBlog.title,
             description: typedBlog.excerpt ?? "",
-            images: typedBlog.cover_image ? [typedBlog.cover_image] : ["/og-image.png"],
+            images: typedBlog.cover_image ? [typedBlog.cover_image] : ["/og-street.png"],
         },
     };
 }

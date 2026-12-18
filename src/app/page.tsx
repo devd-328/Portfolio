@@ -14,7 +14,7 @@ export default async function Home() {
   return (
     <>
       <Street
-        photoUrl={settings?.hero_image_url || "/My-Professional-Pic.jpeg"}
+        photoUrl={settings?.hero_image_url || "/dev-das.jpeg"}
         resumeUrl={settings?.resume_url || "/Dev_Das_Resume.pdf"}
       />
       <Projects />

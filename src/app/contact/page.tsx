@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         url: "https://devdas.tech/contact",
         images: [
             {
-                url: "/og-image.png",
+                url: "/og-street.png",
                 width: 1200,
                 height: 630,
                 alt: "Contact Dev Das",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         title: "Contact Dev Das | Full Stack Developer",
         description:
             "Available for projects and collaborations.",
-        images: ["/og-image.png"],
+        images: ["/og-street.png"],
     },
 };
 
