@@ -5,13 +5,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { DOG_PHOTOS } from "@/content/dogs";
 import { FEATURED_PROJECTS } from "@/content/featured-projects";
+import type { Repo } from "@/lib/github";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
+import { ResumeScroll } from "./ResumeScroll";
 
 interface StreetProps {
     photoUrl: string;
     resumeUrl: string;
+    building: Repo | null;
 }
 
 interface Stop {
@@ -20,11 +23,12 @@ interface Stop {
     text: string;
     image?: string;
     link?: { label: string; href: string };
+    story?: string; // The project's own page on this site
 }
 
 const shop = (key: keyof typeof FEATURED_PROJECTS) => {
-    const { name, image, url } = FEATURED_PROJECTS[key];
-    return { name, image, link: { label: "Visit the site", href: url } };
+    const { name, image, url, slug } = FEATURED_PROJECTS[key];
+    return { name, image, link: { label: "Visit the site", href: url }, story: `/projects/${slug}` };
 };
 
 // Each place is drawn into street-day.png, so x must match brain/design/art/street.py
@@ -101,11 +105,11 @@ const SIGNS = [
 
 // Petting one shows a real dog Dev has met, in a similar colour
 const DOGS = [
-    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg" },
-    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg" },
-    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg" },
-    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg" },
-    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg" },
+    { x: 204, coat: "brown", photo: "/dogs/brown-collar.jpg", job: "Head of Security" },
+    { x: 528, coat: "black", photo: "/dogs/night-walk.jpg", job: "Night Shift Lead" },
+    { x: 905, coat: "cream", photo: "/dogs/roadside.jpg", job: "Chief Nap Officer" },
+    { x: 1205, coat: "white", photo: "/dogs/white-brown.jpg", job: "Belly Rub Tester" },
+    { x: 1290, coat: "ginger", photo: "/dogs/golden.jpg", job: "Head of Vibes" },
 ];
 
 const pixelArt = (file: string) => ({ backgroundImage: `url(/pixel/${file}.png)`, imageRendering: "pixelated" as const });
@@ -136,10 +140,12 @@ const SEASON_SKY: Partial<Record<Season, string>> = {
     autumn: "season-leaves motion-safe:animate-[leaves_8s_steps(80)_infinite]",
 };
 
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
 
-export default function Street({ photoUrl, resumeUrl }: StreetProps) {
+export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const sceneRef = useRef<HTMLElement>(null);
     const rightRef = useRef<HTMLButtonElement>(null);
     const walkRef = useRef<ReturnType<typeof createWalk>>(null);
@@ -148,11 +154,27 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const [shownDog, setShownDog] = useState<number | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
     const [today, setToday] = useState<Date | null>(null);
+    const [cat, setCat] = useState(false); // Secret: the Konami code sends a cat across
+    const [devSays, setDevSays] = useState<number | null>(null); // Secret: poke Dev five times. Where he stood.
+    const pokes = useRef(0);
 
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
         walkRef.current = walk;
         return walk.destroy;
+    }, []);
+
+    useEffect(() => {
+        let typed: string[] = [];
+        const listen = (event: globalThis.KeyboardEvent) => {
+            typed = [...typed, event.key.length === 1 ? event.key.toLowerCase() : event.key].slice(-KONAMI.length);
+            if (typed.join() !== KONAMI.join()) return;
+            typed = [];
+            setCat(true);
+            setTimeout(() => setCat(false), 4000);
+        };
+        window.addEventListener("keydown", listen);
+        return () => window.removeEventListener("keydown", listen);
     }, []);
 
     // Set after loading, so the date is the visitor's own and not the server's
@@ -179,6 +201,13 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
 
     const walkToClick = (event: MouseEvent<HTMLElement>) => {
         if ((event.target as Element).closest("a, button")) return;
+        const dev = (event.target as Element).closest<HTMLElement>('[data-part="dev"]');
+        if (dev && ++pokes.current === 5) {
+            pokes.current = 0;
+            setDevSays(new DOMMatrix(getComputedStyle(dev).transform).m41 + 36);
+            setTimeout(() => setDevSays(null), 3500);
+            return;
+        }
         walkRef.current?.goToScreen(event.clientX - event.currentTarget.getBoundingClientRect().left);
         rightRef.current?.focus({ preventScroll: true }); // So the arrow keys work next
     };
@@ -251,6 +280,27 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
                     )}
+                    <ResumeScroll resumeUrl={resumeUrl}>
+                        <button
+                            type="button"
+                            className="pixel-border absolute top-[200px] left-[723px] -translate-x-1/2 cursor-pointer bg-cream px-3 py-1.5 font-pixel text-[26px] leading-[28px] text-plum focus-visible:outline-cream"
+                            onFocus={() => walkRef.current?.reveal(241)}
+                        >
+                            My resume
+                        </button>
+                    </ResumeScroll>
+                    {building && (
+                        <a
+                            href={building.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pixel-border absolute top-[230px] left-[2955px] -translate-x-1/2 bg-plum px-3 py-1.5 text-center font-pixel text-[24px] leading-[26px] text-cream focus-visible:outline-cream"
+                            onFocus={() => walkRef.current?.reveal(985)}
+                        >
+                            <span className="block text-marigold">Now building</span>
+                            {building.name}
+                        </a>
+                    )}
                     {SIGNS.map((sign) => (
                         <span
                             key={sign.name}
@@ -293,7 +343,25 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                                     className="mb-1 h-[118px] w-[136px] object-cover object-[50%_25%] md:h-[150px] [image-rendering:auto]"
                                 />
                             )}
-                            {petted.length === DOGS.length ? "You met everyone!" : "Woof!"}
+                            {petted.length === DOGS.length ? "You met everyone!" : bubbleDog.job}
+                        </div>
+                    )}
+                    {petted.length === DOGS.length &&
+                        DOGS.map((dog, i) => (
+                            <div
+                                key={dog.coat}
+                                aria-hidden="true"
+                                className="party-hat absolute top-[372px] h-[30px] w-[24px]"
+                                style={{ left: dog.x * 3 + 3, filter: `hue-rotate(${i * 70}deg)` }}
+                            />
+                        ))}
+                    {devSays !== null && (
+                        <div
+                            role="status"
+                            className="pixel-border absolute bottom-[150px] z-10 w-[200px] -translate-x-1/2 bg-cream p-2 text-center font-pixel text-[26px] leading-[28px] text-plum"
+                            style={{ left: devSays }}
+                        >
+                            Ouch! Hire me instead of poking me.
                         </div>
                     )}
                     <div
@@ -327,6 +395,14 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             <div className="absolute inset-0 bg-cream opacity-0 motion-safe:animate-[lightning_9s_step-end_infinite]" />
                         )}
                     </div>
+                )}
+
+                {cat && (
+                    <div
+                        role="img"
+                        aria-label="A black cat runs across the street"
+                        className="street-cat pointer-events-none absolute bottom-[30px] left-1/2 h-[33px] w-[48px] motion-safe:left-0 motion-safe:animate-[cat-run_3s_steps(45)_forwards]"
+                    />
                 )}
 
                 <div
@@ -418,6 +494,11 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                             className="pixel-button bg-truck text-white"
                         >
                             {stop.link.label}
+                        </Link>
+                    )}
+                    {stop.story && (
+                        <Link href={stop.story} className="pixel-button bg-cream text-plum">
+                            How I built it
                         </Link>
                     )}
                 </div>

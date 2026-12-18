@@ -17,6 +17,7 @@ import {
     Zap,
     Building2,
     Edit3,
+    MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ const sidebarLinks = [
     { name: "Blogs", href: "/admin/blogs", icon: FileText },
     { name: "Skills", href: "/admin/skills", icon: Zap },
     { name: "Clients", href: "/admin/clients", icon: Building2 },
+    { name: "Guestbook", href: "/admin/guestbook", icon: MessageSquare },
     { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
