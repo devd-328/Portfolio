@@ -48,35 +48,25 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
                 return;
             }
 
-            const totpFactor = factors.data.totp[0];
+            const totpFactors = factors.data.totp;
 
-            if (!totpFactor) {
+            if (totpFactors.length === 0) {
                 setError("No 2FA method found. Please contact support.");
                 setLoading(false);
                 return;
             }
 
-            const factorId = totpFactor.id;
-
-            // Create challenge
-            const challenge = await supabase.auth.mfa.challenge({ factorId });
-            if (challenge.error) {
-                setError(challenge.error.message);
-                setLoading(false);
-                return;
+            // Try every verified factor: after a re-enroll the app's code may belong to a later one, not totp[0]
+            let lastError = "";
+            let verified = false;
+            for (const { id: factorId } of totpFactors) {
+                const verify = await supabase.auth.mfa.challengeAndVerify({ factorId, code: verifyCode });
+                if (!verify.error) { verified = true; break; }
+                lastError = verify.error.message;
             }
 
-            const challengeId = challenge.data.id;
-
-            // Verify the code
-            const verify = await supabase.auth.mfa.verify({
-                factorId,
-                challengeId,
-                code: verifyCode,
-            });
-
-            if (verify.error) {
-                setError("Invalid code. Please try again.");
+            if (!verified) {
+                setError(`Invalid code: ${lastError}`);
                 setLoading(false);
                 return;
             }
