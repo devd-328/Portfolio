@@ -57,8 +57,6 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center p-4 bg-background relative overflow-hidden">
             {/* Background Glows */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] -z-10" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[128px] -z-10" />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -67,14 +65,14 @@ export default function LoginPage() {
                 className="w-full max-w-md"
             >
                 <div className="text-center mb-8">
-                    <Badge className="mb-4 bg-purple-500/10 text-purple-400 border-purple-500/20">
+                    <Badge className="mb-4 bg-sand text-scarf border-plum">
                         Admin Portal
                     </Badge>
-                    <h1 className="text-3xl font-bold">Welcome Back</h1>
+                    <h1 className="text-5xl leading-none">Welcome Back</h1>
                     <p className="text-muted-foreground mt-2">Sign in to manage your portfolio</p>
                 </div>
 
-                <Card className="border-border/50 bg-background/50 backdrop-blur-xl shadow-2xl">
+                <Card className="border-border/50 bg-background/50">
                     <CardHeader>
                         <CardTitle>Login</CardTitle>
                         <CardDescription>Enter your credentials to access the dashboard</CardDescription>
@@ -82,7 +80,7 @@ export default function LoginPage() {
                     <form onSubmit={handleLogin}>
                         <CardContent className="space-y-4">
                             {error && (
-                                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-500 text-sm">
+                                <div className="p-3 rounded-lg bg-truck/10 border border-plum flex items-center gap-3 text-truck text-sm">
                                     <AlertCircle className="w-4 h-4 shrink-0" />
                                     {error}
                                 </div>
@@ -123,7 +121,7 @@ export default function LoginPage() {
                         <CardFooter>
                             <Button
                                 type="submit"
-                                className="w-full bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                                className="w-full"
                                 disabled={loading}
                             >
                                 {loading ? (

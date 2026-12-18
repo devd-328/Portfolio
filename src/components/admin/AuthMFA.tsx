@@ -114,8 +114,6 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
     return (
         <div className="min-h-screen flex items-center justify-center p-4 bg-background relative overflow-hidden">
             {/* Background Glows */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] -z-10" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[128px] -z-10" />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -124,19 +122,19 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
                 className="w-full max-w-md"
             >
                 <div className="text-center mb-8">
-                    <Badge className="mb-4 bg-purple-500/10 text-purple-400 border-purple-500/20">
+                    <Badge className="mb-4 bg-sand text-scarf border-plum">
                         Two-Factor Authentication
                     </Badge>
-                    <h1 className="text-3xl font-bold">Verify Your Identity</h1>
+                    <h1 className="text-5xl leading-none">Verify Your Identity</h1>
                     <p className="text-muted-foreground mt-2">
                         Enter the code from your authenticator app
                     </p>
                 </div>
 
-                <Card className="border-border/50 bg-background/50 backdrop-blur-xl shadow-2xl">
+                <Card className="border-border/50 bg-background/50">
                     <CardHeader className="text-center pb-2">
-                        <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-linear-to-r from-purple-500/20 to-pink-500/20 flex items-center justify-center">
-                            <Shield className="w-8 h-8 text-purple-500" />
+                        <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-sand flex items-center justify-center">
+                            <Shield className="w-8 h-8 text-scarf" />
                         </div>
                         <CardTitle>Security Verification</CardTitle>
                         <CardDescription className="flex items-center justify-center gap-2">
@@ -150,7 +148,7 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-500 text-sm"
+                                className="p-3 rounded-lg bg-truck/10 border border-plum flex items-center gap-3 text-truck text-sm"
                             >
                                 <AlertCircle className="w-4 h-4 shrink-0" />
                                 {error}
@@ -183,7 +181,7 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
                                     onChange={(e) => setTrustThisDevice(e.target.checked)}
                                     className="sr-only peer"
                                 />
-                                <div className="w-5 h-5 border-2 border-muted-foreground/50 rounded peer-checked:border-purple-500 peer-checked:bg-purple-500 transition-colors flex items-center justify-center">
+                                <div className="w-5 h-5 border-2 border-muted-foreground/50 rounded peer-checked:border-plum peer-checked:bg-plum transition-colors flex items-center justify-center">
                                     {trustThisDevice && (
                                         <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -199,7 +197,7 @@ export function AuthMFA({ onSuccess, onCancel }: AuthMFAProps) {
 
                     <CardFooter className="flex flex-col gap-3">
                         <Button
-                            className="w-full bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white h-12"
+                            className="w-full h-12"
                             onClick={handleVerify}
                             disabled={loading || verifyCode.length !== 6}
                         >

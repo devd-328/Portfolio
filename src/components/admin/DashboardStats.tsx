@@ -51,27 +51,26 @@ export default function DashboardStats({
 
     const isPositive = stats.engagement.includes('+') && stats.engagement !== '+0%';
     const isNegative = stats.engagement.includes('-');
-    const engagementColor = isPositive ? "text-emerald-500" : isNegative ? "text-rose-500" : "text-slate-500";
-    const engagementBg = isPositive ? "bg-emerald-500/10" : isNegative ? "bg-rose-500/10" : "bg-slate-500/10";
+    const engagementColor = isPositive ? "text-meadow" : isNegative ? "text-truck" : "text-plum";
 
     const statCards = [
-        { label: "Total Projects", value: stats.projects, icon: Briefcase, color: "text-brand-start", bg: "bg-brand-start/10" },
-        { label: "Total Blogs", value: stats.blogs, icon: FileText, color: "text-brand-middle", bg: "bg-brand-middle/10" },
-        { label: "Page Views", value: stats.views.toLocaleString(), icon: Eye, color: "text-brand-end", bg: "bg-brand-end/10" },
-        { label: "Engagement", value: stats.engagement, icon: TrendingUp, color: engagementColor, bg: engagementBg },
+        { label: "Total Projects", value: stats.projects, icon: Briefcase, color: "text-plum" },
+        { label: "Total Blogs", value: stats.blogs, icon: FileText, color: "text-plum" },
+        { label: "Page Views", value: stats.views.toLocaleString(), icon: Eye, color: "text-plum" },
+        { label: "Engagement", value: stats.engagement, icon: TrendingUp, color: engagementColor },
     ];
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {statCards.map((stat) => (
-                <Card key={stat.label} className="border-border/50 bg-card/50">
+                <Card key={stat.label} className="py-0">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                                <h3 className="text-2xl font-bold mt-1">{stat.value}</h3>
+                                <p className="font-pixel text-[40px] leading-none mt-2">{stat.value}</p>
                             </div>
-                            <div className={stat.bg + " p-3 rounded-xl " + stat.color}>
+                            <div className={"bg-marigold p-3 " + stat.color}>
                                 <stat.icon className="w-5 h-5" />
                             </div>
                         </div>

@@ -111,7 +111,7 @@ export default function AdminSettingsPage() {
     return (
         <div className="space-y-8 max-w-4xl">
             <div>
-                <h1 className="text-3xl font-bold">Settings</h1>
+                <h1 className="text-5xl leading-none">Settings</h1>
                 <p className="text-muted-foreground">Manage your account and application preferences.</p>
             </div>
 
@@ -120,7 +120,7 @@ export default function AdminSettingsPage() {
                 <Card className="border-border/50">
                     <CardHeader>
                         <div className="flex items-center gap-3">
-                            <User className="w-5 h-5 text-purple-400" />
+                            <User className="w-5 h-5 text-scarf" />
                             <CardTitle>Profile Information</CardTitle>
                         </div>
                         <CardDescription>Update your personal details and how people see you.</CardDescription>
@@ -129,7 +129,7 @@ export default function AdminSettingsPage() {
                         <div className="grid sm:grid-cols-2 gap-4">
                             <div className="space-y-1">
                                 <p className="text-sm font-medium">Public Status</p>
-                                <Badge variant="outline" className="bg-green-500/10 text-green-400 border-green-500/20">Active</Badge>
+                                <Badge variant="outline" className="bg-meadow/15 text-meadow border-plum">Active</Badge>
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-medium">Role</p>
@@ -144,17 +144,17 @@ export default function AdminSettingsPage() {
                     <CardHeader>
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <Shield className="w-5 h-5 text-purple-400" />
+                                <Shield className="w-5 h-5 text-scarf" />
                                 <CardTitle>Two-Factor Authentication</CardTitle>
                             </div>
                             {!loading && (
                                 hasMFA ? (
-                                    <Badge className="bg-green-500/10 text-green-400 border-green-500/20">
+                                    <Badge className="bg-meadow/15 text-meadow border-plum">
                                         <CheckCircle2 className="w-3 h-3 mr-1" />
                                         Enabled
                                     </Badge>
                                 ) : (
-                                    <Badge variant="outline" className="bg-yellow-500/10 text-yellow-400 border-yellow-500/20">
+                                    <Badge variant="outline" className="bg-lamp/40 text-plum border-plum">
                                         <XCircle className="w-3 h-3 mr-1" />
                                         Disabled
                                     </Badge>
@@ -176,8 +176,8 @@ export default function AdminSettingsPage() {
                                 {/* MFA Factor Info */}
                                 <div className="p-4 rounded-lg bg-muted/50 border border-border/50">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
-                                            <Smartphone className="w-5 h-5 text-green-500" />
+                                        <div className="w-10 h-10 rounded-full bg-meadow/15 flex items-center justify-center">
+                                            <Smartphone className="w-5 h-5 text-meadow" />
                                         </div>
                                         <div>
                                             <p className="font-medium">Authenticator App</p>
@@ -190,10 +190,10 @@ export default function AdminSettingsPage() {
 
                                 {/* Device Trust Status */}
                                 {deviceTrusted && (
-                                    <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                                    <div className="p-4 rounded-lg bg-sand border border-plum">
                                         <div className="flex items-center justify-between">
                                             <div>
-                                                <p className="font-medium text-purple-400">This Device is Trusted</p>
+                                                <p className="font-medium text-scarf">This Device is Trusted</p>
                                                 <p className="text-sm text-muted-foreground">
                                                     2FA is skipped until {formatDate(trustExpiration)}
                                                 </p>
@@ -201,7 +201,7 @@ export default function AdminSettingsPage() {
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                className="text-red-400 hover:text-red-500 hover:bg-red-500/10"
+                                                className="text-truck hover:text-truck hover:bg-truck/10"
                                                 onClick={handleRevokeDeviceTrust}
                                             >
                                                 <Trash2 className="w-4 h-4 mr-1" />
@@ -226,7 +226,7 @@ export default function AdminSettingsPage() {
                                     Protect your admin account by requiring a verification code from your phone in addition to your password.
                                 </p>
                                 <Button
-                                    className="bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                                    className=""
                                     onClick={() => setShowEnrollDialog(true)}
                                 >
                                     <Shield className="w-4 h-4 mr-2" />
@@ -258,7 +258,7 @@ export default function AdminSettingsPage() {
             <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle className="text-red-500">Disable Two-Factor Authentication?</DialogTitle>
+                        <DialogTitle className="text-truck">Disable Two-Factor Authentication?</DialogTitle>
                         <DialogDescription>
                             This will remove the extra security layer from your account. You can always re-enable it later.
                         </DialogDescription>

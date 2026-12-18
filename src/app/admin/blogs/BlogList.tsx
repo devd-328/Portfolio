@@ -56,7 +56,7 @@ export function BlogList({ initialBlogs }: BlogListProps) {
     };
 
     return (
-        <div className="border border-border/50 rounded-xl bg-card/30 backdrop-blur-sm overflow-x-auto">
+        <div className="border border-border/50 rounded-xl bg-card/30 overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
                 <thead className="bg-muted/50 border-b border-border/50">
                     <tr>
@@ -91,7 +91,7 @@ export function BlogList({ initialBlogs }: BlogListProps) {
                                 </td>
                                 <td className="p-4 text-sm text-muted-foreground whitespace-nowrap">
                                     <div className="flex items-center gap-2">
-                                        <Calendar className="w-3 h-3 text-purple-400" />
+                                        <Calendar className="w-3 h-3 text-scarf" />
                                         {format(new Date(blog.created_at), "MMM d, yyyy")}
                                     </div>
                                 </td>
@@ -99,7 +99,7 @@ export function BlogList({ initialBlogs }: BlogListProps) {
                                     <Badge
                                         variant={blog.published ? "default" : "secondary"}
                                         className={blog.published
-                                            ? "bg-green-500/10 text-green-400 border-green-500/20 text-[10px] uppercase font-bold"
+                                            ? "bg-meadow/15 text-meadow border-plum text-[10px] uppercase font-bold"
                                             : "text-[10px] uppercase"}
                                     >
                                         {blog.published ? "Published" : "Draft"}
@@ -109,11 +109,11 @@ export function BlogList({ initialBlogs }: BlogListProps) {
                                     <div className="flex items-center justify-end gap-1">
                                         {deletingId === blog.id ? (
                                             <div className="flex items-center gap-1 animate-in fade-in zoom-in duration-200">
-                                                <span className="text-[10px] font-bold text-red-500 mr-1 uppercase">Delete?</span>
+                                                <span className="text-[10px] font-bold text-truck mr-1 uppercase">Delete?</span>
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 text-green-500 hover:bg-green-500/10"
+                                                    className="h-8 w-8 text-meadow hover:bg-meadow/15"
                                                     onClick={() => handleDelete(blog.id)}
                                                     disabled={isDeleting}
                                                 >
@@ -122,7 +122,7 @@ export function BlogList({ initialBlogs }: BlogListProps) {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 text-gray-400 hover:bg-gray-500/10"
+                                                    className="h-8 w-8 text-muted-foreground hover:bg-sand"
                                                     onClick={() => setDeletingId(null)}
                                                     disabled={isDeleting}
                                                 >
@@ -132,19 +132,19 @@ export function BlogList({ initialBlogs }: BlogListProps) {
                                         ) : (
                                             <>
                                                 <Link href={`/blog/${blog.slug}`} target="_blank" title="View Post">
-                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-purple-500/10 hover:text-purple-400">
+                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-sand hover:text-scarf">
                                                         <ExternalLink className="h-4 w-4" />
                                                     </Button>
                                                 </Link>
                                                 <Link href={`/admin/blogs/${blog.id}`} title="Edit Article">
-                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-purple-500/10 hover:text-purple-400">
+                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-sand hover:text-scarf">
                                                         <Edit className="h-4 w-4" />
                                                     </Button>
                                                 </Link>
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-9 w-9 text-red-500 hover:text-red-500 hover:bg-red-500/10"
+                                                    className="h-9 w-9 text-truck hover:text-truck hover:bg-truck/10"
                                                     title="Delete Article"
                                                     onClick={() => setDeletingId(blog.id)}
                                                 >

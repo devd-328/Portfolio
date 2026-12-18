@@ -129,7 +129,7 @@ export default function ClientsPage() {
         <div className="space-y-8">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold">Clients & Partners</h1>
+                    <h1 className="text-5xl leading-none">Clients & Partners</h1>
                     <p className="text-muted-foreground">
                         Manage logos and links for companies you've worked with
                     </p>

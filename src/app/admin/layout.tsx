@@ -19,7 +19,6 @@ import {
     Edit3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -74,14 +73,14 @@ export default function AdminLayout({
     };
 
     if (pathname === "/admin/login") {
-        return <>{children}</>;
+        return <div className="admin min-h-screen bg-sand">{children}</div>;
     }
 
     return (
-        <div className="min-h-screen bg-background flex flex-col md:flex-row">
+        <div className="admin min-h-screen bg-sand flex flex-col md:flex-row">
             {/* Mobile Header */}
-            <div className="md:hidden flex items-center justify-between p-4 border-b border-border bg-background/50 backdrop-blur-md sticky top-0 z-50">
-                <span className="font-bold text-xl bg-linear-to-r from-brand-start to-brand-middle bg-clip-text text-transparent">
+            <div className="md:hidden flex items-center justify-between px-4 py-2 border-b-4 border-plum bg-cream sticky top-0 z-50">
+                <span className="font-pixel text-[32px] leading-none">
                     Admin
                 </span>
                 <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
@@ -99,35 +98,35 @@ export default function AdminLayout({
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsSidebarOpen(false)}
-                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden"
+                            className="fixed inset-0 bg-plum/60 z-50 md:hidden"
                         />
                         <motion.aside
                             initial={{ x: -260, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: -260, opacity: 0 }}
                             transition={{ duration: 0.3, ease: "easeInOut" }}
-                            className="fixed md:sticky inset-y-0 left-0 w-64 bg-card border-r border-border p-4 flex flex-col z-60 h-screen overflow-y-auto"
+                            className="fixed md:sticky inset-y-0 left-0 w-64 bg-cream border-r-4 border-plum p-4 flex flex-col z-60 h-screen overflow-y-auto"
                         >
                             <div className="mb-8 px-2 flex items-center justify-between">
-                                <span className="font-bold text-2xl bg-linear-to-r from-brand-start to-brand-middle bg-clip-text text-transparent">
-                                    Portfolio Admin
+                                <span className="font-pixel text-[36px] leading-none">
+                                    Dev&rsquo;s admin
                                 </span>
                                 <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsSidebarOpen(false)}>
                                     <X className="w-5 h-5" />
                                 </Button>
                             </div>
 
-                            <nav className="flex-1 space-y-2">
+                            <nav className="flex-1 space-y-3">
                                 {sidebarLinks.map((link) => (
                                     <Link
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => window.innerWidth < 768 && setIsSidebarOpen(false)}
                                         className={cn(
-                                            "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                                            "flex items-center gap-3 px-3 min-h-11 text-[15px] font-medium transition-colors",
                                             pathname === link.href
-                                                ? "bg-linear-to-r from-brand-start/10 to-brand-middle/10 text-brand-start border border-brand-start/20"
-                                                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                                                ? "bg-marigold pixel-border mx-1"
+                                                : "text-plum hover:bg-sand"
                                         )}
                                     >
                                         <link.icon className="w-4 h-4" />
@@ -136,18 +135,18 @@ export default function AdminLayout({
                                 ))}
                             </nav>
 
-                            <div className="pt-4 border-t border-border space-y-2 mt-auto">
+                            <div className="pt-4 border-t-4 border-plum space-y-2 mt-auto">
                                 {/* Back to Site Link */}
                                 <Link
                                     href="/"
-                                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mb-4"
+                                    className="flex items-center gap-3 px-3 min-h-11 text-[15px] font-medium text-plum hover:bg-sand transition-colors mb-2"
                                 >
                                     <LayoutDashboard className="w-4 h-4" />
                                     Back to Website
                                 </Link>
 
                                 <div className="px-3 py-2 flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-linear-to-r from-brand-start to-brand-middle flex items-center justify-center text-white font-bold text-xs">
+                                    <div className="w-9 h-9 bg-plum flex items-center justify-center text-cream font-bold text-sm">
                                         {user?.email?.charAt(0).toUpperCase() || <User className="w-4 h-4" />}
                                     </div>
                                     <div className="flex-1 min-w-0">
@@ -155,10 +154,9 @@ export default function AdminLayout({
                                         <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
                                     </div>
                                 </div>
-                                <ThemeToggle />
                                 <Button
                                     variant="ghost"
-                                    className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                                    className="w-full justify-start text-truck hover:text-truck hover:bg-truck/10"
                                     onClick={handleLogout}
                                 >
                                     <LogOut className="w-4 h-4 mr-2" />
@@ -171,7 +169,7 @@ export default function AdminLayout({
             </AnimatePresence>
 
             {/* Main Content */}
-            <main className="flex-1 overflow-auto bg-muted/20 p-4 md:p-8">
+            <main className="flex-1 overflow-auto p-4 md:p-8">
                 {children}
             </main>
         </div>

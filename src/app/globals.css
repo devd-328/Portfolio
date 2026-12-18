@@ -183,6 +183,33 @@
   box-shadow: 0 -4px 0 #3B2036, 0 4px 0 #3B2036, -4px 0 0 #3B2036, 4px 0 0 #3B2036;
 }
 
+/* Admin panel: the site look, kept smaller for working screens.
+   body:has() so Radix dialogs, which render outside .admin, are covered too. */
+body:has(.admin) * {
+  border-radius: 0 !important;
+  --tw-shadow: 0 0 #0000 !important; /* soft shadows off; pixel borders set box-shadow directly */
+}
+
+body:has(.admin) :is([data-slot="card"], [role="dialog"], [role="alertdialog"]) {
+  border: 0;
+  box-shadow: 0 -4px 0 #3B2036, 0 4px 0 #3B2036, -4px 0 0 #3B2036, 4px 0 0 #3B2036;
+}
+
+body:has(.admin) [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]) {
+  border: 0;
+  box-shadow: 0 -3px 0 #3B2036, 0 3px 0 #3B2036, -3px 0 0 #3B2036, 3px 0 0 #3B2036;
+}
+
+body:has(.admin) :is([data-slot="input"], [data-slot="textarea"]) {
+  border-width: 2px;
+  background: #FFFBEF;
+}
+
+body:has(.admin) h3 {
+  font-family: var(--font-rubik), sans-serif; /* Jersey is for 28px and up only */
+  font-weight: 500;
+}
+
 @utility pixel-button {
   @apply pixel-border inline-flex min-h-12 items-center px-5 font-medium;
 }

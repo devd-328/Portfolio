@@ -55,7 +55,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
     };
 
     return (
-        <div className="border border-border/50 rounded-xl bg-card/30 backdrop-blur-sm overflow-x-auto">
+        <div className="border border-border/50 rounded-xl bg-card/30 overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
                 <thead className="bg-muted/50 border-b border-border/50">
                     <tr>
@@ -88,7 +88,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                 <td className="p-4 text-sm text-muted-foreground">{project.year}</td>
                                 <td className="p-4">
                                     {project.featured ? (
-                                        <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-[10px] py-0 px-2 cursor-default">
+                                        <Badge className="bg-sand text-scarf border-plum text-[10px] py-0 px-2 cursor-default">
                                             <PlusCircle className="w-3 h-3 mr-1" />
                                             Featured
                                         </Badge>
@@ -99,17 +99,17 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                     )}
                                 </td>
                                 <td className="p-4">
-                                    <Badge className="bg-green-500/10 text-green-400 border-green-500/20 text-[10px] py-0 px-2 uppercase tracking-wider font-bold">Live</Badge>
+                                    <Badge className="bg-meadow/15 text-meadow border-plum text-[10px] py-0 px-2 uppercase tracking-wider font-bold">Live</Badge>
                                 </td>
                                 <td className="p-4 text-right">
                                     <div className="flex items-center justify-end gap-1">
                                         {deletingId === project.id ? (
                                             <div className="flex items-center gap-1 animate-in fade-in zoom-in duration-200">
-                                                <span className="text-[10px] font-bold text-red-500 mr-1 uppercase tracking-tight">Confirm Delete?</span>
+                                                <span className="text-[10px] font-bold text-truck mr-1 uppercase tracking-tight">Confirm Delete?</span>
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 text-green-500 hover:bg-green-500/10"
+                                                    className="h-8 w-8 text-meadow hover:bg-meadow/15"
                                                     onClick={() => handleDelete(project.id)}
                                                     disabled={isDeleting}
                                                 >
@@ -118,7 +118,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 text-gray-400 hover:bg-gray-500/10"
+                                                    className="h-8 w-8 text-muted-foreground hover:bg-sand"
                                                     onClick={() => setDeletingId(null)}
                                                     disabled={isDeleting}
                                                 >
@@ -128,19 +128,19 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                         ) : (
                                             <>
                                                 <Link href={`/projects/${project.slug || project.id}`} target="_blank" title="View Live">
-                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-purple-500/10 hover:text-purple-400">
+                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-sand hover:text-scarf">
                                                         <ExternalLink className="h-4 w-4" />
                                                     </Button>
                                                 </Link>
                                                 <Link href={`/admin/projects/${project.id}`} title="Edit Project">
-                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-purple-500/10 hover:text-purple-400">
+                                                    <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-sand hover:text-scarf">
                                                         <Edit className="h-4 w-4" />
                                                     </Button>
                                                 </Link>
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-9 w-9 text-red-500 hover:text-red-500 hover:bg-red-500/10"
+                                                    className="h-9 w-9 text-truck hover:text-truck hover:bg-truck/10"
                                                     title="Delete Project"
                                                     onClick={() => setDeletingId(project.id)}
                                                 >
