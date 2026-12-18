@@ -10,7 +10,7 @@
 - Founder of ConnectSquare. Frontend AI engineering intern at FlyRank AI, dates [TBD].
 - Core team at Google Developer Groups on Campus and AWS Student Builder Group, SZABIST, since November 2026. Web developer at TEDxSMIU, May to November 2026.
 - Trainee Sales Executive, HumanTek, May to July 2025.
-- Volunteering: +92 Disrupt 2025, Slush'D Karachi 2025 (Katalyst Labs), CONNEX'25 (PSTD), Imagination Destination (Streams International Academy).
+- Volunteering: +92 Disrupt 2025, Slush'D Karachi 2025 (Katalyst Labs), CONNEX'25 (PSTD), Destination Imagination 2026 (Streams International Academy), KhiNext'26 core team.
 
 ## Projects
 
@@ -36,7 +36,6 @@ The dogs section and the park button on the street then appear by themselves.
 |---|---|
 | Whether Al Lateef Shinwari, Mamasako or Strydex was client work. Dev ran the projects file, which shows all three | Before launch |
 | Dates of the FlyRank AI internship | Any time |
-| The year of Imagination Destination | Any time |
 | Photos of other animals, events and hobbies. Dog photos are done | Any time |
 | Which hobbies to show | Any time |
 | Review of the first blog post, and whether the university fees project was a team project | Before launch |

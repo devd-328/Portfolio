@@ -5,9 +5,13 @@ export const GROUPS = [
 ];
 
 export const EVENTS: { name: string; role: string; when?: string }[] = [
+    { name: "KhiNext'26", role: "Core team member", when: "2026" },
+    {
+        name: "Destination Imagination",
+        role: "Appraiser and tournament official, Streams International Academy",
+        when: "2026",
+    },
     { name: "+92 Disrupt", role: "Volunteer", when: "2025" },
     { name: "Slush'D Karachi", role: "Volunteer with Katalyst Labs", when: "2025" },
     { name: "CONNEX'25", role: "Volunteer with PSTD", when: "2025" },
-    // The year is not confirmed yet, see brain/05-CONTENT.md
-    { name: "Imagination Destination", role: "Appraiser and volunteer, Streams International Academy" },
 ];
