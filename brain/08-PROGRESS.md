@@ -2,6 +2,11 @@
 
 ## Change log
 
+### 2026-12-18: Live
+
+- Pull request #3 merged. All 21 project pages, the blog and every other page load on devdas.tech.
+- Public sign-ups in Supabase are off.
+
 ### 2026-12-18: Launch, and a fix
 
 - Dev merged the redesign into `main` (pull request #2), together with Vercel's analytics pull request (#1). devdas.tech now runs the redesign.
@@ -88,10 +93,8 @@
 
 | Issue | Plan |
 |---|---|
-| The live site still shows 5 clients and 100% satisfaction | Fixed on this branch. Goes away at launch |
 | Supabase is missing from the skills list, although Dev uses it most | Add it in admin |
 | The blog has no published posts | The first draft is waiting for review |
-| Dev has not yet said if Al Lateef Shinwari, Mamasako and Strydex can be shown | Needed before launch |
 | Quill, the admin editor, has a low security warning with no fix yet | Check `npm audit` again before launch |
 | `supabase/schema.sql` is older than the live database. It lacks `slug`, for example | Update it when the database next changes |
 | Some older project texts make claims that are hard to prove, such as "100% Follow-up Capture" in FollowSpace | Dev to reword in admin |
