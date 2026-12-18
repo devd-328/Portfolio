@@ -103,7 +103,7 @@ Shrink photos and remove location data from them before they go in.
 - [x] Dev merged the redesign (pull request #2). devdas.tech runs it
 - [x] Fixed project pages failing on Vercel (pull request #3), checked live: all 21 load
 - [x] Dev turned off public sign-ups in Supabase
-- [ ] Update `README.md`, which still describes the old design
+- [x] Update `README.md` (on branch `docs/after-launch`)
 - [ ] Dev sends a test message from the live Contact page
 - [ ] The first post is published, or Blog is hidden from the menu
 - [ ] Dev answers the open questions in `05-CONTENT.md`
