@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { StreetScene } from "@/components/shared/StreetScene";
 import { DOG_PHOTOS } from "@/content/dogs";
+import { ANIMAL_PHOTOS, HOBBIES, KFC_PHOTOS } from "@/content/life";
 
-const description = "Life outside code for Dev Das: mostly the dogs met along the way.";
+const description =
+    "Life outside code for Dev Das: the dogs and other animals met along the way, a deep love of KFC, photography, cooking and music.";
 
 export const metadata: Metadata = {
     title: "Life",
@@ -41,22 +43,62 @@ export default function LifePage() {
             <section className="bg-meadow py-24 text-cream">
                 <div className="mx-auto max-w-[1228px] px-6">
                     <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">Dogs I&apos;ve met</h2>
-                    <ul className="mt-10 gap-8 sm:columns-2 lg:columns-3">
-                        {DOG_PHOTOS.map((photo) => (
-                            <li key={photo.src} className="break-inside-avoid px-1 pt-1 pb-8">
-                                <Image
-                                    src={photo.src}
-                                    alt={photo.alt}
-                                    width={photo.width}
-                                    height={photo.height}
-                                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                                    className="pixel-border h-auto w-full"
-                                />
+                    <Gallery photos={DOG_PHOTOS} />
+                </div>
+            </section>
+
+            <section className="bg-sand py-24">
+                <div className="mx-auto max-w-[1228px] px-6">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">And everyone else</h2>
+                    <p className="mt-5 max-w-[56ch] text-xl">
+                        Cats, goats, calves, lambs. If it lets me get close, I want a photo with it.
+                    </p>
+                    <Gallery photos={ANIMAL_PHOTOS} />
+                </div>
+            </section>
+
+            <section className="bg-truck py-24 text-white">
+                <div className="mx-auto max-w-[1228px] px-6">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">KFC is not food, it&apos;s an emotion</h2>
+                    <p className="mt-5 max-w-[56ch] text-xl">
+                        Good day, bad day, deadline day: it ends at KFC. Same order, same happiness, every time.
+                    </p>
+                    <Gallery photos={KFC_PHOTOS} />
+                </div>
+            </section>
+
+            <section className="py-24">
+                <div className="mx-auto max-w-[1228px] px-6">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">What else I do</h2>
+                    <ul className="mt-7 grid gap-8 md:grid-cols-3">
+                        {HOBBIES.map((hobby) => (
+                            <li key={hobby.name} className="border-t-4 border-plum pt-4">
+                                <h3 className="text-2xl font-medium">{hobby.name}</h3>
+                                <p className="mt-2 text-xl">{hobby.text}</p>
                             </li>
                         ))}
                     </ul>
                 </div>
             </section>
         </div>
+    );
+}
+
+function Gallery({ photos }: { photos: typeof DOG_PHOTOS }) {
+    return (
+        <ul className="mt-10 gap-8 sm:columns-2 lg:columns-3">
+            {photos.map((photo) => (
+                <li key={photo.src} className="break-inside-avoid px-1 pt-1 pb-8">
+                    <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                        className="pixel-border h-auto w-full"
+                    />
+                </li>
+            ))}
+        </ul>
     );
 }
