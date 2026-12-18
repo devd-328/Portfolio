@@ -9,6 +9,7 @@ import type { Repo } from "@/lib/github";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
+import { RecruiterCard } from "./RecruiterCard";
 import { ResumeScroll } from "./ResumeScroll";
 
 interface StreetProps {
@@ -277,7 +278,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         style={pixelArt("steam")}
                     />
                     {season === "winter" && (
-                        <div aria-hidden="true" className="absolute inset-x-0 top-[140px] h-[30px]">
+                        <div aria-hidden="true" className="absolute inset-x-0 top-[206px] h-[30px] md:top-[140px]">
                             <div className="season-lights absolute inset-0" />
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
@@ -419,6 +420,18 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
                         built.
                     </p>
+                    <RecruiterCard photoUrl={photoUrl} resumeUrl={resumeUrl}>
+                        <button
+                            type="button"
+                            tabIndex={view.intro ? undefined : -1}
+                            className={cn(
+                                "pixel-button mt-4 cursor-pointer bg-cream text-plum focus-visible:outline-cream",
+                                view.intro && "pointer-events-auto"
+                            )}
+                        >
+                            <span className="max-md:hidden">In a hurry? </span>The 30-second version
+                        </button>
+                    </RecruiterCard>
                 </div>
             </section>
 
