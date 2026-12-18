@@ -268,7 +268,7 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
 
                 <div
                     className={cn(
-                        "pointer-events-none relative mx-auto max-w-[1228px] px-6 pt-42 transition-opacity duration-400 md:pt-20",
+                        "pointer-events-none relative mx-auto max-w-[1228px] px-6 pt-24 transition-opacity duration-400 md:pt-20",
                         view.dark ? "text-cream" : "text-plum",
                         !view.intro && "opacity-0"
                     )}
