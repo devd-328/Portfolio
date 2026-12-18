@@ -2,6 +2,14 @@
 
 ## Change log
 
+### 2026-12-19: Clock sky, 30-second version, passport
+
+- The street starts at night when the visitor's clock says 7pm to 6am. "Make it day" still works.
+- "The 30-second version" button under the intro opens a card for recruiters: photo, pitch, three projects, resume and contact.
+- A street passport in the controls collects five stamps in the visitor's browser: walk the street, meet every dog, find the cat, poke Dev, leave a note.
+- On phones the winter lights hang a little lower, below the new button.
+- Checked on desktop and phone sizes. The "Walked the street" and "Left a note" stamps were not triggered by hand.
+
 ### 2026-12-18: Street extras
 
 - Hidden secrets: the Konami code sends a cat across the street, poking Dev five times makes him talk, and petting all five dogs gives them party hats.

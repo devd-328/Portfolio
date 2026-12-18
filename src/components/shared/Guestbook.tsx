@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { GuestNote } from "@/lib/guestbook";
+import { stamp } from "@/lib/passport";
 
 const fieldClass =
     "rounded-none border-4 border-plum bg-white text-lg text-plum shadow-none focus-visible:ring-0 focus-visible:outline-4 focus-visible:outline-solid focus-visible:outline-scarf md:text-lg";
@@ -28,6 +29,7 @@ export default function Guestbook({ notes }: { notes: GuestNote[] }) {
             if (!response.ok) throw new Error((await response.json().catch(() => null))?.error);
             form.reset();
             setStatus("sent");
+            stamp("note");
         } catch (failure) {
             setError((failure instanceof Error && failure.message) || "Your note did not stick. Try again later.");
             setStatus("failed");
