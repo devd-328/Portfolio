@@ -2,6 +2,11 @@
 
 ## Change log
 
+### 2026-12-18: Street seasons
+
+- The street decorates itself for the visitor's season: winter lights strung across the street, spring petals, summer butterflies, autumn leaves. The seasons flip for visitors in the southern hemisphere.
+- Checked all four seasons by forcing the date locally, on desktop and phone sizes. They stop moving with reduced motion.
+
 ### 2026-12-18: Street weather
 
 - The street shows the visitor's weather: rain, snow, storm, fog or clouds. The location comes from Vercel's IP headers and the weather from Open-Meteo (free, no key). It falls back to Karachi locally.

@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
         const response = await fetch(url, { next: { revalidate: 900 } });
         if (!response.ok) return NextResponse.json(null);
         const { current } = await response.json();
-        const weather: Weather = { kind: kindOf(current.weather_code), temp: Math.round(current.temperature_2m), city };
+        const weather: Weather = { kind: kindOf(current.weather_code), temp: Math.round(current.temperature_2m), city, south: lat < 0 };
         return NextResponse.json(weather, { headers: { "Cache-Control": "private, max-age=900" } });
     } catch {
         return NextResponse.json(null); // The street stays clear

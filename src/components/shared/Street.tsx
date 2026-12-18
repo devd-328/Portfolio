@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 import { DOG_PHOTOS } from "@/content/dogs";
 import { FEATURED_PROJECTS } from "@/content/featured-projects";
 import { createWalk, type StreetView } from "@/lib/street-walk";
-import type { Weather } from "@/lib/weather";
+import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
 
 interface StreetProps {
@@ -129,6 +129,13 @@ const GLOOM: Partial<Record<Weather["kind"], string>> = {
     fog: "bg-cream opacity-45",
 };
 
+// Things drifting across the sky. Winter has lights strung along the street instead.
+const SEASON_SKY: Partial<Record<Season, string>> = {
+    spring: "season-petals motion-safe:animate-[petals_9s_steps(90)_infinite]",
+    summer: "season-butterflies motion-safe:animate-[butterflies_16s_steps(160)_infinite]",
+    autumn: "season-leaves motion-safe:animate-[leaves_8s_steps(80)_infinite]",
+};
+
 const buttonClass =
     "pixel-border inline-flex min-h-12 cursor-pointer touch-none items-center px-4 font-medium text-plum select-none focus-visible:outline-cream";
 
@@ -140,7 +147,7 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
     const [petted, setPetted] = useState<number[]>([]); // Dog indexes
     const [shownDog, setShownDog] = useState<number | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
-    const [today, setToday] = useState("");
+    const [today, setToday] = useState<Date | null>(null);
 
     useEffect(() => {
         const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
@@ -150,7 +157,7 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
 
     // Set after loading, so the date is the visitor's own and not the server's
     useEffect(() => {
-        const day = new Date().toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+        const day = new Date();
         fetch("/api/weather")
             .then((response) => response.json())
             .then(setWeather)
@@ -158,6 +165,7 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
             .finally(() => setToday(day));
     }, []);
 
+    const season = today && seasonOf(today.getMonth(), weather?.south);
     const stop = STOPS[view.stop];
     const image = stop.name === "Tea stall" ? photoUrl : stop.image;
     const isLastStop = view.stop === STOPS.length - 1;
@@ -237,6 +245,12 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                         className="absolute top-[303px] left-[678px] h-[66px] w-[36px] motion-safe:animate-[steam_0.9s_step-end_infinite]"
                         style={pixelArt("steam")}
                     />
+                    {season === "winter" && (
+                        <div aria-hidden="true" className="absolute inset-x-0 top-[140px] h-[30px]">
+                            <div className="season-lights absolute inset-0" />
+                            <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
+                        </div>
+                    )}
                     {SIGNS.map((sign) => (
                         <span
                             key={sign.name}
@@ -294,6 +308,10 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                         style={{ ...pixelArt("dev-sheet"), transform: "translateX(474px)" }}
                     />
                 </div>
+
+                {season && SEASON_SKY[season] && (
+                    <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", SEASON_SKY[season])} />
+                )}
 
                 {weather && (
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 [image-rendering:pixelated]">
@@ -365,7 +383,7 @@ export default function Street({ photoUrl, resumeUrl }: StreetProps) {
                     </p>
                     {today && (
                         <p className="pixel-border bg-cream px-3 py-1.5 text-plum md:ml-auto">
-                            {today}
+                            {today.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}
                             {weather &&
                                 ` · ${weather.temp}°C, ${WEATHER_WORDS[weather.kind]}${weather.city ? ` in ${weather.city}` : ""}`}
                         </p>
