@@ -47,7 +47,7 @@ I also checked the site the way a keyboard or screen reader user would. Someone 
 
 ## What measuring it taught me
 
-I ran Google's Lighthouse on the live site. Accessibility, best practices and SEO all scored 100. Speed on a phone scored 65, which surprised me.
+I ran Google's Lighthouse on the live site. Accessibility, best practices and SEO all scored 100. Speed on a phone scored 65.
 
 The cause was my own night mode. At night, the street only turned dark after all the JavaScript had loaded, so phones showed the day sky first and the night sky arrived late. Now a tiny script decides it's night before the page appears and starts downloading the night pictures straight away. I also stopped loading things the public pages never use, like the pop-up notifications that only my admin pages need.
 
