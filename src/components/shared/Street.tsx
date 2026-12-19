@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { AnimeCorner } from "./AnimeCorner";
 import { NightCart } from "./NightCart";
 import { Passport } from "./Passport";
+import { Postcard } from "./Postcard";
 import { RecruiterCard } from "./RecruiterCard";
 import { ResumeScroll } from "./ResumeScroll";
 
@@ -486,6 +487,16 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         {view.dark ? "Make it day" : "Make it night"}
                     </button>
                     <Passport className={cn(buttonClass, "bg-cream")} />
+                    <Postcard
+                        scene={sceneRef}
+                        className={cn(buttonClass, "bg-cream disabled:cursor-wait")}
+                        info={{
+                            date: (today ?? new Date()).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }),
+                            weather: weather
+                                ? `${weather.temp}°C, ${WEATHER_WORDS[weather.kind]}${weather.city ? ` in ${weather.city}` : ""}`
+                                : "",
+                        }}
+                    />
                     <p role="status">
                         Dogs petted: {petted.length} of {DOGS.length}
                     </p>
