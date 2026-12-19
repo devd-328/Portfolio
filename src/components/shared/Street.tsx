@@ -8,7 +8,10 @@ import { FEATURED_PROJECTS } from "@/content/featured-projects";
 import type { Repo } from "@/lib/github";
 import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
+import { stamp } from "@/lib/passport";
 import { cn } from "@/lib/utils";
+import { Passport } from "./Passport";
+import { RecruiterCard } from "./RecruiterCard";
 import { ResumeScroll } from "./ResumeScroll";
 
 interface StreetProps {
@@ -159,8 +162,13 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const pokes = useRef(0);
 
     useEffect(() => {
-        const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), setView);
+        const walk = createWalk(sceneRef.current!, STOPS.map((stop) => stop.x), (next) => {
+            setView(next);
+            if (next.stop === STOPS.length - 1) stamp("walk");
+        });
         walkRef.current = walk;
+        const hour = new Date().getHours(); // The visitor's own clock
+        if (hour >= 19 || hour < 6) walk.toggleNight();
         return walk.destroy;
     }, []);
 
@@ -171,6 +179,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
             if (typed.join() !== KONAMI.join()) return;
             typed = [];
             setCat(true);
+            stamp("cat");
             setTimeout(() => setCat(false), 4000);
         };
         window.addEventListener("keydown", listen);
@@ -195,6 +204,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const bubblePhoto = DOG_PHOTOS.find((photo) => photo.src === bubbleDog?.photo);
 
     const pet = (dog: number) => {
+        if (!petted.includes(dog) && petted.length === DOGS.length - 1) stamp("dogs");
         setPetted((dogs) => (dogs.includes(dog) ? dogs : [...dogs, dog]));
         setShownDog((shown) => (shown === dog ? null : dog));
     };
@@ -205,6 +215,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
         if (dev && ++pokes.current === 5) {
             pokes.current = 0;
             setDevSays(new DOMMatrix(getComputedStyle(dev).transform).m41 + 36);
+            stamp("poke");
             setTimeout(() => setDevSays(null), 3500);
             return;
         }
@@ -275,7 +286,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         style={pixelArt("steam")}
                     />
                     {season === "winter" && (
-                        <div aria-hidden="true" className="absolute inset-x-0 top-[140px] h-[30px]">
+                        <div aria-hidden="true" className="absolute inset-x-0 top-[206px] h-[30px] md:top-[140px]">
                             <div className="season-lights absolute inset-0" />
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
@@ -417,6 +428,18 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
                         built.
                     </p>
+                    <RecruiterCard photoUrl={photoUrl} resumeUrl={resumeUrl}>
+                        <button
+                            type="button"
+                            tabIndex={view.intro ? undefined : -1}
+                            className={cn(
+                                "pixel-button mt-4 cursor-pointer bg-cream text-plum focus-visible:outline-cream",
+                                view.intro && "pointer-events-auto"
+                            )}
+                        >
+                            <span className="max-md:hidden">In a hurry? </span>The 30-second version
+                        </button>
+                    </RecruiterCard>
                 </div>
             </section>
 
@@ -454,6 +477,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     >
                         {view.dark ? "Make it day" : "Make it night"}
                     </button>
+                    <Passport className={cn(buttonClass, "bg-cream")} />
                     <p role="status">
                         Dogs petted: {petted.length} of {DOGS.length}
                     </p>
