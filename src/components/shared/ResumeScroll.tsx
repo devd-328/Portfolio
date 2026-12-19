@@ -12,7 +12,6 @@ const SECTIONS = [
     {
         heading: "Work",
         lines: [
-            "Frontend AI engineering intern, FlyRank AI",
             "Founder, ConnectSquare",
             "Web developer, TEDxSMIU, May to November 2026",
             "Trainee sales executive, HumanTek, May to July 2025",

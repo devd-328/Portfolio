@@ -10,7 +10,7 @@ import { FEATURED_PROJECTS } from "@/content/featured-projects";
 // Only facts already confirmed in brain/05-CONTENT.md and shown elsewhere on the site
 const PROOF = [
     { big: "5", small: "live products on this street" },
-    { big: "FlyRank AI", small: "frontend AI engineering intern" },
+    { big: "2", small: "student tech groups I help run" },
     { big: "Founder", small: "of ConnectSquare" },
     { big: String(EVENTS.length), small: "tech events I've worked at" },
 ];
@@ -24,7 +24,7 @@ const BEST = [
 const WHY = [
     "I finish what I start. Every shop on this street is a real, running product, not a mockup.",
     "I moved from Umerkot to Karachi for computer science, and I've been building ever since.",
-    "I take on more, not less: an AI internship, founding ConnectSquare and two student tech groups, all while studying.",
+    "I take on more, not less: founding ConnectSquare, running two student tech groups and working tech events, all while studying.",
 ];
 
 /** The whole street in 30 seconds, for anyone who has no time to walk it */

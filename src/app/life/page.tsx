@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { StreetScene } from "@/components/shared/StreetScene";
 import { DOG_PHOTOS } from "@/content/dogs";
-import { ANIMAL_PHOTOS, HOBBIES, KFC_PHOTOS } from "@/content/life";
+import { ANIMAL_PHOTOS, ANIME, HOBBIES, KFC_PHOTOS } from "@/content/life";
 
 const description =
-    "Life outside code for Dev Das: the dogs and other animals met along the way, a deep love of KFC, photography, cooking and music.";
+    "Life outside code for Dev Das: the dogs and other animals met along the way, a deep love of KFC, a lot of anime, photography, cooking and music.";
 
 export const metadata: Metadata = {
     title: "Life",
@@ -64,6 +64,23 @@ export default function LifePage() {
                         Good day, bad day, deadline day: it ends at KFC. Same order, same happiness, every time.
                     </p>
                     <Gallery photos={KFC_PHOTOS} />
+                </div>
+            </section>
+
+            <section className="bg-night py-24 text-cream">
+                <div className="mx-auto max-w-[1228px] px-6">
+                    <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">Anime, a lot of it</h2>
+                    <p className="mt-5 max-w-[56ch] text-xl">
+                        I watch a lot of anime. These are my top eight.
+                    </p>
+                    <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {ANIME.map((title, i) => (
+                            <li key={title} className="pixel-border flex min-h-32 flex-col justify-between bg-cream p-4 text-plum">
+                                <span className="font-pixel text-[40px] leading-none text-truck">#{i + 1}</span>
+                                <span className="mt-3 text-xl leading-snug font-medium">{title}</span>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </section>
 

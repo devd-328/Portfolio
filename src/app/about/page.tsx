@@ -33,7 +33,6 @@ export const revalidate = 60;
 
 const experience = [
     { name: "ConnectSquare", role: "Founder. Events and volunteering for Pakistani students" },
-    { name: "FlyRank AI", role: "Frontend AI engineering intern" },
     { name: "Google Developer Groups on Campus, SZABIST", role: "Core team member", when: "November 2026 to now" },
     {
         name: "AWS Student Builder Group, SZABIST",
@@ -104,8 +103,7 @@ export default async function AboutPage() {
                     </p>
                     <p>
                         I work mostly with React, Next.js, TypeScript, Node.js and Supabase, and I connect AI services
-                        like Claude, Gemini and Groq to real products. At FlyRank AI I worked on AI features as part of
-                        a professional team.
+                        like Claude, Gemini and Groq to real products.
                     </p>
                     <p>
                         I also started ConnectSquare, which helps Pakistani students find events and opportunities.

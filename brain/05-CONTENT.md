@@ -4,10 +4,11 @@
 
 - Computer science student at SZABIST University, Karachi, 2023 to 2027. School in Umerkot until 2023.
 - Looking for a developer job and open to freelance work.
+- Watches a lot of anime. Top eight: Demon Slayer, Attack on Titan, Jujutsu Kaisen, Hunter x Hunter, Death Note, Vinland Saga, Solo Leveling, Mushoku Tensei: Jobless Reincarnation.
 - Does not have a dog. Meets dogs on the street and has photos. Loves KFC ("an emotion"). Hobbies: photography, cooking, music.
 - Courses: Google Cybersecurity Professional Certificate, Google AI Essentials, GirlScript Summer of Code 2024 Extended.
 - Certificates also include Google Prompting Essentials and Postman API Fundamentals Student Expert.
-- Founder of ConnectSquare. Frontend AI engineering intern at FlyRank AI, dates [TBD].
+- Founder of ConnectSquare. Dev did not complete the FlyRank AI internship, so it is not mentioned anywhere on the site.
 - Core team at Google Developer Groups on Campus and AWS Student Builder Group, SZABIST, since November 2026. Web developer at TEDxSMIU, May to November 2026.
 - Trainee Sales Executive, HumanTek, May to July 2025.
 - Volunteering: +92 Disrupt 2025, Slush'D Karachi 2025 (Katalyst Labs), CONNEX'25 (PSTD), Destination Imagination 2026 (Streams International Academy), KhiNext'26 core team.
@@ -35,6 +36,5 @@ The dogs section and the park button on the street then appear by themselves.
 | What | Needed for |
 |---|---|
 | Whether Al Lateef Shinwari, Mamasako or Strydex was client work. Dev ran the projects file, which shows all three | Before launch |
-| Dates of the FlyRank AI internship | Any time |
 | Photos of events and hobbies. Dogs, other animals and KFC are done | Any time |
 | Review of the first blog post, and whether the university fees project was a team project | Before launch |
