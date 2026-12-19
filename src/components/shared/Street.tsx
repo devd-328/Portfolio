@@ -11,6 +11,7 @@ import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { stamp } from "@/lib/passport";
 import { cn } from "@/lib/utils";
 import { AnimeCorner } from "./AnimeCorner";
+import { NightCart } from "./NightCart";
 import { Passport } from "./Passport";
 import { RecruiterCard } from "./RecruiterCard";
 import { ResumeScroll } from "./ResumeScroll";
@@ -288,7 +289,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     />
                     {season === "winter" && (
                         <div aria-hidden="true" className="absolute inset-x-0 top-[206px] h-[30px] md:top-[140px]">
-                            <div className="season-lights absolute inset-0" />
+                            <div className={cn("absolute inset-0", view.dark ? "season-lights-night" : "season-lights")} />
                             <div className="season-lights-blink absolute inset-0 opacity-0 motion-safe:animate-[blink_1.6s_step-end_infinite]" />
                         </div>
                     )}
@@ -313,6 +314,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                             {building.name}
                         </a>
                     )}
+                    <NightCart dark={view.dark} goTo={(place) => walkRef.current?.goTo(place)} />
                     <AnimeCorner
                         reveal={(place) => walkRef.current?.reveal(place)}
                         goTo={(place) => walkRef.current?.goTo(place)}
@@ -443,7 +445,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                                 view.intro && "pointer-events-auto"
                             )}
                         >
-                            <span className="max-md:hidden">In a hurry? </span>The 30-second version
+                            <span className="max-md:hidden">In a hurry?&nbsp;</span>The 30-second version
                         </button>
                     </RecruiterCard>
                 </div>
