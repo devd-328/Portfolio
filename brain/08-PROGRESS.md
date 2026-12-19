@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-19: Night cart and night lights
+
+- A fried chicken cart appears by the campfire only at night. Tapping it walks Dev over and shows "Good day, bad day, deadline day: it ends at KFC."
+- The winter lights use a lighter wire at night, so the strand shows on the dark sky.
+- Fixed the missing space in "In a hurry? The 30-second version" on wide screens.
+- Checked at night on desktop and phone sizes.
+
 ### 2026-12-19: FlyRank removed, anime added
 
 - FlyRank AI is gone from the About page, the 30-second version and the resume scroll. Dev did not complete that internship. The uploaded resume PDF was not checked.
