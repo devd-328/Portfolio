@@ -7,6 +7,14 @@
 
 begin;
 
+-- Stops here, changing nothing, if ADMIN_EMAIL was not replaced. Run with the placeholder, nobody is admin.
+do $$
+begin
+  if position('@' in 'ADMIN_EMAIL') = 0 then
+    raise exception 'Replace ADMIN_EMAIL with the admin email first (every place it appears)';
+  end if;
+end $$;
+
 create or replace function public.is_admin() returns boolean
 language sql stable set search_path = '' as $$
   select coalesce(auth.jwt() ->> 'email', '') = 'ADMIN_EMAIL'
