@@ -6,6 +6,7 @@ export const STAMPS = [
     { id: "poke", name: "Annoyed Dev", hint: "Dev doesn't like being poked. Over and over." },
     { id: "note", name: "Left a note", hint: "Pin a note on the wall" },
     { id: "anime", name: "Anime fan", hint: "Fans will spot five things on the street" },
+    { id: "postcard", name: "Sent a postcard", hint: "Take a postcard of the street" },
 ] as const;
 
 export type StampId = (typeof STAMPS)[number]["id"];

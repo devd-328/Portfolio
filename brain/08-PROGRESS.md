@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-20: Postcard
+
+- "Take a postcard" in the street controls draws the street as it looks now (night, lights, signs, Dev, the dogs) into a 1200 x 630 pixel postcard, with a date and weather stamp, "Greetings from Dev's street" and devdas.tech. Visitors can download it, or share it where the browser allows sharing files (mostly phones).
+- It repaints from the page's own pictures, in `src/lib/postcard.ts`, so there is no new dependency.
+- A seventh passport stamp, "Sent a postcard".
+- Checked day and night, desktop and phone. Rain and snow on a postcard were not seen, though they use the same drawing as the sky.
+
 ### 2026-12-19: Night cart and night lights
 
 - A fried chicken cart appears by the campfire only at night. Tapping it walks Dev over and shows "Good day, bad day, deadline day: it ends at KFC."
