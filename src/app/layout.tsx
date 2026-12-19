@@ -99,6 +99,14 @@ export default function RootLayout({
       className={`${rubik.variable} ${jersey.variable} motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        {/* Night on the visitor's clock, decided before the street paints. Street.tsx uses the same rule. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var h=new Date().getHours();if(location.pathname!=="/"||(h<19&&h>=6))return;document.documentElement.setAttribute("data-start-night","");["sky-night","street-night"].forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="/pixel/"+n+".png";l.fetchPriority="high";document.head.appendChild(l)})})()`,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >

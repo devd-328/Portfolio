@@ -2,6 +2,14 @@
 
 ## Change log
 
+### 2026-12-20: Quality check
+
+- Lighthouse on devdas.tech: accessibility, best practices and SEO 100 on phone and desktop. Speed 95 on desktop, 65 on a phone at night.
+- All 29 sitemap pages load and 99 of 100 links work. LinkedIn answers 999 to checkers only.
+- Fixed: night visitors waited for the JavaScript before the sky turned dark, so they saw a flash of day and the largest picture came late. A script in the page head now starts the night and fetches its pictures first.
+- Fixed: keyboard and screen reader visitors passed 16 street stops before "The 30-second version". It is now the first stop after the header.
+- Not fixed, small: one project picture is 12 KB larger than needed, and Vercel's own analytics scripts have short caching.
+
 ### 2026-12-20: Postcard
 
 - "Take a postcard" in the street controls draws the street as it looks now (night, lights, signs, Dev, the dogs) into a 1200 x 630 pixel postcard, with a date and weather stamp, "Greetings from Dev's street" and devdas.tech. Visitors can download it, or share it where the browser allows sharing files (mostly phones).
