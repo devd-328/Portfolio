@@ -67,7 +67,7 @@ export default function LifePage() {
                 </div>
             </section>
 
-            <section className="bg-night py-24 text-cream">
+            <section id="anime" className="bg-night py-24 text-cream">
                 <div className="mx-auto max-w-[1228px] px-6">
                     <h2 className="text-[clamp(48px,5vw,68px)] leading-[1.1]">Anime, a lot of it</h2>
                     <p className="mt-5 max-w-[56ch] text-xl">

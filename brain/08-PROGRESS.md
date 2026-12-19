@@ -2,6 +2,13 @@
 
 ## Change log
 
+### 2026-12-19: FlyRank removed, anime added
+
+- FlyRank AI is gone from the About page, the 30-second version and the resume scroll. Dev did not complete that internship. The uploaded resume PDF was not checked.
+- The Life page has an "Anime, a lot of it" section with Dev's top eight.
+- The street has an anime kiosk in the park with the same top eight, and five fan nods drawn as everyday things, not characters: a black notebook on the bench, a checkered cloth on the tea stall, a scouts poster on a lamp post, a fishing rod by the sea, and the boat sailing west. Finding all five gives the new "Anime fan" passport stamp.
+- Checked on desktop and phone sizes, day and night.
+
 ### 2026-12-19: Clock sky, 30-second version, passport
 
 - The street starts at night when the visitor's clock says 7pm to 6am. "Make it day" still works.
