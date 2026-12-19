@@ -10,6 +10,7 @@ import { createWalk, type StreetView } from "@/lib/street-walk";
 import { seasonOf, type Season, type Weather } from "@/lib/weather";
 import { stamp } from "@/lib/passport";
 import { cn } from "@/lib/utils";
+import { AnimeCorner } from "./AnimeCorner";
 import { Passport } from "./Passport";
 import { RecruiterCard } from "./RecruiterCard";
 import { ResumeScroll } from "./ResumeScroll";
@@ -312,6 +313,11 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                             {building.name}
                         </a>
                     )}
+                    <AnimeCorner
+                        reveal={(place) => walkRef.current?.reveal(place)}
+                        goTo={(place) => walkRef.current?.goTo(place)}
+                        dark={view.dark}
+                    />
                     {SIGNS.map((sign) => (
                         <span
                             key={sign.name}

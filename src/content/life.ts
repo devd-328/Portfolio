@@ -28,3 +28,15 @@ export const HOBBIES = [
     { name: "Cooking", text: "I like trying recipes and making food for the people around me." },
     { name: "Music", text: "Always something playing, whether I'm coding, travelling or cooking." },
 ];
+
+/** Dev's top anime, in his order. Titles only: no character art, which belongs to the studios. */
+export const ANIME = [
+    "Demon Slayer",
+    "Attack on Titan",
+    "Jujutsu Kaisen",
+    "Hunter x Hunter",
+    "Death Note",
+    "Vinland Saga",
+    "Solo Leveling",
+    "Mushoku Tensei: Jobless Reincarnation",
+];
