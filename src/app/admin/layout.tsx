@@ -19,6 +19,7 @@ import {
     Edit3,
     MessageSquare,
 } from "lucide-react";
+import { Toaster } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -75,7 +76,12 @@ export default function AdminLayout({
     };
 
     if (pathname === "/admin/login") {
-        return <div className="admin min-h-screen bg-sand">{children}</div>;
+        return (
+            <div className="admin min-h-screen bg-sand">
+                {children}
+                <Toaster richColors position="top-right" />
+            </div>
+        );
     }
 
     return (
@@ -174,6 +180,8 @@ export default function AdminLayout({
             <main className="flex-1 overflow-auto p-4 md:p-8">
                 {children}
             </main>
+            {/* Only admin shows toasts, so the public site doesn't load them */}
+            <Toaster richColors position="top-right" />
         </div>
     );
 }

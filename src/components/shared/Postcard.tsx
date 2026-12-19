@@ -3,7 +3,7 @@
 import { useState, type RefObject } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { stamp } from "@/lib/passport";
-import { drawPostcard, type PostcardInfo } from "@/lib/postcard";
+import type { PostcardInfo } from "@/lib/postcard";
 
 const FILE = "postcard-from-devs-street.png";
 
@@ -18,6 +18,7 @@ export function Postcard({ scene, info, className }: { scene: RefObject<HTMLElem
         setFailed(false);
         try {
             await document.fonts.ready; // The pixel font must be in before the canvas writes with it
+            const { drawPostcard } = await import("@/lib/postcard"); // Loaded on the first tap, not with the page
             const blob = await drawPostcard(scene.current!, info);
             setCard({ blob, url: URL.createObjectURL(blob) });
             stamp("postcard");
