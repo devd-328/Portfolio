@@ -170,8 +170,9 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
             if (next.stop === STOPS.length - 1) stamp("walk");
         });
         walkRef.current = walk;
-        const hour = new Date().getHours(); // The visitor's own clock
+        const hour = new Date().getHours(); // The visitor's own clock, the same rule as the script in layout.tsx
         if (hour >= 19 || hour < 6) walk.toggleNight();
+        document.documentElement.removeAttribute("data-start-night"); // The walk paints the night from here on
         return walk.destroy;
     }, []);
 
@@ -271,6 +272,34 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     className="absolute inset-0 bg-night bg-bottom-left bg-repeat-x opacity-0"
                     style={pixelArt("sky-night")}
                 />
+
+                {/* First in the page, so keyboard and screen reader visitors reach the 30-second version before the street */}
+                <div
+                    data-part="intro"
+                    className={cn(
+                        "pointer-events-none relative z-10 mx-auto max-w-[1228px] px-6 pt-24 transition-opacity duration-400 md:pt-20",
+                        view.dark ? "text-cream" : "text-plum",
+                        !view.intro && "opacity-0"
+                    )}
+                >
+                    <h1 className="text-[clamp(42px,6vw,84px)] leading-[0.95]">I&apos;m Dev. Walk my street.</h1>
+                    <p className="mt-2 text-xl">
+                        Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
+                        built.
+                    </p>
+                    <RecruiterCard photoUrl={photoUrl} resumeUrl={resumeUrl}>
+                        <button
+                            type="button"
+                            tabIndex={view.intro ? undefined : -1}
+                            className={cn(
+                                "pixel-button mt-4 cursor-pointer bg-cream text-plum focus-visible:outline-cream",
+                                view.intro && "pointer-events-auto"
+                            )}
+                        >
+                            <span className="max-md:hidden">In a hurry?&nbsp;</span>The 30-second version
+                        </button>
+                    </RecruiterCard>
+                </div>
 
                 {/* The starting transforms match createWalk, so nothing jumps when it loads */}
                 <div
@@ -425,31 +454,6 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     />
                 )}
 
-                <div
-                    className={cn(
-                        "pointer-events-none relative mx-auto max-w-[1228px] px-6 pt-24 transition-opacity duration-400 md:pt-20",
-                        view.dark ? "text-cream" : "text-plum",
-                        !view.intro && "opacity-0"
-                    )}
-                >
-                    <h1 className="text-[clamp(42px,6vw,84px)] leading-[0.95]">I&apos;m Dev. Walk my street.</h1>
-                    <p className="mt-2 text-xl">
-                        Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
-                        built.
-                    </p>
-                    <RecruiterCard photoUrl={photoUrl} resumeUrl={resumeUrl}>
-                        <button
-                            type="button"
-                            tabIndex={view.intro ? undefined : -1}
-                            className={cn(
-                                "pixel-button mt-4 cursor-pointer bg-cream text-plum focus-visible:outline-cream",
-                                view.intro && "pointer-events-auto"
-                            )}
-                        >
-                            <span className="max-md:hidden">In a hurry?&nbsp;</span>The 30-second version
-                        </button>
-                    </RecruiterCard>
-                </div>
             </section>
 
             <section

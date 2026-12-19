@@ -363,6 +363,16 @@ body:has(.admin) h3 {
 /* The winter lights after dark: a lighter wire, so the strand shows on the night sky */
 .season-lights-night { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='30' shape-rendering='crispEdges'%3E%3Cg fill='%23C9A9B4'%3E%3Crect x='0' y='3' width='15' height='3'/%3E%3Crect x='15' y='6' width='15' height='3'/%3E%3Crect x='30' y='9' width='36' height='3'/%3E%3Crect x='66' y='6' width='15' height='3'/%3E%3Crect x='81' y='3' width='15' height='3'/%3E%3C/g%3E%3Crect x='9' y='6' width='6' height='9' fill='%23F9CF6B'/%3E%3Crect x='45' y='12' width='6' height='9' fill='%23E8705A'/%3E%3Crect x='78' y='9' width='6' height='9' fill='%23FFF3D6'/%3E%3C/svg%3E"); }
 
+/* Night visitors: the script in layout.tsx sets data-start-night before the page paints,
+   so the street starts dark instead of flashing day until the JavaScript loads */
+html[data-start-night] [data-part="night-sky"],
+html[data-start-night] [data-part="night"] {
+  opacity: 1;
+}
+html[data-start-night] [data-part="intro"] {
+  color: var(--color-cream);
+}
+
 @keyframes rain {
   to { background-position: -24px 96px; }
 }
