@@ -426,41 +426,52 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     />
                 </div>
 
-                {/* Phones only: the stop's card hangs in the sky above the shop, since the card below the buttons is off screen there */}
+                {/* The stop's card hangs in the sky above the shop, where the walker is already looking */}
                 <div
                     aria-live="polite"
                     className={cn(
-                        "pixel-border absolute inset-x-4 bottom-[270px] z-10 bg-cream p-3 text-plum transition-opacity duration-300 md:hidden",
+                        "pixel-border absolute inset-x-4 bottom-[270px] z-10 bg-cream p-3 text-plum transition-opacity duration-300 md:inset-x-auto md:bottom-[320px] md:left-1/2 md:flex md:w-[640px] md:-translate-x-1/2 md:items-center md:gap-4",
                         (view.intro || view.walking) && "pointer-events-none opacity-0"
                     )}
                     onClick={(event) => event.stopPropagation()} // Reading the card should not walk Dev under it
                 >
-                    <h2 className="font-pixel text-[30px] leading-[30px]">{stop.name}</h2>
-                    <p className="mt-1 text-base leading-snug">{stop.text}</p>
-                    {(stop.link || stop.story) && (
-                        <div className="mt-3 flex flex-wrap gap-3">
-                            {stop.link && (
-                                <Link
-                                    href={stop.link.href}
-                                    target={stop.link.href.startsWith("http") ? "_blank" : undefined}
-                                    rel="noopener noreferrer"
-                                    tabIndex={view.intro || view.walking ? -1 : undefined}
-                                    className="pixel-border inline-flex min-h-11 items-center bg-truck px-3 text-base font-medium text-white"
-                                >
-                                    {stop.link.label}
-                                </Link>
-                            )}
-                            {stop.story && (
-                                <Link
-                                    href={stop.story}
-                                    tabIndex={view.intro || view.walking ? -1 : undefined}
-                                    className="pixel-border inline-flex min-h-11 items-center bg-cream px-3 text-base font-medium text-plum"
-                                >
-                                    How I built it
-                                </Link>
-                            )}
-                        </div>
+                    {stop.image && (
+                        <Image
+                            src={stop.image}
+                            alt=""
+                            width={160}
+                            height={100}
+                            className="pixel-border hidden h-[100px] w-[160px] shrink-0 object-cover object-top md:block"
+                        />
                     )}
+                    <div className="min-w-0">
+                        <h2 className="font-pixel text-[30px] leading-[30px]">{stop.name}</h2>
+                        <p className="mt-1 text-base leading-snug">{stop.text}</p>
+                        {(stop.link || stop.story) && (
+                            <div className="mt-3 flex flex-wrap gap-3">
+                                {stop.link && (
+                                    <Link
+                                        href={stop.link.href}
+                                        target={stop.link.href.startsWith("http") ? "_blank" : undefined}
+                                        rel="noopener noreferrer"
+                                        tabIndex={view.intro || view.walking ? -1 : undefined}
+                                        className="pixel-border inline-flex min-h-11 items-center bg-truck px-3 text-base font-medium text-white"
+                                    >
+                                        {stop.link.label}
+                                    </Link>
+                                )}
+                                {stop.story && (
+                                    <Link
+                                        href={stop.story}
+                                        tabIndex={view.intro || view.walking ? -1 : undefined}
+                                        className="pixel-border inline-flex min-h-11 items-center bg-cream px-3 text-base font-medium text-plum"
+                                    >
+                                        How I built it
+                                    </Link>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
 
                 {season && SEASON_SKY[season] && (
@@ -550,12 +561,12 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     )}
                 </div>
 
-                {/* On phones the sky card above takes over once the intro has gone */}
+                {/* The sky card above takes over once the intro has gone */}
                 <div
                     aria-live="polite"
                     className={cn(
                         "pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum",
-                        !view.intro && "max-md:hidden"
+                        !view.intro && "hidden"
                     )}
                 >
                     {image && (
