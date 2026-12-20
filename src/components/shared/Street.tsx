@@ -88,6 +88,12 @@ const STOPS: Stop[] = [
         link: { label: "See my community work", href: "#community" },
     },
     {
+        x: 1200,
+        name: "Anime corner",
+        text: "I watch a lot of anime. Here are my top eight. Fans might spot a few more things on the street.",
+        link: { label: "See my top eight", href: "#anime-kiosk" },
+    },
+    {
         x: 1246,
         name: "The park",
         text: "I don't have a dog of my own, so I say hello to every one I meet. Did you pet all five?",
@@ -455,6 +461,13 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                                         target={stop.link.href.startsWith("http") ? "_blank" : undefined}
                                         rel="noopener noreferrer"
                                         tabIndex={view.intro || view.walking ? -1 : undefined}
+                                        onClick={(event) => {
+                                            // A link to a button on the street, like the anime kiosk, presses that button
+                                            const button = stop.link?.href.startsWith("#") && document.querySelector(stop.link.href);
+                                            if (!(button instanceof HTMLButtonElement)) return;
+                                            event.preventDefault();
+                                            button.click();
+                                        }}
                                         className="pixel-border inline-flex min-h-11 items-center bg-truck px-3 text-base font-medium text-white"
                                     >
                                         {stop.link.label}
