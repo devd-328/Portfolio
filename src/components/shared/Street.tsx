@@ -88,6 +88,12 @@ const STOPS: Stop[] = [
         link: { label: "See my community work", href: "#community" },
     },
     {
+        x: 1200,
+        name: "Anime corner",
+        text: "I watch a lot of anime. Here are my top eight. Fans might spot a few more things on the street.",
+        link: { label: "See my top eight", href: "#anime-kiosk" },
+    },
+    {
         x: 1246,
         name: "The park",
         text: "I don't have a dog of my own, so I say hello to every one I meet. Did you pet all five?",
@@ -155,7 +161,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const sceneRef = useRef<HTMLElement>(null);
     const rightRef = useRef<HTMLButtonElement>(null);
     const walkRef = useRef<ReturnType<typeof createWalk>>(null);
-    const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true });
+    const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true, walking: false });
     const [petted, setPetted] = useState<number[]>([]); // Dog indexes
     const [shownDog, setShownDog] = useState<number | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
@@ -426,6 +432,61 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     />
                 </div>
 
+                {/* The stop's card hangs in the sky above the shop, where the walker is already looking */}
+                <div
+                    aria-live="polite"
+                    className={cn(
+                        "pixel-border absolute inset-x-4 bottom-[270px] z-10 bg-cream p-3 text-plum transition-opacity duration-300 md:inset-x-auto md:bottom-[320px] md:left-1/2 md:flex md:w-[640px] md:-translate-x-1/2 md:items-center md:gap-4",
+                        (view.intro || view.walking) && "pointer-events-none opacity-0"
+                    )}
+                    onClick={(event) => event.stopPropagation()} // Reading the card should not walk Dev under it
+                >
+                    {stop.image && (
+                        <Image
+                            src={stop.image}
+                            alt=""
+                            width={160}
+                            height={100}
+                            className="pixel-border hidden h-[100px] w-[160px] shrink-0 object-cover object-top md:block"
+                        />
+                    )}
+                    <div className="min-w-0">
+                        <h2 className="font-pixel text-[30px] leading-[30px]">{stop.name}</h2>
+                        <p className="mt-1 text-base leading-snug">{stop.text}</p>
+                        {(stop.link || stop.story) && (
+                            <div className="mt-3 flex flex-wrap gap-3">
+                                {stop.link && (
+                                    <Link
+                                        href={stop.link.href}
+                                        target={stop.link.href.startsWith("http") ? "_blank" : undefined}
+                                        rel="noopener noreferrer"
+                                        tabIndex={view.intro || view.walking ? -1 : undefined}
+                                        onClick={(event) => {
+                                            // A link to a button on the street, like the anime kiosk, presses that button
+                                            const button = stop.link?.href.startsWith("#") && document.querySelector(stop.link.href);
+                                            if (!(button instanceof HTMLButtonElement)) return;
+                                            event.preventDefault();
+                                            button.click();
+                                        }}
+                                        className="pixel-border inline-flex min-h-11 items-center bg-truck px-3 text-base font-medium text-white"
+                                    >
+                                        {stop.link.label}
+                                    </Link>
+                                )}
+                                {stop.story && (
+                                    <Link
+                                        href={stop.story}
+                                        tabIndex={view.intro || view.walking ? -1 : undefined}
+                                        className="pixel-border inline-flex min-h-11 items-center bg-cream px-3 text-base font-medium text-plum"
+                                    >
+                                        How I built it
+                                    </Link>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+
                 {season && SEASON_SKY[season] && (
                     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", SEASON_SKY[season])} />
                 )}
@@ -513,9 +574,13 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     )}
                 </div>
 
+                {/* The sky card above takes over once the intro has gone */}
                 <div
                     aria-live="polite"
-                    className="pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum"
+                    className={cn(
+                        "pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum",
+                        !view.intro && "hidden"
+                    )}
                 >
                     {image && (
                         <Image

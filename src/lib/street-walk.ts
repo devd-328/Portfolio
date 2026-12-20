@@ -8,7 +8,7 @@ const START = 170;
 const DOG_GAP = 32;
 const STEP = 25;
 
-export type StreetView = { stop: number; dark: boolean; intro: boolean };
+export type StreetView = { stop: number; dark: boolean; intro: boolean; walking: boolean };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const ramp = (value: number, from: number, to: number) => clamp((value - from) / (to - from), 0, 1);
@@ -38,7 +38,7 @@ export function createWalk(scene: HTMLElement, stops: number[], onChange: (view:
     let frame: number | null = null;
     let lastTime = 0;
     let strides = 0;
-    let view: StreetView = { stop: 0, dark: false, intro: true };
+    let view: StreetView = { stop: 0, dark: false, intro: true, walking: false };
 
     // Night falls between two stops, so the menu never sits on a half-dark sky
     const nightness = () => (forcedNight === null ? ramp(x, 610, 700) : Number(forcedNight));
@@ -61,8 +61,13 @@ export function createWalk(scene: HTMLElement, stops: number[], onChange: (view:
         dog.toggleAttribute("data-idle", frame === null); // Wags its tail when it stops
         dev.style.filter = dog.style.filter = `brightness(${1 - dark * 0.25})`;
 
-        const next = { stop: nearestStop(stops, x), dark: dark > 0.5, intro: x < 300 };
-        if (next.stop !== view.stop || next.dark !== view.dark || next.intro !== view.intro) {
+        const next = { stop: nearestStop(stops, x), dark: dark > 0.5, intro: x < 300, walking: frame !== null };
+        if (
+            next.stop !== view.stop ||
+            next.dark !== view.dark ||
+            next.intro !== view.intro ||
+            next.walking !== view.walking
+        ) {
             view = next;
             onChange(view);
         }

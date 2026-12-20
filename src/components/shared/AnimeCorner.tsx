@@ -35,6 +35,7 @@ export function AnimeCorner({ reveal, goTo, dark }: { reveal: (place: number) =>
             <Dialog>
                 <DialogTrigger asChild>
                     <button
+                        id="anime-kiosk"
                         type="button"
                         className={cn(
                             "anime-kiosk absolute top-[330px] left-[3560px] h-[111px] w-[120px] cursor-pointer focus-visible:outline-cream",
