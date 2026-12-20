@@ -155,7 +155,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
     const sceneRef = useRef<HTMLElement>(null);
     const rightRef = useRef<HTMLButtonElement>(null);
     const walkRef = useRef<ReturnType<typeof createWalk>>(null);
-    const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true });
+    const [view, setView] = useState<StreetView>({ stop: 0, dark: false, intro: true, walking: false });
     const [petted, setPetted] = useState<number[]>([]); // Dog indexes
     const [shownDog, setShownDog] = useState<number | null>(null);
     const [weather, setWeather] = useState<Weather | null>(null);
@@ -426,6 +426,43 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     />
                 </div>
 
+                {/* Phones only: the stop's card hangs in the sky above the shop, since the card below the buttons is off screen there */}
+                <div
+                    aria-live="polite"
+                    className={cn(
+                        "pixel-border absolute inset-x-4 bottom-[270px] z-10 bg-cream p-3 text-plum transition-opacity duration-300 md:hidden",
+                        (view.intro || view.walking) && "pointer-events-none opacity-0"
+                    )}
+                    onClick={(event) => event.stopPropagation()} // Reading the card should not walk Dev under it
+                >
+                    <h2 className="font-pixel text-[30px] leading-[30px]">{stop.name}</h2>
+                    <p className="mt-1 text-base leading-snug">{stop.text}</p>
+                    {(stop.link || stop.story) && (
+                        <div className="mt-3 flex flex-wrap gap-3">
+                            {stop.link && (
+                                <Link
+                                    href={stop.link.href}
+                                    target={stop.link.href.startsWith("http") ? "_blank" : undefined}
+                                    rel="noopener noreferrer"
+                                    tabIndex={view.intro || view.walking ? -1 : undefined}
+                                    className="pixel-border inline-flex min-h-11 items-center bg-truck px-3 text-base font-medium text-white"
+                                >
+                                    {stop.link.label}
+                                </Link>
+                            )}
+                            {stop.story && (
+                                <Link
+                                    href={stop.story}
+                                    tabIndex={view.intro || view.walking ? -1 : undefined}
+                                    className="pixel-border inline-flex min-h-11 items-center bg-cream px-3 text-base font-medium text-plum"
+                                >
+                                    How I built it
+                                </Link>
+                            )}
+                        </div>
+                    )}
+                </div>
+
                 {season && SEASON_SKY[season] && (
                     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", SEASON_SKY[season])} />
                 )}
@@ -513,9 +550,13 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                     )}
                 </div>
 
+                {/* On phones the sky card above takes over once the intro has gone */}
                 <div
                     aria-live="polite"
-                    className="pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum"
+                    className={cn(
+                        "pixel-border flex min-h-[190px] flex-wrap items-center gap-x-7 gap-y-5 bg-cream p-5 text-plum",
+                        !view.intro && "max-md:hidden"
+                    )}
                 >
                     {image && (
                         <Image
