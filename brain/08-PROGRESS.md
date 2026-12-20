@@ -2,6 +2,12 @@
 
 ## Change log
 
+### 2026-12-20: Lighter public pages, second blog draft
+
+- Toasts load only in admin now, and the postcard drawing code loads on the first tap. The unused ThemeToggle is deleted. Home page JavaScript went from about 250 KB to 238 KB gzipped, measured on a local production build against the live site.
+- New draft `brain/drafts/walkable-street.md`, about building the street. Every fact in it is from what was built. The SQL to add it to the blog, unpublished, was given in chat, because it needs the admin email.
+- The university fees draft still waits for Dev's two personal notes.
+
 ### 2026-12-20: Quality check
 
 - Lighthouse on devdas.tech: accessibility, best practices and SEO 100 on phone and desktop. Speed 95 on desktop, 65 on a phone at night.

@@ -6,7 +6,6 @@ import { PageViewTracker } from "@/components/shared/PageViewTracker";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next"
-import { Toaster } from "sonner";
 
 const rubik = Rubik({
   variable: "--font-rubik",
@@ -152,7 +151,6 @@ export default function RootLayout({
           <Footer />
           <SpeedInsights />
           <Analytics />
-          <Toaster richColors position="top-right" />
         </ThemeProvider>
       </body>
     </html>
