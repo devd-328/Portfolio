@@ -44,11 +44,12 @@ export default function Navbar() {
     return (
         <header
             className={cn(
-                "text-plum",
+                // z-40: the open menu must sit above page sections that are themselves z-10
+                "z-40 text-plum",
                 // On the home page the header sits on the street's sky, which turns dark at night
                 pathname === "/"
-                    ? "absolute inset-x-0 top-0 z-10 transition-colors duration-700 [body:has([data-night])_&]:text-cream [html[data-start-night]_&]:text-cream"
-                    : "relative z-10 bg-marigold"
+                    ? "absolute inset-x-0 top-0 transition-colors duration-700 [body:has([data-night])_&]:text-cream [html[data-start-night]_&]:text-cream"
+                    : "relative bg-marigold"
             )}
         >
             <div className="relative mx-auto flex max-w-[1228px] items-center justify-between gap-x-8 px-6 py-4">
