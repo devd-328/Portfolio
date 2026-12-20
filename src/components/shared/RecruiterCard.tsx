@@ -32,7 +32,7 @@ export function RecruiterCard({ photoUrl, resumeUrl, children }: { photoUrl: str
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="pixel-border max-h-[90vh] max-w-2xl gap-0 overflow-y-auto rounded-none border-0 bg-cream p-0 text-plum shadow-none sm:rounded-none [&>button]:text-cream [&>button]:opacity-100">
+            <DialogContent className="pixel-border max-h-[90dvh] max-w-2xl gap-0 overflow-y-auto rounded-none border-0 bg-cream p-0 text-plum shadow-none sm:rounded-none [&>button]:text-cream [&>button]:opacity-100">
                 <div className="flex items-center gap-5 bg-plum p-6 text-cream sm:p-7">
                     <Image
                         src={photoUrl}
