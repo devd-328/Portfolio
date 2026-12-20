@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { format } from "date-fns";
+import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/supabase";
@@ -48,7 +49,7 @@ export default async function BlogPage() {
                         {blogs.map((blog) => (
                             <li
                                 key={blog.id}
-                                className="grid gap-x-8 gap-y-2 border-t-4 border-plum py-7 md:grid-cols-[180px_1fr]"
+                                className="grid gap-x-8 gap-y-2 border-t-4 border-plum py-7 md:grid-cols-[180px_1fr_280px]"
                             >
                                 <time dateTime={blog.created_at}>{format(new Date(blog.created_at), "d MMMM yyyy")}</time>
                                 <div>
@@ -62,6 +63,19 @@ export default async function BlogPage() {
                                     </h2>
                                     <p className="mt-2 max-w-[68ch]">{blog.excerpt}</p>
                                 </div>
+                                {blog.cover_image && (
+                                    // the title link already reaches the post, so the picture stays out of the tab order
+                                    <Link href={`/blog/${blog.slug}`} tabIndex={-1} aria-hidden="true" className="max-md:order-first">
+                                        <Image
+                                            src={blog.cover_image}
+                                            alt=""
+                                            width={560}
+                                            height={315}
+                                            sizes="(min-width: 768px) 280px, 100vw"
+                                            className="pixel-border aspect-video h-auto w-full object-cover transition-transform hover:-translate-y-1"
+                                        />
+                                    </Link>
+                                )}
                             </li>
                         ))}
                     </ul>
