@@ -33,8 +33,10 @@ interface Stop {
 }
 
 const shop = (key: keyof typeof FEATURED_PROJECTS) => {
-    const { name, image, url, slug } = FEATURED_PROJECTS[key];
-    return { name, image, link: { label: "Visit the site", href: url }, story: `/projects/${slug}` };
+    const { name, image, url } = FEATURED_PROJECTS[key];
+    // shortcut: no "How I built it" button until the build stories are on the project pages
+    // (drafts in brain/drafts/build-stories.md). To bring it back, add story: `/projects/${slug}`.
+    return { name, image, link: { label: "Visit the site", href: url } };
 };
 
 // Each place is drawn into street-day.png, so x must match brain/design/art/street.py
