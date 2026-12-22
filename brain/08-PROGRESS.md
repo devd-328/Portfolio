@@ -2,6 +2,11 @@
 
 ## Change log
 
+### 2026-12-22: README recording
+
+- The README banner pointed to `public/og-image.png`, which is not in the repository, so GitHub showed a broken image. It now shows `docs/street-walk.gif`, a recording of the walk made from Dev's screen capture.
+- The GIF is in `docs/` and not `public/`, so the website does not serve it. No site code changed.
+
 ### 2026-12-20: Lighter public pages, second blog draft
 
 - Toasts load only in admin now, and the postcard drawing code loads on the first tap. The unused ThemeToggle is deleted. Home page JavaScript went from about 250 KB to 238 KB gzipped, measured on a local production build against the live site.
