@@ -20,34 +20,32 @@ export default async function AdminDashboardPage() {
     type Project = Database['public']['Tables']['projects']['Row'];
     type Blog = Database['public']['Tables']['blogs']['Row'];
 
-    // Fetch some stats
-    const { count: projectsCount } = await supabase
-        .from("projects")
-        .select("*", { count: "exact", head: true });
-
-    const { count: blogsCount } = await supabase
-        .from("blogs")
-        .select("*", { count: "exact", head: true });
-
-    const { count: viewsCount } = await (supabase
-        .from("page_views") as any)
-        .select("*", { count: "exact", head: true });
-
-    // Calculate Engagement (View growth last 24h vs previous 24h)
+    // Engagement compares views in the last 24h with the 24h before
     const now = new Date();
     const last24h = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
     const last48h = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();
 
-    const { count: currentViews } = await (supabase
-        .from("page_views") as any)
-        .select("*", { count: "exact", head: true })
-        .gte("created_at", last24h);
-
-    const { count: previousViews } = await (supabase
-        .from("page_views") as any)
-        .select("*", { count: "exact", head: true })
-        .gte("created_at", last48h)
-        .lt("created_at", last24h);
+    // Asked all at once: one after another made the page slow to open
+    const [
+        { count: projectsCount },
+        { count: blogsCount },
+        { count: viewsCount },
+        { count: currentViews },
+        { count: previousViews },
+        { data: projData },
+        { data: blogData },
+    ] = await Promise.all([
+        supabase.from("projects").select("*", { count: "exact", head: true }),
+        supabase.from("blogs").select("*", { count: "exact", head: true }),
+        (supabase.from("page_views") as any).select("*", { count: "exact", head: true }),
+        (supabase.from("page_views") as any).select("*", { count: "exact", head: true }).gte("created_at", last24h),
+        (supabase.from("page_views") as any)
+            .select("*", { count: "exact", head: true })
+            .gte("created_at", last48h)
+            .lt("created_at", last24h),
+        supabase.from("projects").select("*").order("created_at", { ascending: false }).limit(3),
+        supabase.from("blogs").select("*").order("created_at", { ascending: false }).limit(3),
+    ]);
 
     let engagementValue = 0;
     if (previousViews && previousViews > 0) {
@@ -56,19 +54,6 @@ export default async function AdminDashboardPage() {
         engagementValue = 100;
     }
     const engagement = engagementValue >= 0 ? `+${engagementValue}%` : `${engagementValue}%`;
-
-    // Get recent logs/updates or similar
-    const { data: projData } = await supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(3);
-
-    const { data: blogData } = await supabase
-        .from("blogs")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(3);
 
     const recentProjects = (projData as Project[] | null) || [];
     const recentBlogs = (blogData as Blog[] | null) || [];
