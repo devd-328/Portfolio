@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/og-image.png" alt="Pixel art of Dev and a street dog walking from Umerkot Fort to Karachi" width="100%">
+  <img src="./docs/street-walk.gif" alt="Dev and a street dog walk past pixel-art shops at night, from Umerkot Fort to a campfire by the sea in Karachi" width="100%">
 
   # Dev Das, portfolio
 
