@@ -18,3 +18,7 @@ test("keeps the editor's formatting and lets lines wrap", () => {
 test("handles empty text", () => {
     assert.equal(cleanRichText(null), "");
 });
+
+test("turns an editor h1 into h2, so a page has one h1", () => {
+    assert.equal(cleanRichText('<h1 class="ql-align-center">T</h1>'), '<h2 class="ql-align-center">T</h2>');
+});
