@@ -10,7 +10,7 @@ const description =
     "Dev Das is a full-stack developer and computer science student in Karachi, Pakistan. He builds web products with React, Next.js, TypeScript and Supabase.";
 
 export const metadata: Metadata = {
-    title: "About Me",
+    title: { absolute: "About Dev Das | Full Stack Developer in Karachi" },
     description,
     alternates: {
         canonical: "https://devdas.tech/about",
@@ -98,7 +98,7 @@ export default async function AboutPage() {
                 <div className="flex max-w-[62ch] flex-[1_1_480px] flex-col items-start gap-5 text-xl">
                     <h1 className="text-[clamp(54px,7vw,96px)] leading-none">About me</h1>
                     <p>
-                        I&apos;m a computer science student in Karachi, and I build full-stack web products, from the
+                        I&apos;m Dev Das, a computer science student in Karachi. I build full-stack web products, from the
                         screen people see to the backend that keeps it running.
                     </p>
                     <p>

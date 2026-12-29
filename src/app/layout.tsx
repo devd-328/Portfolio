@@ -34,7 +34,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://devdas.tech"),
   title: {
-    default: "Dev Das | Full Stack Developer",
+    default: "Dev Das | Full Stack Developer in Karachi, Pakistan",
     template: "%s | Dev Das",
   },
   description:
@@ -70,11 +70,8 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    // Title, text and image come from each page's openGraph
     card: "summary_large_image",
-    title: "Dev Das | Full Stack Developer",
-    description:
-      "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
-    images: ["/og-street.png"],
     creator: "@devdas_tech",
   },
   robots: {
@@ -114,28 +111,34 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Dev Das",
-              url: "https://devdas.tech",
-              jobTitle: "Full Stack Developer",
-              description:
-                "Full-stack developer and computer science student in Karachi, working with React, Next.js, TypeScript and Supabase.",
-              sameAs: [
-                "https://github.com/devd-328",
-                "https://linkedin.com/in/dev-das-webdev/",
-                "https://x.com/devdas_tech",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": "https://devdas.tech/#person",
+                  name: "Dev Das",
+                  url: "https://devdas.tech",
+                  image: "https://devdas.tech/dev-das.jpeg",
+                  jobTitle: "Full Stack Developer",
+                  description:
+                    "Full-stack developer and computer science student in Karachi, working with React, Next.js, TypeScript and Supabase.",
+                  address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
+                  affiliation: { "@type": "CollegeOrUniversity", name: "SZABIST University, Karachi" },
+                  knowsAbout: ["Full-stack web development", "React", "Next.js", "TypeScript", "Node.js", "Supabase", "AI integration"],
+                  sameAs: [
+                    "https://github.com/devd-328",
+                    "https://www.linkedin.com/in/dev-das-webdev/",
+                    "https://x.com/devdas_tech",
+                    "https://www.instagram.com/devdas.tech",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  name: "Dev Das",
+                  alternateName: "devdas.tech",
+                  url: "https://devdas.tech",
+                  publisher: { "@id": "https://devdas.tech/#person" },
+                },
               ],
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "Dev Das",
-              "url": "https://devdas.tech"
             }),
           }}
         />

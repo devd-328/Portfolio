@@ -77,6 +77,21 @@ export default async function BlogPostPage({ params }: PageProps) {
 
     return (
         <article className="min-h-screen bg-sand">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "BlogPosting",
+                        headline: typedBlog.title,
+                        description: typedBlog.excerpt,
+                        image: typedBlog.cover_image || "https://devdas.tech/og-street.png",
+                        datePublished: typedBlog.created_at,
+                        url: `https://devdas.tech/blog/${slug}`,
+                        author: { "@type": "Person", "@id": "https://devdas.tech/#person", name: "Dev Das", url: "https://devdas.tech" },
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
             <div className="mx-auto max-w-[calc(68ch+48px)] px-6 pt-8 pb-24">
                 <header>
                     <Link href="/blog" className="inline-flex min-h-11 items-center font-medium underline">

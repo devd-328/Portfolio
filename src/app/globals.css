@@ -422,9 +422,6 @@ html[data-start-night] [data-part="intro"] {
   display: block;
 }
 
-.rich-text-content h1 {
-  @apply mt-12 mb-4 text-5xl leading-[1.1];
-}
 
 .rich-text-content h2 {
   @apply mt-12 mb-3 text-4xl leading-[1.1];
@@ -471,4 +468,4 @@ html[data-start-night] [data-part="intro"] {
 
 .rich-text-content blockquote {
   @apply my-8 text-2xl font-medium;
-}
+}

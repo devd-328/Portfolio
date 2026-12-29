@@ -290,7 +290,7 @@ export default function Street({ photoUrl, resumeUrl, building }: StreetProps) {
                         !view.intro && "opacity-0"
                     )}
                 >
-                    <h1 className="text-[clamp(42px,6vw,84px)] leading-[0.95]">I&apos;m Dev. Walk my street.</h1>
+                    <h1 className="text-[clamp(42px,6vw,84px)] leading-[0.95]">I&apos;m Dev Das. Walk my street.</h1>
                     <p className="mt-2 text-xl">
                         Full-stack developer in Karachi, open to a job or freelance work. Every shop here is something I
                         built.
