@@ -32,13 +32,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: typedBlog.title,
         description: typedBlog.excerpt,
         alternates: {
-            canonical: `https://devdas.tech/blog/${slug}`,
+            canonical: `https://devdas-portfolio.vercel.app/blog/${slug}`,
         },
         openGraph: {
             title: typedBlog.title,
             description: typedBlog.excerpt ?? "",
             type: "article",
-            url: `https://devdas.tech/blog/${slug}`,
+            url: `https://devdas-portfolio.vercel.app/blog/${slug}`,
             publishedTime: typedBlog.created_at,
             authors: ["Dev Das"],
             images: typedBlog.cover_image
@@ -85,10 +85,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                         "@type": "BlogPosting",
                         headline: typedBlog.title,
                         description: typedBlog.excerpt,
-                        image: typedBlog.cover_image || "https://devdas.tech/og-street.png",
+                        image: typedBlog.cover_image || "https://devdas-portfolio.vercel.app/og-street.png",
                         datePublished: typedBlog.created_at,
-                        url: `https://devdas.tech/blog/${slug}`,
-                        author: { "@type": "Person", "@id": "https://devdas.tech/#person", name: "Dev Das", url: "https://devdas.tech" },
+                        url: `https://devdas-portfolio.vercel.app/blog/${slug}`,
+                        author: { "@type": "Person", "@id": "https://devdas-portfolio.vercel.app/#person", name: "Dev Das", url: "https://devdas-portfolio.vercel.app" },
                     }).replace(/</g, "\\u003c"),
                 }}
             />

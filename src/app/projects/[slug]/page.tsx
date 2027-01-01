@@ -46,7 +46,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         title: project.title,
         description: project.short_description,
         alternates: {
-            canonical: `https://devdas.tech/projects/${params.slug}`,
+            canonical: `https://devdas-portfolio.vercel.app/projects/${params.slug}`,
         },
         openGraph: {
             title: project.title,

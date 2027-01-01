@@ -6,13 +6,13 @@ export const metadata: Metadata = {
     description:
         "Get in touch with Dev Das — Full Stack Developer based in Karachi, Pakistan. Available for freelance projects, full-time roles, and collaborations.",
     alternates: {
-        canonical: "https://devdas.tech/contact",
+        canonical: "https://devdas-portfolio.vercel.app/contact",
     },
     openGraph: {
         title: "Contact Dev Das | Full Stack Developer",
         description:
             "Have a project in mind? Let's work together. Reach out to Dev Das — Full Stack Developer available for freelance and full-time opportunities.",
-        url: "https://devdas.tech/contact",
+        url: "https://devdas-portfolio.vercel.app/contact",
         images: [
             {
                 url: "/og-street.png",
