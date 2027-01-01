@@ -91,6 +91,8 @@ function paintText(ctx: CanvasRenderingContext2D, node: Text, origin: DOMRect, a
             fit = fit ? `${fit} ${words.shift()}` : words.shift()!;
         }
         if (!fit && words.length) fit = words.shift()!;
+        // Canvas can measure a few pixels wider than the page, so the last line keeps any words left over
+        if (line === lines.at(-1)) fit = [fit, ...words].join(" ");
         ctx.fillText(fit, line.left - origin.left, line.top - origin.top + line.height / 2);
     }
     ctx.restore();

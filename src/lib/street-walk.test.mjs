@@ -51,7 +51,7 @@ test("stays on the street, and night falls by the end", () => {
     s.walk.goTo(99999);
     s.run(20);
     assert.ok(Math.abs(s.devX() - 1392) < 3);
-    assert.deepEqual(s.views.at(-1), { stop: 2, dark: true, intro: false });
+    assert.deepEqual(s.views.at(-1), { stop: 2, dark: true, intro: false, walking: false });
 });
 
 test("a tap takes one step, a hold walks until released", () => {
