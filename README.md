@@ -5,7 +5,7 @@
 
   The portfolio of a full-stack developer in Karachi. It opens with a pixel-art street you can walk, where every shop is a project I built.
 
-  **[devdas.tech](https://devdas.tech)**
+  **[devdas-portfolio.vercel.app](https://devdas-portfolio.vercel.app)**
 </div>
 
 ## What's on the site
@@ -98,4 +98,4 @@ Shop positions on the street are set in `street.py`, and must match `src/compone
 
 ## Contact
 
-[devdas.tech](https://devdas.tech) · [LinkedIn](https://www.linkedin.com/in/dev-das-webdev/) · [GitHub](https://github.com/devd-328) · [Email](mailto:devdas.tech10@gmail.com)
+[devdas-portfolio.vercel.app](https://devdas-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/dev-das-webdev/) · [GitHub](https://github.com/devd-328) · [Email](mailto:devdas.tech10@gmail.com)

@@ -69,7 +69,7 @@ export function Postcard({ scene, info, className }: { scene: RefObject<HTMLElem
                                 className="pixel-button cursor-pointer bg-marigold text-plum"
                                 onClick={() =>
                                     navigator
-                                        .share({ files: [file!], title: "Greetings from Dev's street", url: "https://devdas.tech" })
+                                        .share({ files: [file!], title: "Greetings from Dev's street", url: "https://devdas-portfolio.vercel.app" })
                                         .catch(() => {}) // Closing the share sheet is not an error
                                 }
                             >

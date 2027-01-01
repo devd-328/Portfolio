@@ -134,7 +134,7 @@ Sent from your portfolio contact form
           </tr></table>
         </td></tr>
         <tr><td style="border-top:3px solid #3B2036;padding:12px 24px;font-size:12px;color:#3B2036;">
-          Sent from the contact form on devdas.tech, ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" })} (Karachi)
+          Sent from the contact form on devdas-portfolio.vercel.app, ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" })} (Karachi)
         </td></tr>
       </table>
     </td></tr>

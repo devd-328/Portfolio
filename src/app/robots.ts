@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: '/admin/',
         },
-        sitemap: 'https://devdas.tech/sitemap.xml',
+        sitemap: 'https://devdas-portfolio.vercel.app/sitemap.xml',
     }
 }

@@ -166,7 +166,7 @@ export async function drawPostcard(scene: HTMLElement, info: PostcardInfo): Prom
     ctx.font = `500 24px Rubik, sans-serif`;
     ctx.textAlign = "right";
     ctx.fillStyle = "#C4402F";
-    ctx.fillText("devdas.tech", CARD.width - CARD.pad - 4, CARD.pad + CARD.scene + 50);
+    ctx.fillText("devdas-portfolio.vercel.app", CARD.width - CARD.pad - 4, CARD.pad + CARD.scene + 50);
 
     return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No postcard"))), "image/png"));
 }

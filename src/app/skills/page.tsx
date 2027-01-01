@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     title: "Skills",
     description,
     alternates: {
-        canonical: "https://devdas.tech/skills",
+        canonical: "https://devdas-portfolio.vercel.app/skills",
     },
     openGraph: {
         title: "Skills | Dev Das",
         description,
-        url: "https://devdas.tech/skills",
+        url: "https://devdas-portfolio.vercel.app/skills",
         images: [{ url: "/og-street.png", width: 1200, height: 630, alt: "Dev Das" }],
     },
     twitter: {

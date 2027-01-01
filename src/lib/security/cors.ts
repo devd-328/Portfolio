@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS?.split(",") || [
     "http://localhost:3000",
-    "https://devdas.tech",
+    "https://devdas-portfolio.vercel.app",
 ];
 
 export function validateCors(request: Request) {

@@ -32,7 +32,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devdas.tech"),
+  metadataBase: new URL("https://devdas-portfolio.vercel.app"),
   title: {
     default: "Dev Das | Full Stack Developer in Karachi, Pakistan",
     template: "%s | Dev Das",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://devdas.tech",
+    url: "https://devdas-portfolio.vercel.app",
     title: "Dev Das | Full Stack Developer",
     description:
       "Full-stack developer in Karachi, open to a job or freelance work. Walk a pixel-art street where every shop is a project I built.",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://devdas.tech",
+    canonical: "https://devdas-portfolio.vercel.app",
   },
 };
 
@@ -114,10 +114,10 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Person",
-                  "@id": "https://devdas.tech/#person",
+                  "@id": "https://devdas-portfolio.vercel.app/#person",
                   name: "Dev Das",
-                  url: "https://devdas.tech",
-                  image: "https://devdas.tech/dev-das.jpeg",
+                  url: "https://devdas-portfolio.vercel.app",
+                  image: "https://devdas-portfolio.vercel.app/dev-das.jpeg",
                   jobTitle: "Full Stack Developer",
                   description:
                     "Full-stack developer and computer science student in Karachi, working with React, Next.js, TypeScript and Supabase.",
@@ -134,9 +134,9 @@ export default function RootLayout({
                 {
                   "@type": "WebSite",
                   name: "Dev Das",
-                  alternateName: "devdas.tech",
-                  url: "https://devdas.tech",
-                  publisher: { "@id": "https://devdas.tech/#person" },
+                  alternateName: "Dev Das Portfolio",
+                  url: "https://devdas-portfolio.vercel.app",
+                  publisher: { "@id": "https://devdas-portfolio.vercel.app/#person" },
                 },
               ],
             }),

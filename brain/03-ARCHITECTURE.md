@@ -2,7 +2,7 @@
 
 ## Tech [CONFIRMED]
 
-Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-motion (admin only), next-themes, nodemailer 10. Hosted on Vercel at devdas.tech.
+Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, framer-motion (admin only), next-themes, nodemailer 10. Hosted on Vercel at devdas-portfolio.vercel.app.
 
 ## Where things are
 
@@ -29,7 +29,7 @@ Next.js 16.5 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase, frame
 
 - **Projects** stay in Supabase. New ones are added through one reviewed SQL file.
 - **Project pictures:** the one uploaded in admin is used first, then `src/content/project-images.ts`.
-- **The live site and every preview share one database.** A change there shows on devdas.tech straight away.
+- **The live site and every preview share one database.** A change there shows on devdas-portfolio.vercel.app straight away.
 - **Community and life** content lives in `src/content/` as plain TypeScript. `shortcut: Dev cannot edit it from admin; move it to Supabase if Dev wants that.`
 - **Street shops** are fixed in `Street.tsx`, because each shop is drawn into the artwork.
 
